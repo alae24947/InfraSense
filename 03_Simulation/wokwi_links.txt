@@ -1,0 +1,7 @@
+InfraSense - Edge Device (Team 21)
+Public Wokwi project: https://wokwi.com/projects/482210114726461441
+Owner: Yasmine Benhamou (BEN HAMOU yasmine)
+Board: ESP32 DevKit C V4
+Files in the project: firmware.ino, config.h, diagram.json, test_vectors.json, libraries.txt
+Repository mirror: 02_Code_Source/edge/firmware.ino, 02_Code_Source/edge/config.h,
+                   03_Simulation/diagram.json, 03_Simulation/libraries.txt

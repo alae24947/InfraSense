@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "BEN HAMOU yasmine",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 123.66,
+      "left": 25.7,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 23.02, "left": 271.12, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -57.3, "left": 33, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 17.9, "left": -230.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -7.2,
+      "left": 405,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v278.4", "h-201.52" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v297.6", "h-182.32" ] ],
+    [ "imu1:VCC", "esp:3V3", "#8f4814", [ "v-28.8", "h-182.32" ] ],
+    [ "imu1:GND", "esp:GND.2", "black", [ "v307.2", "h-182.32" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v19.2", "h-115.1", "v220.8", "h96" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v96", "h105.6" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v9.6", "h-144", "v268.8", "h220.8" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v76.8", "h306.8" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v57.6", "h335.2" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v259.2", "h355.2" ] ],
+    [ "bz1:2", "esp:25", "green", [ "v28.8", "h-346" ] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v268.8", "h-278.4" ] ]
+  ],
+  "dependencies": {}
+}
