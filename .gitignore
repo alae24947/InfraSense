@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+
+# Personal notes
+readme_alae_tasks.md
+
+# Jalon 3 artifacts
+dataset_v2*
+
+# AI usage files
+*ai_usage_declaration*
+*ai_usage_log*

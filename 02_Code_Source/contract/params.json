@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "sampling_rate_hz": 100,
+  "window_samples": 256,
+  "telemetry_every_n_windows": 4,
+  "axis": "x",
+  "mean_removed": true,
+  "fft_window_function": "hann",
+  "smoothing_before_features": false,
+  "fft_band_hz": [
+    1,
+    20
+  ],
+  "freq_refinement": "parabolic_on_log_magnitude",
+  "min_rms_g": 1e-06,
+  "degenerate_rule": "if rms_g < min_rms_g then crest = 0 and f_hz = 0",
+  "tolerance": {
+    "rms_peak_crest_rel": 0.001,
+    "f_hz_abs": 0.01
+  },
+  "fallback": {
+    "sampling_rate_hz": 50
+  },
+  "hann_definition": "w[i] = 0.5*(1-cos(2*pi*i/(N-1))), i=0..N-1 (symmetric); applied ONLY to the FFT input, not to rms/peak/crest",
+  "change_log": "v2: Hann + log-parabolic replace rectangular + parabolic after simulation test (max error 0.096 Hz -> 0.006 Hz)"
+}
