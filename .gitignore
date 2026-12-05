@@ -12,3 +12,10 @@ dataset_v2*
 # AI usage files
 *ai_usage_declaration*
 *ai_usage_log*
+
+# .gitattributes
+*.sh text eol=lf
+*.yml text eol=lf
+
+.env
+02_Code_Source/cloud/api/models/*.joblib
