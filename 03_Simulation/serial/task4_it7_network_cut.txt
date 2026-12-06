@@ -1,0 +1,565 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.1.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+WiFi OK ip=10.10.0.2
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[TEL] seq=0 rms=0.00488 peak=0.0127 crest=2.590 f_hz=6.8596 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20023 us
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[TEL] seq=1 rms=0.00484 peak=0.0180 crest=3.714 f_hz=6.8383 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18531 us
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[TEL] seq=2 rms=0.00485 peak=0.0121 crest=2.501 f_hz=6.8592 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=7704 us
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[TEL] seq=3 rms=0.00472 peak=0.0145 crest=3.079 f_hz=6.9838 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20551 us
+[SHOCK] win=19 peak_g=2.7156 >= 0.050 buzzer latency=22466 us [I]
+[TEL] seq=4 rms=1.81841 peak=2.7156 crest=1.493 f_hz=-0.7208 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=52 infer=20719 us
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[STATS] uptime=60s jitter n=5848 mean=10000.5 min=4236 max=16077 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20792 max=116554 us | alarm latency=22466 us | stack free acq=2960 proc=3092 comm=3052 env=2140 B | heap=181144 | mqtt=0
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[TEL] seq=5 rms=0.00495 peak=0.0104 crest=2.093 f_hz=6.8363 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20672 us
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[STATS] uptime=65s jitter n=6351 mean=10000.5 min=4236 max=16077 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20672 max=116554 us | alarm latency=22466 us | stack free acq=2960 proc=3092 comm=2520 env=2140 B | heap=180876 | mqtt=0
+[TR] capturing 2 s (auto at 65 s)
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[TR] begin n=422 (us task start) tasks: 0 acq 1 proc 2 comm 3 env
+[TR] 65056632 0 1
+[TR] 65057389 0 0
+[TR] 65065731 2 1
+[TR] 65065732 2 0
+[TR] 65065739 2 1
+[TR] 65066632 0 1
+[TR] 65067457 0 0
+[TR] 65076633 0 1
+[TR] 65077407 0 0
+[TR] 65086634 0 1
+[TR] 65087449 0 0
+[TR] 65096634 0 1
+[TR] 65097404 0 0
+[TR] 65106635 0 1
+[TR] 65107463 0 0
+[TR] 65116635 0 1
+[TR] 65117404 0 0
+[TR] 65126636 0 1
+[TR] 65127372 0 0
+[TR] 65136636 0 1
+[TR] 65137303 0 0
+[TR] 65146637 0 1
+[TR] 65147439 0 0
+[TR] 65156637 0 1
+[TR] 65157359 0 0
+[TR] 65166638 0 1
+[TR] 65167428 0 0
+[TR] 65176638 0 1
+[TR] 65177373 0 0
+[TR] 65186639 0 1
+[TR] 65187460 0 0
+[TR] 65196639 0 1
+[TR] 65197396 0 0
+[TR] 65206640 0 1
+[TR] 65207462 0 0
+[TR] 65216641 0 1
+[TR] 65217411 0 0
+[TR] 65226641 0 1
+[TR] 65227469 0 0
+[TR] 65236642 0 1
+[TR] 65237397 0 0
+[TR] 65246642 0 1
+[TR] 65247485 0 0
+[TR] 65256643 0 1
+[TR] 65257404 0 0
+[TR] 65266643 0 1
+[TR] 65267477 0 0
+[TR] 65276644 0 1
+[TR] 65277315 0 0
+[TR] 65286644 0 1
+[TR] 65287377 0 0
+[TR] 65296645 0 1
+[TR] 65297366 0 0
+[TR] 65306645 0 1
+[TR] 65307429 0 0
+[TR] 65316646 0 1
+[TR] 65317374 0 0
+[TR] 65326647 0 1
+[TR] 65327464 0 0
+[TR] 65336647 0 1
+[TR] 65337397 0 0
+[TR] 65346648 0 1
+[TR] 65347464 0 0
+[TR] 65356648 0 1
+[TR] 65357403 0 0
+[TR] 65366649 0 1
+[TR] 65367480 0 0
+[TR] 65376649 0 1
+[TR] 65377405 0 0
+[TR] 65386650 0 1
+[TR] 65387485 0 0
+[TR] 65396650 0 1
+[TR] 65397420 0 0
+[TR] 65406651 0 1
+[TR] 65407481 0 0
+[TR] 65416651 0 1
+[TR] 65417317 0 0
+[TR] 65426652 0 1
+[TR] 65427368 0 0
+[TR] 65436652 0 1
+[TR] 65437388 0 0
+[TR] 65446653 0 1
+[TR] 65447437 0 0
+[TR] 65456654 0 1
+[TR] 65457380 0 0
+[TR] 65466654 0 1
+[TR] 65467456 0 0
+[TR] 65476655 0 1
+[TR] 65477417 0 0
+[TR] 65486655 0 1
+[TR] 65487478 0 0
+[TR] 65496656 0 1
+[TR] 65497418 0 0
+[TR] 65506656 0 1
+[TR] 65507468 0 0
+[TR] 65511710 3 1
+[TR] 65516634 0 1
+[TR] 65516828 0 0
+[TR] 65516839 1 1
+[TR] 65517732 3 0
+[TR] 65518678 1 0
+[TR] 65526657 0 1
+[TR] 65527491 0 0
+[TR] 65536658 0 1
+[TR] 65537431 0 0
+[TR] 65546659 0 1
+[TR] 65547484 0 0
+[TR] 65556659 0 1
+[TR] 65557426 0 0
+[TR] 65565710 2 0
+[TR] 65565738 2 1
+[TR] 65565740 2 0
+[TR] 65565746 2 1
+[TR] 65566660 0 1
+[TR] 65567390 0 0
+[TR] 65576660 0 1
+[TR] 65577329 0 0
+[TR] 65586661 0 1
+[TR] 65587464 0 0
+[TR] 65596661 0 1
+[TR] 65597388 0 0
+[TR] 65606662 0 1
+[TR] 65607452 0 0
+[TR] 65616662 0 1
+[TR] 65617421 0 0
+[TR] 65626663 0 1
+[TR] 65627472 0 0
+[TR] 65636663 0 1
+[TR] 65637420 0 0
+[TR] 65646664 0 1
+[TR] 65647494 0 0
+[TR] 65656665 0 1
+[TR] 65657438 0 0
+[TR] 65666665 0 1
+[TR] 65667483 0 0
+[TR] 65676666 0 1
+[TR] 65677417 0 0
+[TR] 65686666 0 1
+[TR] 65687495 0 0
+[TR] 65696667 0 1
+[TR] 65697417 0 0
+[TR] 65706667 0 1
+[TR] 65707491 0 0
+[TR] 65716668 0 1
+[TR] 65717330 0 0
+[TR] 65726668 0 1
+[TR] 65727463 0 0
+[TR] 65736669 0 1
+[TR] 65737396 0 0
+[TR] 65746669 0 1
+[TR] 65747456 0 0
+[TR] 65756670 0 1
+[TR] 65757405 0 0
+[TR] 65766670 0 1
+[TR] 65767488 0 0
+[TR] 65776671 0 1
+[TR] 65777425 0 0
+[TR] 65786672 0 1
+[TR] 65787489 0 0
+[TR] 65796672 0 1
+[TR] 65797422 0 0
+[TR] 65806673 0 1
+[TR] 65807494 0 0
+[TR] 65816673 0 1
+[TR] 65817424 0 0
+[TR] 65826674 0 1
+[TR] 65827496 0 0
+[TR] 65836674 0 1
+[TR] 65837423 0 0
+[TR] 65846675 0 1
+[TR] 65847498 0 0
+[TR] 65856675 0 1
+[TR] 65857333 0 0
+[TR] 65866676 0 1
+[TR] 65867392 0 0
+[TR] 65876676 0 1
+[TR] 65877405 0 0
+[TR] 65886677 0 1
+[TR] 65887455 0 0
+[TR] 65896678 0 1
+[TR] 65897397 0 0
+[TR] 65906678 0 1
+[TR] 65907472 0 0
+[TR] 65916679 0 1
+[TR] 65917431 0 0
+[TR] 65926679 0 1
+[TR] 65927479 0 0
+[TR] 65936680 0 1
+[TR] 65937430 0 0
+[TR] 65946680 0 1
+[TR] 65947504 0 0
+[TR] 65956681 0 1
+[TR] 65957465 0 0
+[TR] 65966681 0 1
+[TR] 65967498 0 0
+[TR] 65976682 0 1
+[TR] 65977463 0 0
+[TR] 65986682 0 1
+[TR] 65987508 0 0
+[TR] 65996683 0 1
+[TR] 65997451 0 0
+[TR] 66006683 0 1
+[TR] 66007413 0 0
+[TR] 66016684 0 1
+[TR] 66017356 0 0
+[TR] 66026685 0 1
+[TR] 66027471 0 0
+[TR] 66036685 0 1
+[TR] 66037412 0 0
+[TR] 66046686 0 1
+[TR] 66047485 0 0
+[TR] 66056686 0 1
+[TR] 66057453 0 0
+[TR] 66065710 2 0
+[TR] 66065738 2 1
+[TR] 66065740 2 0
+[TR] 66065746 2 1
+[TR] 66066687 0 1
+[TR] 66067514 0 0
+[TR] 66076687 0 1
+[TR] 66077451 0 0
+[TR] 66086687 0 1
+[TR] 66087508 0 0
+[TR] 66096687 0 1
+[TR] 66097464 0 0
+[TR] 66106687 0 1
+[TR] 66107513 0 0
+[TR] 66116687 0 1
+[TR] 66117451 0 0
+[TR] 66126687 0 1
+[TR] 66127512 0 0
+[TR] 66136687 0 1
+[TR] 66137455 0 0
+[TR] 66146687 0 1
+[TR] 66147407 0 0
+[TR] 66156688 0 1
+[TR] 66157357 0 0
+[TR] 66166684 0 1
+[TR] 66167501 0 0
+[TR] 66176684 0 1
+[TR] 66177437 0 0
+[TR] 66186685 0 1
+[TR] 66187493 0 0
+[TR] 66196685 0 1
+[TR] 66197447 0 0
+[TR] 66206686 0 1
+[TR] 66207539 0 0
+[TR] 66216686 0 1
+[TR] 66217464 0 0
+[TR] 66226691 0 1
+[TR] 66227551 0 0
+[TR] 66236692 0 1
+[TR] 66237503 0 0
+[TR] 66246692 0 1
+[TR] 66247568 0 0
+[TR] 66256693 0 1
+[TR] 66257494 0 0
+[TR] 66266694 0 1
+[TR] 66267552 0 0
+[TR] 66276693 0 1
+[TR] 66277492 0 0
+[TR] 66286694 0 1
+[TR] 66287562 0 0
+[TR] 66296695 0 1
+[TR] 66297417 0 0
+[TR] 66306696 0 1
+[TR] 66307467 0 0
+[TR] 66316697 0 1
+[TR] 66317473 0 0
+[TR] 66326696 0 1
+[TR] 66327536 0 0
+[TR] 66336696 0 1
+[TR] 66337486 0 0
+[TR] 66346697 0 1
+[TR] 66347536 0 0
+[TR] 66356704 0 1
+[TR] 66357515 0 0
+[TR] 66366704 0 1
+[TR] 66367580 0 0
+[TR] 66376704 0 1
+[TR] 66377513 0 0
+[TR] 66386704 0 1
+[TR] 66387585 0 0
+[TR] 66396704 0 1
+[TR] 66397513 0 0
+[TR] 66406704 0 1
+[TR] 66407582 0 0
+[TR] 66416704 0 1
+[TR] 66417530 0 0
+[TR] 66426704 0 1
+[TR] 66427583 0 0
+[TR] 66436704 0 1
+[TR] 66437523 0 0
+[TR] 66446704 0 1
+[TR] 66447490 0 0
+[TR] 66456704 0 1
+[TR] 66457422 0 0
+[TR] 66466704 0 1
+[TR] 66467557 0 0
+[TR] 66476704 0 1
+[TR] 66477479 0 0
+[TR] 66486704 0 1
+[TR] 66487557 0 0
+[TR] 66496704 0 1
+[TR] 66497514 0 0
+[TR] 66506704 0 1
+[TR] 66507572 0 0
+[TR] 66516704 0 1
+[TR] 66517514 0 0
+[TR] 66526704 0 1
+[TR] 66527579 0 0
+[TR] 66536704 0 1
+[TR] 66537528 0 0
+[TR] 66546704 0 1
+[TR] 66547575 0 0
+[TR] 66556704 0 1
+[TR] 66557525 0 0
+[TR] 66565710 2 0
+[TR] 66565738 2 1
+[TR] 66565740 2 0
+[TR] 66565746 2 1
+[TR] 66566704 0 1
+[TR] 66567589 0 0
+[TR] 66576704 0 1
+[TR] 66577523 0 0
+[TR] 66586704 0 1
+[TR] 66587482 0 0
+[TR] 66596704 0 1
+[TR] 66597421 0 0
+[TR] 66606704 0 1
+[TR] 66607552 0 0
+[TR] 66616704 0 1
+[TR] 66617479 0 0
+[TR] 66626704 0 1
+[TR] 66627545 0 0
+[TR] 66636704 0 1
+[TR] 66637491 0 0
+[TR] 66646704 0 1
+[TR] 66647573 0 0
+[TR] 66656704 0 1
+[TR] 66657518 0 0
+[TR] 66666704 0 1
+[TR] 66667579 0 0
+[TR] 66676704 0 1
+[TR] 66677529 0 0
+[TR] 66686704 0 1
+[TR] 66687590 0 0
+[TR] 66696704 0 1
+[TR] 66697516 0 0
+[TR] 66706704 0 1
+[TR] 66707597 0 0
+[TR] 66716704 0 1
+[TR] 66717515 0 0
+[TR] 66726704 0 1
+[TR] 66727583 0 0
+[TR] 66736704 0 1
+[TR] 66737423 0 0
+[TR] 66746704 0 1
+[TR] 66747489 0 0
+[TR] 66756706 0 1
+[TR] 66757493 0 0
+[TR] 66766707 0 1
+[TR] 66767550 0 0
+[TR] 66776709 0 1
+[TR] 66777497 0 0
+[TR] 66786709 0 1
+[TR] 66787578 0 0
+[TR] 66796710 0 1
+[TR] 66797522 0 0
+[TR] 66806712 0 1
+[TR] 66807593 0 0
+[TR] 66816713 0 1
+[TR] 66817526 0 0
+[TR] 66826713 0 1
+[TR] 66827587 0 0
+[TR] 66836712 0 1
+[TR] 66837531 0 0
+[TR] 66846712 0 1
+[TR] 66847574 0 0
+[TR] 66856711 0 1
+[TR] 66857538 0 0
+[TR] 66866711 0 1
+[TR] 66867588 0 0
+[TR] 66876710 0 1
+[TR] 66877529 0 0
+[TR] 66886710 0 1
+[TR] 66887489 0 0
+[TR] 66896709 0 1
+[TR] 66897498 0 0
+[TR] 66906709 0 1
+[TR] 66907563 0 0
+[TR] 66916709 0 1
+[TR] 66917483 0 0
+[TR] 66926709 0 1
+[TR] 66927567 0 0
+[TR] 66936710 0 1
+[TR] 66937521 0 0
+[TR] 66946710 0 1
+[TR] 66947584 0 0
+[TR] 66956711 0 1
+[TR] 66957524 0 0
+[TR] 66966711 0 1
+[TR] 66967584 0 0
+[TR] 66976711 0 1
+[TR] 66977536 0 0
+[TR] 66986712 0 1
+[TR] 66987589 0 0
+[TR] 66996712 0 1
+[TR] 66997539 0 0
+[TR] 67006712 0 1
+[TR] 67007588 0 0
+[TR] 67016713 0 1
+[TR] 67017535 0 0
+[TR] 67026713 0 1
+[TR] 67027504 0 0
+[TR] 67036713 0 1
+[TR] 67037435 0 0
+[TR] 67046713 0 1
+[TR] 67047568 0 0
+[TR] 67056713 0 1
+[TR] 67057490 0 0
+[TR] 67065710 2 0
+[TR] end
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[TEL] seq=6 rms=0.00502 peak=0.0147 crest=2.930 f_hz=6.8358 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18950 us
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[TEL] seq=7 rms=0.00475 peak=0.0127 crest=2.685 f_hz=6.8634 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20807 us
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+MQTT connect failed host=broker.invalid lastError=-3 returnCode=0
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[TEL] seq=8 rms=0.00525 peak=0.0138 crest=2.626 f_hz=6.9768 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20623 us
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[SHOCK] win=38 peak_g=3.7719 >= 0.050 buzzer latency=21878 us [I]
+[ALERT q1] seq=0 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[TEL] seq=9 rms=0.02465 peak=0.0440 crest=1.784 f_hz=6.2817 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20788 us
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]
+[ALERT q1] seq=1 ok=0 rtt=0 ms [I]

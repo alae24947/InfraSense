@@ -1,0 +1,99 @@
+"""Edge node emulator (Python): same vibration injection (README P13) + the shared features.py, contract messages.
+Used to test the broker, ACL and the Fog without Wokwi. Messages carry flag bit 5 (synthetic).
+
+  python 02_Code_Source/scripts/edge_emulator.py --local -n 30 --interval 0.2 --d-ramp 0:0.10   # Docker broker (.env)
+  python 02_Code_Source/scripts/edge_emulator.py --host broker.emqx.io -n 5                        # option A, no creds
+Library use: windows(), telemetry_stream() for unit tests (no network).
+"""
+import argparse
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+SRC = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SRC / "ia" / "data_preprocessing"))
+import features as F  # noqa: E402
+
+FS, N = 100, 256
+F0, ALPHA, TREF, A_RMS, NOISE = 6.84, -0.10, 20.0, 0.004, 0.0028   # = edge/config.h (building1) [A]
+
+
+def f_sim(t_c, d):
+    return F0 * (1 + ALPHA / 100 * (t_c - TREF)) * (1 - d)
+
+
+def window(rng, t_c, d, phase=0.0, shock_g=0.0):
+    t = np.arange(N) / FS
+    x = A_RMS * math.sqrt(2) * np.sin(2 * np.pi * f_sim(t_c, d) * t + phase) + rng.normal(0, NOISE, N)
+    if shock_g:
+        x[N // 2:] += shock_g                              # accelX slider step = shock path
+    return x
+
+
+def telemetry_stream(n, d_from=0.0, d_to=0.0, t_c=20.0, shock_at=(), seed=1, node="node1", bldg="building1", dht_error_at=()):
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        d = d_from + (d_to - d_from) * (i / max(n - 1, 1))
+        T = t_c + rng.normal(0, 0.2)
+        shock = 0.3 if i in shock_at else 0.0
+        f = F.features(window(rng, T, d, rng.uniform(0, 2 * np.pi), shock))
+        flags = 32 | (16 if f["peak_g"] >= 0.05 else 0) | (2 if i in dht_error_at else 0)
+        crest = round(f["crest"], 6)
+        yield {"schema": 1, "node": node, "bldg": bldg, "seq": i, "ts_ms": int(time.time() * 1000), "fw": "edge-0.1.0",
+               "rms_g": float(f"{f['rms_g']:.7g}"), "peak_g": float(f"{f['peak_g']:.7g}"), "crest": crest,
+               "f_hz": round(f["f_hz"], 4), "t_c": None if i in dht_error_at else round(T, 2),
+               "rh": None if i in dht_error_at else 55.0, "crack_mm": 0.4, "flags": flags, "n_win": 4, "overflow": 0,
+               "sim": {"f_sim_hz": round(f_sim(T, d), 4), "d": round(d, 4), "a_rms_g": A_RMS}}
+
+
+def load_env():
+    env = {}
+    p = SRC / ".env"
+    if p.exists():
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1); env[k.strip()] = v.strip()
+    env.update({k: v for k, v in os.environ.items() if k in env})
+    return env
+
+
+def main():
+    import paho.mqtt.client as mqtt
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--host", default="localhost"); ap.add_argument("--port", type=int, default=1883)
+    ap.add_argument("--local", action="store_true", help="use EDGE_USER/EDGE_PASSWORD from 02_Code_Source/.env")
+    ap.add_argument("-n", type=int, default=20); ap.add_argument("--interval", type=float, default=10.24)
+    ap.add_argument("--d-ramp", default="0:0", help="d_from:d_to (damage, 0..0.15)")
+    ap.add_argument("--shock-at", default="", help="comma-separated telemetry indexes with a 0.3 g shock (+ QoS 1 alert)")
+    ap.add_argument("--bldg", default="building1")
+    a = ap.parse_args()
+    d0, d1 = map(float, a.d_ramp.split(":"))
+    shocks = {int(s) for s in a.shock_at.split(",") if s}
+    pre = f"m2i2a/equipe21/{a.bldg}/"
+    c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"equipe21-emu-{os.getpid()}")
+    if a.local:
+        e = load_env(); c.username_pw_set(e["EDGE_USER"], e["EDGE_PASSWORD"])
+    c.will_set(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "offline"}), qos=1, retain=True)
+    c.connect(a.host, a.port, keepalive=10); c.loop_start()
+    c.publish(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "online", "fw": "edge-0.1.0"}), qos=1, retain=True)
+    aseq = 0
+    for m in telemetry_stream(a.n, d0, d1, shock_at=shocks, bldg=a.bldg):
+        c.publish(pre + "telemetry", json.dumps(m), qos=0)
+        if m["flags"] & 16:
+            al = {"schema": 1, "node": "node1", "bldg": a.bldg, "seq": aseq, "ts_ms": m["ts_ms"], "type": "shock",
+                  "value": m["peak_g"], "threshold": 0.05, "latency_us": 0, "flags": m["flags"]}
+            info = c.publish(pre + "alert", json.dumps(al), qos=1); info.wait_for_publish(5)
+            print(f"[ALERT q1] seq={aseq} ok={int(info.is_published())}"); aseq += 1
+        print(f"[TEL] seq={m['seq']} f_hz={m['f_hz']} d={m['sim']['d']} flags={m['flags']}")
+        time.sleep(a.interval)
+    c.publish(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "offline"}), qos=1, retain=True).wait_for_publish(5)
+    c.loop_stop(); c.disconnect()
+
+
+if __name__ == "__main__":
+    main()

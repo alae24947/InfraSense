@@ -1,0 +1,10 @@
+PASS data tests (13)
+PASS IT-1 contract self-test
+PASS IT-8 desktop, clamp off
+PASS IT-8 desktop, clamp on (P5)
+PASS Edge logic host test + IT-1
+PASS Fog engine unit test
+PASS 03_Simulation in sync with edge
+PASS IT-6 broker auth + ACL
+PASS E2E Edge->broker->Fog (local)
+ALL CHECKS: 9 PASS, 0 FAIL (2026-12-06T20:37:53Z)

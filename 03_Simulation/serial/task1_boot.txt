@@ -1,0 +1,114 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.1.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+[TEL] seq=0 rms=0.00492 peak=0.0115 crest=2.332 f_hz=6.8402 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=20522 us
+[TEL] seq=1 rms=0.00486 peak=0.0127 crest=2.625 f_hz=6.8372 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=18635 us
+WiFi OK ip=10.10.0.2
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=2 rms=0.00495 peak=0.0126 crest=2.534 f_hz=6.8472 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20443 us
+MQTT connect failed host=broker.emqx.io lastError=-5 returnCode=6
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=3 rms=0.00475 peak=0.0158 crest=3.319 f_hz=6.8176 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=19014 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=4 rms=0.00511 peak=0.0131 crest=2.568 f_hz=6.8397 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20709 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[STATS] uptime=60s jitter n=5911 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=12351 max=125053 us | alarm latency=0 us | stack free acq=11872 proc=13488 comm=12208 env=8560 B | heap=185364 | mqtt=1
+[TEL] seq=5 rms=0.00497 peak=0.0165 crest=3.329 f_hz=6.8345 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18951 us
+[TEL] seq=6 rms=0.00492 peak=0.0128 crest=2.605 f_hz=6.8447 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18776 us
+[TEL] seq=7 rms=0.00505 peak=0.0126 crest=2.493 f_hz=6.8306 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=17686 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=8 rms=0.00518 peak=0.0147 crest=2.836 f_hz=6.8511 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20663 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=9 rms=0.00505 peak=0.0133 crest=2.629 f_hz=6.8519 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=20799 us
+[TEL] seq=10 rms=0.00493 peak=0.0115 crest=2.326 f_hz=6.4283 (f_sim=6.4296) T=80.0 crack=0.000 d=0.000 flags=36 infer=17783 us
+[STATS] uptime=120s jitter n=11915 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=18982 max=125053 us | alarm latency=0 us | stack free acq=11872 proc=13424 comm=10080 env=8560 B | heap=185060 | mqtt=1
+[TEL] seq=11 rms=0.00489 peak=0.0127 crest=2.591 f_hz=6.4270 (f_sim=6.4296) T=80.0 crack=0.000 d=0.000 flags=36 infer=16826 us
+[TEL] seq=12 rms=0.00461 peak=0.0119 crest=2.590 f_hz=6.4275 (f_sim=6.4296) T=80.0 crack=0.000 d=0.000 flags=36 infer=15522 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=13 rms=0.00486 peak=0.0112 crest=2.310 f_hz=6.8610 (f_sim=6.8400) T=80.0 crack=0.000 d=0.000 flags=36 infer=19075 us
+[TEL] seq=14 rms=0.00481 peak=0.0138 crest=2.859 f_hz=6.7653 (f_sim=6.7648) T=31.0 crack=0.000 d=0.000 flags=36 infer=16316 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=15 rms=0.00506 peak=0.0128 crest=2.528 f_hz=6.7848 (f_sim=6.7648) T=31.0 crack=0.000 d=0.000 flags=36 infer=19013 us
+[TEL] seq=16 rms=0.00470 peak=0.0118 crest=2.513 f_hz=6.7754 (f_sim=6.7579) T=29.9 crack=0.000 d=0.000 flags=36 infer=20444 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[STATS] uptime=180s jitter n=17916 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20590 max=125053 us | alarm latency=0 us | stack free acq=11872 proc=13216 comm=10080 env=8560 B | heap=185124 | mqtt=1
+[TEL] seq=17 rms=0.00499 peak=0.0112 crest=2.235 f_hz=6.7436 (f_sim=6.7723) T=29.9 crack=0.000 d=0.000 flags=36 infer=20679 us
+[TEL] seq=18 rms=0.00465 peak=0.0114 crest=2.443 f_hz=6.8199 (f_sim=6.8448) T=25.6 crack=0.000 d=0.000 flags=36 infer=16951 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=19 rms=0.00491 peak=0.0123 crest=2.513 f_hz=6.8314 (f_sim=6.8379) T=20.3 crack=0.000 d=0.000 flags=36 infer=20594 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=20 rms=0.00501 peak=0.0137 crest=2.741 f_hz=6.8394 (f_sim=6.8379) T=20.3 crack=0.000 d=0.000 flags=36 infer=18760 us
+[TEL] seq=21 rms=0.00477 peak=0.0131 crest=2.735 f_hz=6.8574 (f_sim=6.8379) T=20.3 crack=0.000 d=0.000 flags=36 infer=19419 us
+[TEL] seq=22 rms=0.00481 peak=0.0144 crest=2.994 f_hz=6.8245 (f_sim=6.8379) T=20.3 crack=0.000 d=0.000 flags=36 infer=20780 us
+[STATS] uptime=240s jitter n=23919 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20565 max=125053 us | alarm latency=0 us | stack free acq=11872 proc=13216 comm=10080 env=8560 B | heap=185120 | mqtt=1
+[TEL] seq=23 rms=0.00484 peak=0.0137 crest=2.828 f_hz=6.8273 (f_sim=6.8379) T=20.3 crack=4.443 d=0.000 flags=32 infer=14918 us
+[TEL] seq=24 rms=0.00517 peak=0.0132 crest=2.553 f_hz=6.8391 (f_sim=6.8379) T=20.3 crack=4.443 d=0.000 flags=32 infer=20708 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=25 rms=0.00487 peak=0.0131 crest=2.694 f_hz=6.8421 (f_sim=6.8379) T=20.3 crack=4.443 d=0.000 flags=32 infer=18995 us
+[TEL] seq=26 rms=0.00477 peak=0.0121 crest=2.546 f_hz=5.9123 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20237 us
+[TEL] seq=27 rms=0.00489 peak=0.0160 crest=3.265 f_hz=5.8595 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20666 us
+[TEL] seq=28 rms=0.00516 peak=0.0118 crest=2.279 f_hz=5.8346 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18909 us
+[STATS] uptime=300s jitter n=29923 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=18909 max=125053 us | alarm latency=0 us | stack free acq=11872 proc=13216 comm=10080 env=8560 B | heap=185100 | mqtt=1
+[TEL] seq=29 rms=0.00489 peak=0.0110 crest=2.250 f_hz=5.8421 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18939 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=30 rms=0.00476 peak=0.0120 crest=2.526 f_hz=5.8366 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20714 us
+[TEL] seq=31 rms=0.00485 peak=0.0120 crest=2.465 f_hz=5.8966 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=15931 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[SHOCK] win=130 peak_g=1.4606 >= 0.050 buzzer latency=21957 us [I]
+[ALERT q1] seq=0 ok=1 rtt=178 ms [I]
+[TEL] seq=32 rms=0.00499 peak=0.0128 crest=2.571 f_hz=11.7090 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20938 us
+[TEL] seq=33 rms=0.00502 peak=0.0119 crest=2.378 f_hz=11.3302 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=19102 us
+[TEL] seq=34 rms=0.00487 peak=0.0119 crest=2.452 f_hz=3.8827 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20784 us
+[STATS] uptime=360s jitter n=35927 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20784 max=125053 us | alarm latency=21957 us | stack free acq=11872 proc=12400 comm=10080 env=8560 B | heap=178812 | mqtt=1
+[TEL] seq=35 rms=0.00458 peak=0.0130 crest=2.840 f_hz=5.8853 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=15761 us
+[TEL] seq=36 rms=0.00489 peak=0.0120 crest=2.462 f_hz=5.8842 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=14833 us
+[TEL] seq=37 rms=0.00486 peak=0.0110 crest=2.271 f_hz=5.5524 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20543 us
+[TEL] seq=38 rms=0.00506 peak=0.0128 crest=2.522 f_hz=5.8608 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18962 us
+[TEL] seq=39 rms=0.00493 peak=0.0109 crest=2.202 f_hz=5.8590 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=17622 us
+[STATS] uptime=420s jitter n=41931 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=20628 max=125053 us | alarm latency=21957 us | stack free acq=11872 proc=12400 comm=10080 env=8560 B | heap=178812 | mqtt=1
+[TEL] seq=40 rms=0.00508 peak=0.0137 crest=2.691 f_hz=3.5349 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=17143 us
+[TEL] seq=41 rms=0.00485 peak=0.0116 crest=2.391 f_hz=5.8842 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20514 us
+[TEL] seq=42 rms=0.00479 peak=0.0132 crest=2.756 f_hz=5.8789 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=17907 us
+[TEL] seq=43 rms=0.00478 peak=0.0123 crest=2.575 f_hz=5.8794 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18789 us
+[TEL] seq=44 rms=0.00478 peak=0.0128 crest=2.669 f_hz=5.8825 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18779 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=45 rms=0.00506 peak=0.0126 crest=2.499 f_hz=6.3325 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20462 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[SHOCK] win=184 peak_g=1.1980 >= 0.050 buzzer latency=21531 us [I]
+[ALERT q1] seq=1 ok=1 rtt=208 ms [I]
+[STATS] uptime=480s jitter n=47932 mean=10000.5 min=4264 max=16062 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=18897 max=125053 us | alarm latency=19706 us | stack free acq=11872 proc=12400 comm=10080 env=8560 B | heap=178808 | mqtt=1
+[TEL] seq=46 rms=0.00477 peak=0.0114 crest=2.392 f_hz=5.8996 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=12123 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=0 sub_ok=0
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=47 rms=0.00474 peak=0.0122 crest=2.579 f_hz=5.7538 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=20537 us
+[SHOCK] win=192 peak_g=0.3694 >= 0.050 buzzer latency=21031 us [I]
+[ALERT q1] seq=2 ok=1 rtt=176 ms [I]
+[TEL] seq=48 rms=0.00471 peak=0.0101 crest=2.151 f_hz=5.8646 (f_sim=5.8694) T=20.3 crack=4.443 d=0.142 flags=32 infer=18698 us
+[CRACK] jump -2.054 mm (4.443 -> 2.389) >= 0.20
+[TEL] seq=49 rms=0.00490 peak=0.0130 crest=2.646 f_hz=5.8846 (f_sim=5.8694) T=20.3 crack=2.389 d=0.142 flags=32 infer=11554 us
+[ALERT q1] seq=3 ok=1 rtt=232 ms [I]
+[TEL] seq=50 rms=0.00481 peak=0.0155 crest=3.214 f_hz=1.5786 (f_sim=6.6746) T=20.3 crack=2.389 d=0.024 flags=32 infer=20290 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=51 rms=0.00456 peak=0.0111 crest=2.428 f_hz=8.5688 (f_sim=6.6746) T=20.3 crack=2.389 d=0.024 flags=32 infer=18866 us

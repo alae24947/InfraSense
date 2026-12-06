@@ -1,0 +1,30 @@
+PASS example alert accepted
+PASS example cmd_model accepted
+PASS example fog_state accepted
+PASS example status_offline accepted
+PASS example status_online accepted
+PASS example telemetry accepted
+PASS degenerate telemetry accepted
+PASS mutant 'telemetry missing f_hz' rejected (<root>: 'f_hz' is a required property)
+PASS mutant 'telemetry extra field' rejected (<root>: Additional properties are not allowed ('pwd' was unexpected))
+PASS mutant 'telemetry wrong schema' rejected (schema: 1 was expected)
+PASS mutant 'telemetry bad bldg' rejected (bldg: 'b1' is not one of ['building1', 'building2'])
+PASS mutant 'telemetry negative rms' rejected (rms_g: -0.1 is less than the minimum of 0)
+PASS mutant 'telemetry crest inconsistent' rejected (crest 3.0 != peak/rms 1.440802)
+PASS mutant 'telemetry f_hz out of band' rejected (f_hz 30.0 outside band [1, 20] (+-0.2))
+PASS mutant 'telemetry degenerate with f_hz' rejected (degenerate window must have crest = 0 and f_hz = 0)
+PASS mutant 'telemetry sim without bit 5' rejected (sim block present iff flag bit 5 (synthetic) is set)
+PASS mutant 'telemetry null t_c without bit 1' rejected (t_c/rh null iff flag bit 1 (DHT22 error))
+PASS mutant 'telemetry flags > 255' rejected (flags: 256 is greater than the maximum of 255)
+PASS mutant 'telemetry seq string' rejected (seq: '42' is not of type 'integer')
+PASS mutant 'alert bad type' rejected (type: 'fire' is not one of ['shock', 'crack_jump', 'test'])
+PASS mutant 'alert shock below threshold' rejected (shock alert below its threshold)
+PASS mutant 'alert missing seq' rejected (<root>: 'seq' is a required property)
+PASS mutant 'status bad state' rejected (state: 'sleeping' is not one of ['online', 'offline'])
+PASS mutant 'cmd_model bad version' rejected (version: '1.0' does not match '^edge-[0-9]+\\.[0-9]+\\.[0-9]+$')
+PASS mutant 'cmd_model unknown param' rejected (params: Additional properties are not allowed ('wifi_pass' was unexpec)
+PASS mutant 'cmd_model shock_g too low' rejected (params/shock_g: 0.0 is less than the minimum of 0.01)
+PASS mutant 'fog_state bad state' rejected (state: 3 is not one of [0, 1, 2])
+PASS topic parsing
+
+SELF-TEST: 28 checks, all PASS

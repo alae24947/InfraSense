@@ -1,0 +1,55 @@
+IT-8 desktop: 2026-12-06T20:36:50Z compiler=docker gcc:14 -O2 -std=c++17 -Wall -Wextra -DFEAT_CLAMP_DELTA=0 -DFEAT_USE_DOUBLE=0
+
+== test_vectors.json  (tol rel 0.001, f_hz abs 0.01) ==
+  PASS clean_sine_6.84Hz            rms 0.00424001/0.00424  peak 0.0061091/0.006109  crest 1.44082/1.44082  f_hz 6.8393/6.8393 (d=0.0000)
+  PASS noisy_sine_6.84Hz            rms 0.00476138/0.004761  peak 0.0118523/0.011852  crest 2.48925/2.48925  f_hz 6.8442/6.8442 (d=0.0000)
+  PASS shock_burst_8Hz              rms 0.00781748/0.007817  peak 0.0439245/0.043924  crest 5.61875/5.61875  f_hz 7.9646/7.9646 (d=0.0000)
+  PASS flat_offset_degenerate       degenerate: crest=0 f_hz=0 rms=0
+  PASS clean_sine_12Hz              rms 0.00282568/0.002826  peak 0.00400177/0.004002  crest 1.41622/1.41622  f_hz 11.9938/11.9938 (d=0.0000)
+  PASS noisy_sine_9.10Hz            rms 0.00360228/0.003602  peak 0.00756444/0.007564  crest 2.0999/2.09991  f_hz 9.1081/9.1081 (d=0.0000)
+
+SUMMARY: 6 PASS, 0 INFO, 0 FAIL
+
+== test_vectors_extra.json  (tol rel 0.001, f_hz abs 0.01) ==
+  PASS clean_sine_1.0Hz             rms 0.00275688/0.00275688  peak 0.00447812/0.00447812  crest 1.62434/1.62434  f_hz 0.9982/0.9982 (d=0.0000)
+  PASS clean_sine_1.2Hz             rms 0.00281605/0.00281605  peak 0.00405207/0.00405207  crest 1.43892/1.43892  f_hz 1.2023/1.2023 (d=0.0000)
+  PASS clean_sine_2.0Hz             rms 0.00280657/0.00280657  peak 0.00403441/0.00403441  crest 1.43748/1.43748  f_hz 2.0036/2.0036 (d=0.0000)
+  PASS clean_sine_3.0Hz             rms 0.00280292/0.00280292  peak 0.004134/0.004134  crest 1.47489/1.47489  f_hz 2.9939/2.9939 (d=0.0000)
+  PASS clean_sine_5.0Hz             rms 0.00284522/0.00284522  peak 0.00398704/0.00398704  crest 1.40131/1.40131  f_hz 4.9946/4.9946 (d=0.0000)
+  PASS clean_sine_6.84Hz            rms 0.00282677/0.00282677  peak 0.00407075/0.00407075  crest 1.44007/1.44007  f_hz 6.8393/6.8393 (d=0.0000)
+  PASS clean_sine_9.1Hz             rms 0.00282655/0.00282655  peak 0.00402849/0.00402849  crest 1.42523/1.42523  f_hz 9.1062/9.1062 (d=0.0000)
+  PASS clean_sine_12.0Hz            rms 0.00282626/0.00282626  peak 0.00400634/0.00400634  crest 1.41754/1.41754  f_hz 11.9938/11.9938 (d=0.0000)
+  PASS clean_sine_15.0Hz            rms 0.00282676/0.00282676  peak 0.00399433/0.00399433  crest 1.41304/1.41304  f_hz 15.0047/15.0047 (d=0.0000)
+  PASS clean_sine_19.5Hz            rms 0.00283108/0.00283108  peak 0.00400117/0.00400117  crest 1.4133/1.4133  f_hz 19.4975/19.4975 (d=0.0000)
+  PASS clean_sine_20.0Hz            rms 0.00282492/0.00282492  peak 0.00396174/0.00396174  crest 1.40243/1.40243  f_hz 20.0054/20.0054 (d=0.0000)
+  PASS damped_6.84Hz_0              rms 0.00513865/0.00513865  peak 0.0139537/0.0139537  crest 2.71545/2.71545  f_hz 6.9058/6.9058 (d=0.0000)
+  PASS damped_6.84Hz_1              rms 0.00478784/0.00478784  peak 0.0151803/0.0151803  crest 3.1706/3.1706  f_hz 6.8542/6.8542 (d=0.0000)
+  PASS damped_6.84Hz_2              rms 0.00465538/0.00465538  peak 0.0121656/0.0121656  crest 2.61324/2.61324  f_hz 7.0943/7.0943 (d=0.0000)
+  PASS damped_6.84Hz_3              rms 0.00468321/0.00468321  peak 0.0141079/0.0141079  crest 3.01244/3.01244  f_hz 6.9230/6.9230 (d=0.0000)
+  PASS damped_9.1Hz_0               rms 0.00454038/0.00454038  peak 0.0126311/0.0126311  crest 2.78195/2.78195  f_hz 8.8466/8.8466 (d=0.0000)
+  PASS damped_9.1Hz_1               rms 0.00512711/0.00512711  peak 0.0142521/0.0142521  crest 2.77975/2.77975  f_hz 9.2087/9.2087 (d=0.0000)
+  PASS damped_9.1Hz_2               rms 0.00516971/0.00516971  peak 0.013038/0.013038  crest 2.522/2.522  f_hz 8.8851/8.8851 (d=0.0000)
+  PASS damped_9.1Hz_3               rms 0.00510028/0.00510028  peak 0.0131223/0.0131223  crest 2.57285/2.57285  f_hz 9.0171/9.0171 (d=0.0000)
+  PASS noise_only_0                 rms 0.00278035/0.00278035  peak 0.00830906/0.00830906  crest 2.98849/2.98849  f_hz 2.5952/2.5952 (d=0.0000)
+  PASS noise_only_1                 rms 0.0027392/0.0027392  peak 0.00875732/0.00875732  crest 3.19704/3.19704  f_hz 18.6872/18.6872 (d=0.0000)
+  PASS noise_only_2                 rms 0.00275746/0.00275746  peak 0.00737975/0.00737975  crest 2.67628/2.67628  f_hz 9.1629/9.1629 (d=0.0000)
+  PASS noise_only_3                 rms 0.00268926/0.00268926  peak 0.0108721/0.0108721  crest 4.04277/4.04277  f_hz 13.6400/13.6400 (d=0.0000)
+  INFO out_of_band_25Hz             f_hz differs (informational vector) | rms 0.00282843/0.00282843  peak 0.004/0.004  crest 1.41421/1.41421  f_hz 14.3343/14.8661 (d=0.5318)
+  PASS shock_0.03g                  rms 0.00747262/0.00747262  peak 0.0312786/0.0312786  crest 4.18576/4.18576  f_hz 6.8471/6.8471 (d=0.0000)
+  PASS shock_0.05g                  rms 0.00898627/0.00898627  peak 0.0437963/0.0437963  crest 4.8737/4.8737  f_hz 7.0726/7.0726 (d=0.0000)
+  PASS shock_0.08g                  rms 0.0146156/0.0146156  peak 0.0777502/0.0777502  crest 5.31968/5.31968  f_hz 6.8138/6.8138 (d=0.0000)
+  PASS shock_0.15g                  rms 0.0226983/0.0226983  peak 0.12209/0.12209  crest 5.37881/5.37881  f_hz 6.6049/6.6049 (d=0.0000)
+  PASS shock_0.3g                   rms 0.0476958/0.0476958  peak 0.260866/0.260866  crest 5.46938/5.46938  f_hz 6.7459/6.7459 (d=0.0000)
+  PASS flat_0.98                    degenerate: crest=0 f_hz=0 rms=0
+  PASS zeros                        degenerate: crest=0 f_hz=0 rms=0
+  PASS flat_float_residue           degenerate: crest=0 f_hz=0 rms=2.47e-07
+  PASS spike_fault_0                rms 0.131538/0.131538  peak 1.53439/1.53439  crest 11.665/11.665  f_hz 8.1156/8.1156 (d=0.0000)
+  PASS spike_fault_1                rms 0.120247/0.120247  peak 1.41062/1.41062  crest 11.7309/11.7309  f_hz 19.5279/19.5279 (d=0.0000)
+  PASS spike_fault_2                rms 0.159815/0.159815  peak 1.84134/1.84134  crest 11.5217/11.5217  f_hz 13.3239/13.3239 (d=0.0000)
+  PASS amplitude_0.001g_sine_9Hz    rms 0.000706494/0.000706494  peak 0.00100028/0.00100028  crest 1.41583/1.41583  f_hz 9.0013/9.0013 (d=0.0000)
+  PASS amplitude_0.002g_sine_9Hz    rms 0.001413/0.001413  peak 0.00200055/0.00200055  crest 1.41582/1.41582  f_hz 9.0013/9.0013 (d=0.0000)
+  PASS amplitude_0.02g_sine_9Hz     rms 0.0141299/0.0141299  peak 0.0200055/0.0200055  crest 1.41582/1.41582  f_hz 9.0013/9.0013 (d=0.0000)
+  PASS amplitude_0.1g_sine_9Hz      rms 0.0706497/0.0706497  peak 0.100027/0.100027  crest 1.41582/1.41582  f_hz 9.0013/9.0013 (d=0.0000)
+
+SUMMARY: 38 PASS, 1 INFO, 0 FAIL
+IT-8 desktop (clamp0_float): PASS (0 FAIL)

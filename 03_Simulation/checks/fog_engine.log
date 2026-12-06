@@ -1,0 +1,12 @@
+PASS healthy at 10 degC stays Normal after warm-up (max d_med 0.0007)
+PASS healthy at 20 degC stays Normal after warm-up (max d_med -0.0007)
+PASS healthy at 30 degC stays Normal after warm-up (max d_med -0.0021)
+PASS damage ramp: 0 -> 1 at msg 27 -> 2 at msg 68
+PASS no state flapping back on a monotone ramp (median K=12)
+PASS 13 flagged windows ignored, state stays Normal
+PASS flagged windows stored with valid=0
+PASS QoS duplicate (same seq) stored once
+PASS 3 invalid messages rejected and logged (crest, not JSON, bldg/topic mismatch)
+PASS 30 fog/state messages valid against the contract
+
+FOG ENGINE: 10/10 PASS

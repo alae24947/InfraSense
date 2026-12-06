@@ -1,0 +1,37 @@
+PASS f_hz ~ 6.84 Hz at 20 degC, d = 0 (mean f_hz over 20 windows = 6.8359, f_sim = 6.8400)
+PASS f_hz falls with the damage pot and tracks f_sim within 0.05 Hz  d=0.00:6.838 d=0.03:6.639 d=0.06:6.435 d=0.10:6.154 d=0.15:5.812
+PASS temperature effect has the configured sign (10 degC 6.8978 > 30 degC 6.7723, alpha < 0)
+PASS no shock alarm on 500 nominal windows (0 false alarms, max nominal peak_g 0.0176 < 0.05)
+PASS accelX slider step 0.3 g mid-window -> shock (peak_g 0.1607)
+PASS step 0.1 g near window end -> shock 
+PASS constant MPU value without injection -> degenerate window, no alarm 
+PASS valid DHT22 + crack in range -> no env flag 
+PASS DHT NaN + crack at rail -> bits 1 and 2 
+PASS DHT range/status rules 
+PASS crack +0.30 mm in 2 s -> crack_jump 
+PASS jump to the rail (sensor fault) -> no crack_jump 
+PASS crack +0.05 mm -> no alert 
+     telemetry 291 B: {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":1796457600000,"fw":"edge-0.1.0","rms_g":0.00493623,"peak_g":0.01162199,"crest":2.354426,"f_hz":6.8376,"t_c":21.50,"rh":54.0,"crack_mm":0.488,"flags":32,"n_win":4,"overflow":0,"sim":{"f_sim_hz":6.8297,"d":0.0000,"a_rms_g":0.0040}}
+PASS telemetry fits the MQTT buffer 
+PASS telemetry with DHT error (nulls) + crack rail + no clock 
+PASS too-small buffer is detected (no truncated JSON sent) 
+PASS cmd/model accept: README Step 1a downlink (ok)
+PASS cmd/model accept: params applied (ok)
+PASS cmd/model accept: any key order + spaces (ok)
+PASS cmd/model reject: same version (version not newer)
+PASS cmd/model reject: older version (version not newer)
+PASS cmd/model reject: schema 2 (schema != 1)
+PASS cmd/model reject: unknown param (unknown param)
+PASS cmd/model reject: shock_g out of range (shock_g out of [0.01, 2])
+PASS cmd/model reject: non-integer N (telemetry_every_n_windows out of 1..64)
+PASS cmd/model reject: unknown key (unknown key)
+PASS cmd/model reject: missing params (missing schema/version/params)
+PASS cmd/model reject: bad version format (bad version)
+PASS cmd/model reject: trailing data (trailing data)
+PASS cmd/model reject: not JSON (malformed JSON)
+PASS cmd/model reject: empty (retained clear) (malformed JSON)
+PASS accepted params update only the given keys 
+
+EDGE LOGIC: all PASS (0 FAIL)
+
+LOG C:/Users/Alae/InfraSense/03_Simulation/checks/edge_messages.log: 10 accepted, 0 rejected (0 on cmd/model)

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/fog_state.schema.json",
+  "title": "Fog decision (topic m2i2a/equipe21/<bldg>/fog/state, QoS 1, retained; Fog only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "bldg", "ts_ms", "state", "f_med_hz", "n_valid"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "bldg": {"$ref": "common.schema.json#/$defs/bldg"},
+    "ts_ms": {"$ref": "common.schema.json#/$defs/ts_ms"},
+    "state": {"enum": [0, 1, 2], "description": "0 Normal, 1 Surveillance, 2 Danger (dataset state_label)"},
+    "f_med_hz": {"type": ["number", "null"], "description": "median f_hz of the last K valid windows (K = 12 provisional, P12)"},
+    "f_comp_hz": {"type": ["number", "null"], "description": "temperature-compensated frequency at 20 degC"},
+    "resid_rel": {"type": ["number", "null"]},
+    "n_valid": {"type": "integer", "minimum": 0},
+    "method": {"type": "string"}
+  }
+}

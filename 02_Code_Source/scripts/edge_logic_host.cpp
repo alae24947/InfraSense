@@ -1,0 +1,144 @@
+// Host test of edge/edge_logic.h + edge/features_edge.h (the exact code the ESP32 runs, minus hardware).
+// Prints PASS/FAIL lines, writes the generated MQTT messages as a `mosquitto_sub -v` log to argv[1]
+// (checked afterwards by validate_contract.py --strict). Exit 1 on any FAIL.
+#include <cstdio>
+#include <cstring>
+#include <cmath>
+#include <initializer_list>
+#include "config.h"
+#include "features_edge.h"
+#include "edge_logic.h"
+
+static int fails = 0;
+static void check(bool ok, const char* what, const char* detail = "") {
+  std::printf("%s %s %s\n", ok ? "PASS" : "FAIL", what, detail);
+  if (!ok) fails++;
+}
+
+static EdgeFeatures sim_window(SimVibration& s, float t_c, float d, float offset_g, float step_g = 0, int step_at = -1) {
+  float x[FEAT_N];
+  for (int i = 0; i < FEAT_N; i++) x[i] = offset_g + (i >= step_at && step_at >= 0 ? step_g : 0) + s.next(t_c, d);
+  return compute_features(x);
+}
+
+static double mean_f(float t_c, float d, int nwin, uint32_t seed) {
+  SimVibration s; s.init(SIM_F0_HZ, SIM_ALPHA_PCT_PER_C, SIM_T_REF_C, SIM_A_RMS_G, SIM_NOISE_RMS_G, FEAT_FS_HZ, seed);
+  double acc = 0;
+  for (int w = 0; w < nwin; w++) acc += sim_window(s, t_c, d, 0.0f).f_hz;
+  return acc / nwin;
+}
+
+int main(int argc, char** argv) {
+  char buf[MQTT_BUF], det[200];
+  FILE* log = std::fopen(argc > 1 ? argv[1] : "edge_messages.log", "w");
+
+  // 1. physics: f_hz follows f_sim (README Step 3 pass criteria)
+  SimVibration s; s.init(SIM_F0_HZ, SIM_ALPHA_PCT_PER_C, SIM_T_REF_C, SIM_A_RMS_G, SIM_NOISE_RMS_G, FEAT_FS_HZ, 7);
+  double f20 = mean_f(20, 0, 20, 1);
+  std::snprintf(det, sizeof det, "(mean f_hz over 20 windows = %.4f, f_sim = %.4f)", f20, s.f_sim(20, 0));
+  check(std::fabs(f20 - 6.84) < 0.05, "f_hz ~ 6.84 Hz at 20 degC, d = 0", det);
+  double prev = 1e9; bool mono = true; char dl[160] = "";
+  for (float d : {0.0f, 0.03f, 0.06f, 0.10f, 0.15f}) {
+    double f = mean_f(20, d, 10, 3);
+    std::snprintf(dl + std::strlen(dl), sizeof dl - std::strlen(dl), " d=%.2f:%.3f", d, f);
+    if (f >= prev) mono = false;
+    if (std::fabs(f - s.f_sim(20, d)) > 0.05) mono = false;
+    prev = f;
+  }
+  check(mono, "f_hz falls with the damage pot and tracks f_sim within 0.05 Hz", dl);
+  double f30 = mean_f(30, 0, 10, 5), f10 = mean_f(10, 0, 10, 5);
+  std::snprintf(det, sizeof det, "(10 degC %.4f > 30 degC %.4f, alpha < 0)", f10, f30);
+  check(f10 > f30, "temperature effect has the configured sign", det);
+
+  // 2. shock rule: no false alarm on 500 nominal windows (~21 min); a 0.3 g step and a 0.1 g step are caught
+  int fa = 0; float maxpk = 0;
+  for (int w = 0; w < 500; w++) {
+    EdgeFeatures f = sim_window(s, 20, 0, 0.0f);
+    if (shock_rule(f.peak_g, SHOCK_G_DEFAULT)) fa++;
+    if (f.peak_g > maxpk) maxpk = f.peak_g;
+  }
+  std::snprintf(det, sizeof det, "(%d false alarms, max nominal peak_g %.4f < %.2f)", fa, maxpk, SHOCK_G_DEFAULT);
+  check(fa == 0, "no shock alarm on 500 nominal windows", det);
+  EdgeFeatures fs = sim_window(s, 20, 0, 1.0f, 0.3f, 128);
+  std::snprintf(det, sizeof det, "(peak_g %.4f)", fs.peak_g);
+  check(shock_rule(fs.peak_g, SHOCK_G_DEFAULT), "accelX slider step 0.3 g mid-window -> shock", det);
+  EdgeFeatures fs2 = sim_window(s, 20, 0, 0.0f, 0.1f, 200);
+  check(shock_rule(fs2.peak_g, SHOCK_G_DEFAULT), "step 0.1 g near window end -> shock");
+  EdgeFeatures flat;
+  { float x[FEAT_N]; for (int i = 0; i < FEAT_N; i++) x[i] = 1.0f; flat = compute_features(x); }
+  check(flat.crest == 0 && flat.f_hz == 0 && !shock_rule(flat.peak_g, SHOCK_G_DEFAULT),
+        "constant MPU value without injection -> degenerate window, no alarm");
+
+  // 3. env flags and crack jump
+  EnvReading e{21.5f, 54.0f, true, 400, adc_to_mm(400, CRACK_RANGE_MM), 0.0f};
+  check(env_flags(e, CRACK_RAIL_ADC) == 0, "valid DHT22 + crack in range -> no env flag");
+  EnvReading ebad = e; ebad.dht_ok = dht_valid(true, NAN, 50); ebad.crack_raw = 4095;
+  check(env_flags(ebad, CRACK_RAIL_ADC) == (FLAG_DHT_ERR | FLAG_CRACK_ERR), "DHT NaN + crack at rail -> bits 1 and 2");
+  check(!dht_valid(true, 120, 50) && !dht_valid(false, 20, 50) && dht_valid(true, 20, 50), "DHT range/status rules");
+  float dd;
+  check(crack_jump_rule(0.40f, true, 0.70f, true, CRACK_JUMP_MM_DEFAULT, &dd), "crack +0.30 mm in 2 s -> crack_jump");
+  check(!crack_jump_rule(0.40f, true, 5.0f, false, CRACK_JUMP_MM_DEFAULT, &dd), "jump to the rail (sensor fault) -> no crack_jump");
+  check(!crack_jump_rule(0.40f, true, 0.45f, true, CRACK_JUMP_MM_DEFAULT, &dd), "crack +0.05 mm -> no alert");
+
+  // 4. messages -> log for IT-1
+  const char* T = "m2i2a/equipe21/building1/";
+  EdgeFeatures f = sim_window(s, 21.5f, 0, 0.0f);
+  TelemetryIn m{NODE_ID, BLDG, FW_VERSION, 0, 1796457600000ULL, f.rms_g, f.peak_g, f.crest, f.f_hz, e,
+                (uint8_t)(FLAG_SYNTHETIC | env_flags(e, CRACK_RAIL_ADC)), 4, 0, s.f_sim(21.5f, 0), SIM_A_RMS_G};
+  int n = build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
+  std::printf("     telemetry %d B: %s\n", n, buf);
+  check(n > 0 && n < 400, "telemetry fits the MQTT buffer");
+  m.seq = 1; m.env = ebad; m.flags = FLAG_SYNTHETIC | env_flags(ebad, CRACK_RAIL_ADC) | FLAG_NO_CLOCK; m.ts_ms = 61234;
+  m.env.crack_mm = adc_to_mm(4095, CRACK_RANGE_MM);
+  check(build_telemetry(buf, sizeof buf, m) > 0, "telemetry with DHT error (nulls) + crack rail + no clock");
+  std::fprintf(log, "%stelemetry %s\n", T, buf);
+  m.seq = 2; m.env = e; m.rms_g = flat.rms_g; m.peak_g = flat.peak_g; m.crest = 0; m.f_hz = 0; m.flags = FLAG_SYNTHETIC;
+  build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
+  m.seq = 3; m.rms_g = fs.rms_g; m.peak_g = fs.peak_g; m.crest = fs.crest; m.f_hz = fs.f_hz; m.flags = FLAG_SYNTHETIC | FLAG_SHOCK | FLAG_OVERFLOW; m.overflow = 2;
+  build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
+  m.seq = 4; m.flags = 0; m.rms_g = f.rms_g; m.peak_g = f.peak_g; m.crest = f.crest; m.f_hz = f.f_hz;   // real sensor, no sim block
+  build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
+  build_alert(buf, sizeof buf, NODE_ID, BLDG, 0, 1796457612340ULL, "shock", fs.peak_g, SHOCK_G_DEFAULT, 912, FLAG_SYNTHETIC | FLAG_SHOCK);
+  std::fprintf(log, "%salert %s\n", T, buf);
+  build_alert(buf, sizeof buf, NODE_ID, BLDG, 1, 1796457614000ULL, "crack_jump", 0.30f, CRACK_JUMP_MM_DEFAULT, 0, FLAG_SYNTHETIC);
+  std::fprintf(log, "%salert %s\n", T, buf);
+  build_alert(buf, sizeof buf, NODE_ID, BLDG, 2, 1796457615000ULL, "test", 0, 0, 0, FLAG_SYNTHETIC);
+  std::fprintf(log, "%salert %s\n", T, buf);
+  build_status(buf, sizeof buf, NODE_ID, true, FW_VERSION, FW_VERSION, 1796457600000ULL); std::fprintf(log, "%sstatus %s\n", T, buf);
+  build_status(buf, sizeof buf, NODE_ID, false, "", "", 0); std::fprintf(log, "%sstatus %s\n", T, buf);
+  check(build_telemetry(buf, 40, m) == -1, "too-small buffer is detected (no truncated JSON sent)");
+
+  // 5. cmd/model parser
+  ModelParams cur{SHOCK_G_DEFAULT, CRACK_JUMP_MM_DEFAULT, TELEMETRY_EVERY_N_WINDOWS}, out = cur;
+  char ver[24]; const char* why;
+  struct { const char* json; bool ok; const char* name; } cases[] = {
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{}}", true, "README Step 1a downlink"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.0\",\"params\":{\"shock_g\":0.08,\"telemetry_every_n_windows\":2}}", true, "params applied"},
+    {" { \"params\" : { \"crack_jump_mm\" : 0.5 } , \"version\" : \"edge-1.0.0\" , \"schema\" : 1 } ", true, "any key order + spaces"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.0\",\"params\":{}}", false, "same version"},
+    {"{\"schema\":1,\"version\":\"edge-0.0.9\",\"params\":{}}", false, "older version"},
+    {"{\"schema\":2,\"version\":\"edge-0.1.1\",\"params\":{}}", false, "schema 2"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"wifi_pass\":1}}", false, "unknown param"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"shock_g\":0}}", false, "shock_g out of range"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"telemetry_every_n_windows\":2.5}}", false, "non-integer N"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{},\"cmd\":\"reboot\"}", false, "unknown key"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\"}", false, "missing params"},
+    {"{\"schema\":1,\"version\":\"1.0\",\"params\":{}}", false, "bad version format"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{}} x", false, "trailing data"},
+    {"hack", false, "not JSON"},
+    {"", false, "empty (retained clear)"},
+  };
+  for (auto& c : cases) {
+    bool ok = parse_cmd_model(c.json, FW_VERSION, cur, &out, ver, sizeof ver, &why);
+    std::snprintf(det, sizeof det, "(%s)", why);
+    char name[120]; std::snprintf(name, sizeof name, "cmd/model %s: %s", c.ok ? "accept" : "reject", c.name);
+    check(ok == c.ok, name, det);
+  }
+  parse_cmd_model(cases[1].json, FW_VERSION, cur, &out, ver, sizeof ver, &why);
+  check(out.shock_g == 0.08f && out.telemetry_every_n_windows == 2 && out.crack_jump_mm == cur.crack_jump_mm &&
+        !std::strcmp(ver, "edge-0.2.0"), "accepted params update only the given keys");
+
+  std::fclose(log);
+  std::printf("\nEDGE LOGIC: %s (%d FAIL)\n", fails ? "FAIL" : "all PASS", fails);
+  return fails ? 1 : 0;
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" font-family="sans-serif" font-size="12">
+<rect width="1000" height="260" fill="white"/>
+<text x="190" y="20" font-size="14">InfraSense Edge chronogram (530-570 ms of the trace, simulator clock [I])</text>
+<text x="10" y="62">acq (prio 4, core 1)</text>
+<line x1="190" y1="70" x2="980" y2="70" stroke="#ccc"/>
+<rect x="190.55" y="48" width="13.75" height="22" fill="#2b6cb0"/>
+<rect x="387.78" y="48" width="11.75" height="22" fill="#2b6cb0"/>
+<rect x="585.57" y="48" width="13.61" height="22" fill="#2b6cb0"/>
+<rect x="783.09" y="48" width="11.83" height="22" fill="#2b6cb0"/>
+<text x="10" y="112">proc (prio 3, core 1)</text>
+<line x1="190" y1="120" x2="980" y2="120" stroke="#ccc"/>
+<rect x="400.26" y="98" width="495.33" height="22" fill="#c05621"/>
+<text x="10" y="162">comm (prio 2, core 0)</text>
+<line x1="190" y1="170" x2="980" y2="170" stroke="#ccc"/>
+<rect x="755.88" y="148" width="1.00" height="22" fill="#2f855a"/>
+<rect x="862.98" y="148" width="1.00" height="22" fill="#2f855a"/>
+<rect x="864.07" y="148" width="1.00" height="22" fill="#2f855a"/>
+<text x="10" y="212">env (prio 1, core 0)</text>
+<line x1="190" y1="220" x2="980" y2="220" stroke="#ccc"/>
+<line x1="190.0" y1="235" x2="190.0" y2="240" stroke="black"/>
+<text x="190.0" y="254" text-anchor="middle">530 ms</text>
+<line x1="288.8" y1="235" x2="288.8" y2="240" stroke="black"/>
+<text x="288.8" y="254" text-anchor="middle">535 ms</text>
+<line x1="387.5" y1="235" x2="387.5" y2="240" stroke="black"/>
+<text x="387.5" y="254" text-anchor="middle">540 ms</text>
+<line x1="486.2" y1="235" x2="486.2" y2="240" stroke="black"/>
+<text x="486.2" y="254" text-anchor="middle">545 ms</text>
+<line x1="585.0" y1="235" x2="585.0" y2="240" stroke="black"/>
+<text x="585.0" y="254" text-anchor="middle">550 ms</text>
+<line x1="683.8" y1="235" x2="683.8" y2="240" stroke="black"/>
+<text x="683.8" y="254" text-anchor="middle">555 ms</text>
+<line x1="782.5" y1="235" x2="782.5" y2="240" stroke="black"/>
+<text x="782.5" y="254" text-anchor="middle">560 ms</text>
+<line x1="881.2" y1="235" x2="881.2" y2="240" stroke="black"/>
+<text x="881.2" y="254" text-anchor="middle">565 ms</text>
+<line x1="980.0" y1="235" x2="980.0" y2="240" stroke="black"/>
+<text x="980.0" y="254" text-anchor="middle">570 ms</text>
+</svg>

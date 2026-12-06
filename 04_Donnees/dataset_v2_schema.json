@@ -1,0 +1,256 @@
+{
+  "dataset": "dataset_v2.csv",
+  "generator": "02_Code_Source/ia/dataset_generation/generate_v2.py + gen_config_v2.py (seed 2027)",
+  "status": "column order = Sabrina's 17 contract columns + d_true (unchanged from v1). Value vocabularies kept from v0/v1 (decision Alae, data owner, 3 Dec 2026; not yet confirmed by Sabrina). Crack gauge range 0-5 mm is PROVISIONAL [A].",
+  "row": "one raw 256-sample window (2.56 s at 100 Hz), features from the shared features.py; one row every 10 min inside a sequence",
+  "observed_ranges": "measured on dataset_v2.csv seed 2027 (synthetic), not physical limits",
+  "columns": [
+    {
+      "name": "seq_id",
+      "type": "int",
+      "unit": null,
+      "observed_range": [
+        1,
+        248
+      ],
+      "role": "id",
+      "description": "sequence id; a sequence is never split across train/val/test"
+    },
+    {
+      "name": "bldg",
+      "type": "str",
+      "unit": null,
+      "values": [
+        "building1",
+        "building2"
+      ],
+      "role": "id",
+      "description": "simulated building (v0 vocabulary; b1/b2 proposed, not agreed)"
+    },
+    {
+      "name": "ts_ms",
+      "type": "int",
+      "unit": "ms since Unix epoch, UTC",
+      "role": "time",
+      "description": "window timestamp; timeline 2026-01-01 + 365 days per building"
+    },
+    {
+      "name": "t_c",
+      "type": "float",
+      "unit": "degC",
+      "observed_range": [
+        8.18,
+        31.59
+      ],
+      "role": "model input",
+      "description": "air/wall temperature [A] seasonal + daily + offset + noise"
+    },
+    {
+      "name": "rh",
+      "type": "float",
+      "unit": "%",
+      "observed_range": [
+        38.9,
+        70.2
+      ],
+      "role": "forbidden input",
+      "description": "relative humidity, 55 - (t_c - 20) + noise [A]; not a model input in v1"
+    },
+    {
+      "name": "crack_mm",
+      "type": "float",
+      "unit": "mm",
+      "observed_range": [
+        0.0,
+        5.0
+      ],
+      "role": "model input",
+      "description": "crack gauge reading = base + 5*d + thermal + drift + noise [A], clipped to the gauge range; 0 and 5 mm (rails) only in crack_oor faults. Range 0-5 mm is PROVISIONAL [A]: firmware mapping reported by Yasmine, not yet in the contract",
+      "valid_range": [
+        0.0,
+        5.0
+      ]
+    },
+    {
+      "name": "rms_g",
+      "type": "float",
+      "unit": "g",
+      "observed_range": [
+        0.0,
+        0.194803
+      ],
+      "role": "model input (edge feature 1)",
+      "description": "rms of the mean-removed window"
+    },
+    {
+      "name": "peak_g",
+      "type": "float",
+      "unit": "g",
+      "observed_range": [
+        0.0,
+        1.986093
+      ],
+      "role": "model input (edge feature 2)",
+      "description": "max |x| of the mean-removed window"
+    },
+    {
+      "name": "crest",
+      "type": "float",
+      "unit": "1",
+      "observed_range": [
+        0.0,
+        15.960824
+      ],
+      "role": "model input (edge feature 3)",
+      "description": "peak_g / rms_g; 0 if rms_g < 1e-6"
+    },
+    {
+      "name": "f_hz",
+      "type": "float",
+      "unit": "Hz",
+      "observed_range": [
+        0.0,
+        20.0688
+      ],
+      "role": "model input (edge feature 4)",
+      "description": "dominant frequency, Hann + log-parabola on bins 3..51; 0 if rms_g < 1e-6; can exceed 20 Hz slightly on spike/noise windows (no clamping, contract)"
+    },
+    {
+      "name": "f_healthy_hz",
+      "type": "float",
+      "unit": "Hz",
+      "observed_range": [
+        6.772,
+        9.2291
+      ],
+      "role": "forbidden input (answer key)",
+      "description": "noise-free healthy frequency at t_c; evaluation only"
+    },
+    {
+      "name": "regime",
+      "type": "str",
+      "unit": null,
+      "values": [
+        "healthy",
+        "shock",
+        "sensor_fault",
+        "crack_progression"
+      ],
+      "role": "label (sequence type)",
+      "description": "scenario of the whole sequence, not a row label; v2 variants are in dataset_v2_sequences.csv"
+    },
+    {
+      "name": "fault_type",
+      "type": "str",
+      "unit": null,
+      "values": [
+        "none",
+        "stuck",
+        "dropout",
+        "spike",
+        "drift",
+        "crack_oor",
+        "crack_stuck"
+      ],
+      "role": "label",
+      "description": "injected sensor fault in this window; none outside fault episodes. A row is flagged as faulty iff fault_type != none"
+    },
+    {
+      "name": "fault_sensor",
+      "type": "str",
+      "unit": null,
+      "values": [
+        "none",
+        "mpu6050",
+        "crack"
+      ],
+      "role": "label",
+      "description": "sensor affected by fault_type; none iff fault_type is none"
+    },
+    {
+      "name": "shock_label",
+      "type": "int",
+      "unit": null,
+      "values": [
+        0,
+        1
+      ],
+      "role": "label",
+      "description": "1 iff a shock was injected in this window"
+    },
+    {
+      "name": "state_label",
+      "type": "int",
+      "unit": null,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "role": "label",
+      "description": "structural truth from d_true: 0 Normal, 1 Surveillance (d >= 0.02), 2 Danger (d >= 0.06) [A]; shocks and faults never change it"
+    },
+    {
+      "name": "split",
+      "type": "str",
+      "unit": null,
+      "values": [
+        "train",
+        "val",
+        "test"
+      ],
+      "role": "split",
+      "description": "chronological block per building: train | 3 d gap | val | 3 d gap | test"
+    },
+    {
+      "name": "d_true",
+      "type": "float",
+      "unit": "1 (fraction)",
+      "observed_range": [
+        0.0,
+        0.119574
+      ],
+      "role": "forbidden input (answer key)",
+      "description": "noise-free damage fraction 1 - f_damaged / f_healthy(T)"
+    }
+  ],
+  "model_inputs_default": [
+    "t_c",
+    "crack_mm",
+    "rms_g",
+    "peak_g",
+    "crest",
+    "f_hz"
+  ],
+  "forbidden_inputs": [
+    "seq_id",
+    "bldg",
+    "ts_ms",
+    "rh",
+    "f_healthy_hz",
+    "regime",
+    "fault_type",
+    "fault_sensor",
+    "shock_label",
+    "state_label",
+    "split",
+    "d_true"
+  ],
+  "companion_file": {
+    "name": "dataset_v2_sequences.csv",
+    "role": "evaluation only, never a model input",
+    "columns": {
+      "seq_id": "sequence id",
+      "bldg": "building",
+      "split": "split",
+      "regime": "sequence scenario",
+      "variant": "none | benign_crack (healthy, gauge opens, d=0) | no_crack_gauge (crack, d>0, gauge does not open)",
+      "dmax": "final damage fraction of a crack sequence, 0 otherwise",
+      "benign_mm": "benign gauge opening amplitude (mm), 0 otherwise",
+      "n_rows": "rows in the sequence",
+      "ts_start_ms": "first timestamp",
+      "ts_end_ms": "last timestamp",
+      "fault_episodes": "type@first-last;... row indexes inside the sequence (sensor_fault sequences only)"
+    }
+  }
+}

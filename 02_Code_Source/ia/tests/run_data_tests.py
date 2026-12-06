@@ -43,14 +43,32 @@ def norm_md5(p):
     return hashlib.md5(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def same_csv(a, b, rtol=1e-9):
+    """Byte-identical (line endings normalised) -> 'identical'; else same shape/text columns and numeric
+    columns within rtol -> 'within rtol' (float round-off between numpy/BLAS builds, README P9); else None."""
+    if norm_md5(a) == norm_md5(b):
+        return "identical"
+    da, db = pd.read_csv(a), pd.read_csv(b)
+    if da.shape != db.shape or list(da.columns) != list(db.columns):
+        return None
+    for col in da.columns:
+        if pd.api.types.is_numeric_dtype(da[col]) and pd.api.types.is_numeric_dtype(db[col]):
+            if not np.allclose(da[col].to_numpy(float), db[col].to_numpy(float), rtol=rtol, atol=0, equal_nan=True):
+                return None
+        elif not da[col].astype(str).equals(db[col].astype(str)):
+            return None
+    return f"within rtol {rtol:g}"
+
+
 TMP = Path(tempfile.mkdtemp(prefix="infrasense_tests_"))
 
 
 @test
 def v1_reproducible():
     run(["generate_v1.py", "--out", str(TMP / "v1.csv")], GEN)
-    assert norm_md5(TMP / "v1.csv") == norm_md5(DATA / "dataset_v1.csv"), "regenerated v1 differs from 04_Donnees/dataset_v1.csv"
-    return "(v1 regenerated identical)"
+    how = same_csv(TMP / "v1.csv", DATA / "dataset_v1.csv")
+    assert how, "regenerated v1 differs from 04_Donnees/dataset_v1.csv (beyond float round-off)"
+    return f"(v1 regenerated {how})"
 
 
 @test

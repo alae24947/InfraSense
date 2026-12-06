@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/status.schema.json",
+  "title": "Status (topic m2i2a/equipe21/<bldg>/status, QoS 1, retained; offline payload is the Last Will)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "node", "state"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "node": {"$ref": "common.schema.json#/$defs/node"},
+    "state": {"enum": ["online", "offline"]},
+    "fw": {"$ref": "common.schema.json#/$defs/version"},
+    "model": {"$ref": "common.schema.json#/$defs/version"},
+    "ts_ms": {"$ref": "common.schema.json#/$defs/ts_ms"}
+  }
+}

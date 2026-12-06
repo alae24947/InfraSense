@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/common.schema.json",
+  "title": "InfraSense common definitions (contract schema 1, proposal)",
+  "$defs": {
+    "schema_version": {"const": 1},
+    "node": {"type": "string", "pattern": "^node[0-9]{1,3}$", "description": "Edge node id"},
+    "bldg": {"enum": ["building1", "building2"], "description": "same vocabulary as dataset column bldg"},
+    "seq": {"type": "integer", "minimum": 0, "maximum": 4294967295, "description": "per-node message counter, +1 per message of this type, restarts at 0 on reboot"},
+    "ts_ms": {"type": "integer", "minimum": 0, "description": "ms since Unix epoch UTC (NTP); uptime ms if flag bit 6 is set"},
+    "flags": {
+      "type": "integer", "minimum": 0, "maximum": 255,
+      "description": "bit0 MPU6050 error | bit1 DHT22 error | bit2 crack sensor error (out of range or stuck) | bit3 acquisition overflow (samples dropped) | bit4 shock in window | bit5 synthetic vibration or test values | bit6 clock not synced (ts_ms = uptime) | bit7 reserved"
+    },
+    "version": {"type": "string", "pattern": "^edge-[0-9]+\\.[0-9]+\\.[0-9]+$"}
+  }
+}

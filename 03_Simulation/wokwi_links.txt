@@ -1,0 +1,3 @@
+# InfraSense Team 21 - Wokwi links (must open WITHOUT login, Annexe D). One line per project.
+# Saved 4 Dec 2026. Check: opens in a private window without login; sketch.ino contains no password.
+Edge node option A (public broker broker.emqx.io, no credentials): https://wokwi.com/projects/482507623176732673

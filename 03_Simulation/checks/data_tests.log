@@ -1,0 +1,15 @@
+PASS v1_reproducible (v1 regenerated identical)
+PASS v2_reproducible (v2 + sequences regenerated identical)
+PASS schema_v1_v2 (both files match their schema; same 18 columns)
+PASS loader_rejects_corruption (4 corruptions rejected)
+PASS leakage_v1 (splits disjoint, gaps >= 2 d, no extrapolation, inputs clean)
+PASS leakage_v2 (same checks; sequence metadata not an input)
+PASS v2_stratification (min fault rows/type/split = 18; episodes per type: train 12, val 3, test 3)
+PASS v2_decoupling_effective (Danger crack_mm: normal 0.70 vs no-gauge 0.31 mm; benign opening 0.41 mm)
+PASS class_balance (v1: test state0 86 %; v2: test state0 75 %)
+PASS feature_vectors (SUMMARY: 45 PASS, 0 INFO, 0 FAIL)
+PASS test_vectors_extra_stable (39 vectors regenerated identical)
+PASS edge_test_data_h (60 rows match the CSV, test split only, 3 balanced classes, 6 fault types, budget guard works)
+PASS fog_study_runs (Selected on validation:** `median K=12`; committed results up to date)
+
+13/13 tests passed
