@@ -45,3 +45,6 @@ desktop.ini
 
 # trained model files: regenerable with ia/training/train_edge_v2.py
 02_Code_Source/ia/training/models/
+
+# Internal team working notes: kept locally, never pushed
+/between_us_readme.md
