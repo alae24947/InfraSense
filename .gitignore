@@ -19,3 +19,8 @@ dataset_v2*
 
 .env
 02_Code_Source/cloud/api/models/*.joblib
+# Kaouther: local environment and broker secrets
+venv/
+.venv/
+.vscode/
+**/passwd

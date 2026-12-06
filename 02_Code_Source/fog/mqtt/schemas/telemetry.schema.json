@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InfraSense telemetry (DRAFT, pending contract)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","bldg","node","seq","ts_ms","t_c","rh","crack_mm","rms_g","peak_g","crest","f_hz","shock","flags","edge_model"],
+  "properties": {
+    "schema": {"const": 1},
+    "bldg": {"enum": ["building1","building2"]},
+    "node": {"type": "string"},
+    "seq": {"type": "integer", "minimum": 0},
+    "ts_ms": {"type": "integer", "minimum": 0},
+    "t_c": {"type": "number"},
+    "rh": {"type": "number", "minimum": 0, "maximum": 100},
+    "crack_mm": {"type": "number", "minimum": 0},
+    "rms_g": {"type": "number", "minimum": 0},
+    "peak_g": {"type": "number", "minimum": 0},
+    "crest": {"type": "number", "minimum": 0},
+    "f_hz": {"type": "number", "minimum": 0},
+    "shock": {"enum": [0, 1]},
+    "flags": {"type": "integer", "minimum": 0, "maximum": 31},
+    "edge_model": {"type": "string"}
+  }
+}

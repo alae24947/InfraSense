@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InfraSense status (DRAFT, pending contract)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","bldg","node","status"],
+  "properties": {
+    "schema": {"const": 1},
+    "bldg": {"enum": ["building1","building2"]},
+    "node": {"type": "string"},
+    "status": {"enum": ["online","offline"]}
+  }
+}
