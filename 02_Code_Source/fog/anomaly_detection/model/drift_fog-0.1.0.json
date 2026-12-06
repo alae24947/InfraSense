@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "card": {
+    "name": "fog_drift_logreg",
+    "version": "fog-0.1.0",
+    "type": "multinomial_logistic_regression",
+    "features": [
+      "ratio_med",
+      "ratio_cur",
+      "crack_mm",
+      "crack_med",
+      "crack_rise"
+    ],
+    "target": "state_label (0 Normal, 1 Surveillance, 2 Danger)",
+    "training_data": "dataset_v0.csv sha256:8c9eab00382ee80d (split train, fenêtres valides)",
+    "created_utc": "2026-12-02T23:00:59+00:00",
+    "hyperparameters": {
+      "C": 10,
+      "class_weight": "balanced",
+      "window": 6
+    },
+    "metrics_val": {
+      "label": "[M] dataset v0 synthétique ; val = 1 seule séquence de fissuration (fragile)",
+      "advanced": {
+        "n": 142,
+        "per_class": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 108
+          },
+          "Surveillance": {
+            "precision": 0.7059,
+            "recall": 1.0,
+            "f1": 0.8276,
+            "support": 12
+          },
+          "Danger": {
+            "precision": 1.0,
+            "recall": 0.7727,
+            "f1": 0.8718,
+            "support": 22
+          }
+        },
+        "f1_macro": 0.8998,
+        "accuracy": 0.9648,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            108,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            5,
+            17
+          ]
+        ],
+        "false_alarm_rate": 0.0,
+        "danger_missed_rate": 0.2273,
+        "danger_as_normal_rate": 0.0
+      },
+      "baseline": {
+        "n": 142,
+        "per_class": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 108
+          },
+          "Surveillance": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75,
+            "support": 12
+          },
+          "Danger": {
+            "precision": 1.0,
+            "recall": 0.6364,
+            "f1": 0.7778,
+            "support": 22
+          }
+        },
+        "f1_macro": 0.8426,
+        "accuracy": 0.9437,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            108,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            8,
+            14
+          ]
+        ],
+        "false_alarm_rate": 0.0,
+        "danger_missed_rate": 0.3636,
+        "danger_as_normal_rate": 0.0
+      }
+    },
+    "metrics_cv_leave_one_sequence_out_train_val": {
+      "baseline (seuils)": {
+        "n": 706,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9981,
+            "recall": 0.9835,
+            "f1": 0.9908,
+            "support": 545
+          },
+          "Surveillance": {
+            "precision": 0.6768,
+            "recall": 0.9853,
+            "f1": 0.8024,
+            "support": 68
+          },
+          "Danger": {
+            "precision": 1.0,
+            "recall": 0.7527,
+            "f1": 0.8589,
+            "support": 93
+          }
+        },
+        "f1_macro": 0.884,
+        "accuracy": 0.9533,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            536,
+            9,
+            0
+          ],
+          [
+            1,
+            67,
+            0
+          ],
+          [
+            0,
+            23,
+            70
+          ]
+        ],
+        "false_alarm_rate": 0.0165,
+        "danger_missed_rate": 0.2473,
+        "danger_as_normal_rate": 0.0
+      },
+      "logistic_regression": {
+        "n": 706,
+        "per_class": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.9853,
+            "f1": 0.9926,
+            "support": 545
+          },
+          "Surveillance": {
+            "precision": 0.7692,
+            "recall": 0.8824,
+            "f1": 0.8219,
+            "support": 68
+          },
+          "Danger": {
+            "precision": 0.9121,
+            "recall": 0.8925,
+            "f1": 0.9022,
+            "support": 93
+          }
+        },
+        "f1_macro": 0.9056,
+        "accuracy": 0.9632,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            537,
+            8,
+            0
+          ],
+          [
+            0,
+            60,
+            8
+          ],
+          [
+            0,
+            10,
+            83
+          ]
+        ],
+        "false_alarm_rate": 0.0147,
+        "danger_missed_rate": 0.1075,
+        "danger_as_normal_rate": 0.0
+      },
+      "decision_tree_d3": {
+        "n": 706,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9963,
+            "recall": 0.9908,
+            "f1": 0.9936,
+            "support": 545
+          },
+          "Surveillance": {
+            "precision": 0.7975,
+            "recall": 0.9265,
+            "f1": 0.8571,
+            "support": 68
+          },
+          "Danger": {
+            "precision": 0.9647,
+            "recall": 0.8817,
+            "f1": 0.9213,
+            "support": 93
+          }
+        },
+        "f1_macro": 0.924,
+        "accuracy": 0.9703,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            540,
+            5,
+            0
+          ],
+          [
+            2,
+            63,
+            3
+          ],
+          [
+            0,
+            11,
+            82
+          ]
+        ],
+        "false_alarm_rate": 0.0092,
+        "danger_missed_rate": 0.1183,
+        "danger_as_normal_rate": 0.0
+      },
+      "random_forest": {
+        "n": 706,
+        "per_class": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.9872,
+            "f1": 0.9935,
+            "support": 545
+          },
+          "Surveillance": {
+            "precision": 0.7632,
+            "recall": 0.8529,
+            "f1": 0.8056,
+            "support": 68
+          },
+          "Danger": {
+            "precision": 0.8913,
+            "recall": 0.8817,
+            "f1": 0.8865,
+            "support": 93
+          }
+        },
+        "f1_macro": 0.8952,
+        "accuracy": 0.9603,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            538,
+            7,
+            0
+          ],
+          [
+            0,
+            58,
+            10
+          ],
+          [
+            0,
+            11,
+            82
+          ]
+        ],
+        "false_alarm_rate": 0.0128,
+        "danger_missed_rate": 0.1183,
+        "danger_as_normal_rate": 0.0
+      },
+      "gradient_boosting": {
+        "n": 706,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9927,
+            "recall": 0.9927,
+            "f1": 0.9927,
+            "support": 545
+          },
+          "Surveillance": {
+            "precision": 0.8167,
+            "recall": 0.7206,
+            "f1": 0.7656,
+            "support": 68
+          },
+          "Danger": {
+            "precision": 0.8515,
+            "recall": 0.9247,
+            "f1": 0.8866,
+            "support": 93
+          }
+        },
+        "f1_macro": 0.8816,
+        "accuracy": 0.9575,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            541,
+            4,
+            0
+          ],
+          [
+            4,
+            49,
+            15
+          ],
+          [
+            0,
+            7,
+            86
+          ]
+        ],
+        "false_alarm_rate": 0.0073,
+        "danger_missed_rate": 0.0753,
+        "danger_as_normal_rate": 0.0
+      }
+    },
+    "notes": [
+      "f_healthy_hz jamais utilisée en entrée.",
+      "Choix du modèle : écarts entre candidats dans le bruit (5 séquences de fissuration) ; régression logistique retenue pour sa lisibilité et son export JSON sans scikit-learn.",
+      "Seuils de la baseline réglés sur train+val : sa comparaison en CV lui est favorable.",
+      "Test non utilisé."
+    ]
+  },
+  "features": [
+    "ratio_med",
+    "ratio_cur",
+    "crack_mm",
+    "crack_med",
+    "crack_rise"
+  ],
+  "mean": [
+    0.9874396630101182,
+    0.9857431284928024,
+    0.3712748226950356,
+    0.3628971631205672,
+    0.016854609929078022
+  ],
+  "scale": [
+    0.025188918918880955,
+    0.027795895591276293,
+    0.13858800621047282,
+    0.12525341359047099,
+    0.03952582596815488
+  ],
+  "coef": [
+    [
+      3.5191455575823505,
+      5.31303011699748,
+      -1.8338500912609077,
+      -0.1628899499387095,
+      -0.19728726266045749
+    ],
+    [
+      0.2011042038413216,
+      0.2802780022280195,
+      1.280678204391663,
+      1.3285455331177622,
+      -0.02491523164080701
+    ],
+    [
+      -3.720249761423651,
+      -5.593308119225536,
+      0.5531718868692025,
+      -1.1656555831790132,
+      0.22220249430123168
+    ]
+  ],
+  "intercept": [
+    3.7006407773219876,
+    3.3581547743582743,
+    -7.05879555168022
+  ]
+}

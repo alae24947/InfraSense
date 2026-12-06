@@ -1,0 +1,93 @@
+{
+  "label": "[I] simulation, hypothèses dans le script",
+  "results": {
+    "sinus_bruit_10pct": {
+      "std_hz": 0.003063870268094701,
+      "max_abs_hz": 0.014836960590746351
+    },
+    "zeta0.01|1 fenêtre 256 (contrat v2)": {
+      "std_hz": 0.36126231087936717,
+      "bias_hz": 0.0033445584682789448,
+      "max_abs_hz": 7.95766126271297,
+      "std_median6_hz": 0.06461841327193522,
+      "std_median6_pct": 0.9502707834108122
+    },
+    "zeta0.01|moyenne spectres 4 fenêtres": {
+      "std_hz": 0.06568053957579977,
+      "bias_hz": -0.005845447260603052,
+      "max_abs_hz": 0.3953965694851105,
+      "std_median6_hz": 0.024844289956109152,
+      "std_median6_pct": 0.36535720523689935
+    },
+    "zeta0.01|moyenne spectres 16 fenêtres": {
+      "std_hz": 0.02727770855711877,
+      "bias_hz": -0.005814298126575996,
+      "max_abs_hz": 0.11426094655278174,
+      "std_median6_hz": 0.012226613363164846,
+      "std_median6_pct": 0.17980313769360068
+    },
+    "zeta0.01|1 fenêtre 1024": {
+      "std_hz": 0.09143813862171353,
+      "bias_hz": -0.0036079048942942275,
+      "max_abs_hz": 0.6254097961565392,
+      "std_median6_hz": 0.03542197563690663,
+      "std_median6_pct": 0.5209114064250976
+    },
+    "zeta0.02|1 fenêtre 256 (contrat v2)": {
+      "std_hz": 0.3701114869928939,
+      "bias_hz": -0.017129793433922114,
+      "max_abs_hz": 7.970284533114669,
+      "std_median6_hz": 0.10517465173470716,
+      "std_median6_pct": 1.5466860549221642
+    },
+    "zeta0.02|moyenne spectres 4 fenêtres": {
+      "std_hz": 0.0998641513666903,
+      "bias_hz": -0.009621840809861072,
+      "max_abs_hz": 0.4718192373320793,
+      "std_median6_hz": 0.039311277182410585,
+      "std_median6_pct": 0.578107017388391
+    },
+    "zeta0.02|moyenne spectres 16 fenêtres": {
+      "std_hz": 0.04289620551559531,
+      "bias_hz": -0.01198092839946811,
+      "max_abs_hz": 0.18017601215180257,
+      "std_median6_hz": 0.01889281396323129,
+      "std_median6_pct": 0.2778354994592837
+    },
+    "zeta0.02|1 fenêtre 1024": {
+      "std_hz": 0.1314491439609852,
+      "bias_hz": -0.0052612814896960776,
+      "max_abs_hz": 0.6246716963333414,
+      "std_median6_hz": 0.05219768335950138,
+      "std_median6_pct": 0.7676129905809027
+    },
+    "zeta0.05|1 fenêtre 256 (contrat v2)": {
+      "std_hz": 0.4292023316722509,
+      "bias_hz": -0.0654737724897257,
+      "max_abs_hz": 4.450878710716042,
+      "std_median6_hz": 0.1665461487546568,
+      "std_median6_pct": 2.4492080699214234
+    },
+    "zeta0.05|moyenne spectres 4 fenêtres": {
+      "std_hz": 0.19663068251815824,
+      "bias_hz": -0.027396424315457087,
+      "max_abs_hz": 0.8754934635899936,
+      "std_median6_hz": 0.0852325791047802,
+      "std_median6_pct": 1.25342028095265
+    },
+    "zeta0.05|moyenne spectres 16 fenêtres": {
+      "std_hz": 0.08905955872319735,
+      "bias_hz": -0.030840021681996097,
+      "max_abs_hz": 0.4229372923212491,
+      "std_median6_hz": 0.04001226115982065,
+      "std_median6_pct": 0.5884156052914802
+    },
+    "zeta0.05|1 fenêtre 1024": {
+      "std_hz": 0.24687828694519834,
+      "bias_hz": -0.027287684296338294,
+      "max_abs_hz": 0.9592265452618207,
+      "std_median6_hz": 0.10795212744711263,
+      "std_median6_pct": 1.5875312859869504
+    }
+  }
+}

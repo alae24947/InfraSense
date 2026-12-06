@@ -1,0 +1,227 @@
+{
+  "baseline (seuils)": {
+    "n": 706,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9981,
+        "recall": 0.9835,
+        "f1": 0.9908,
+        "support": 545
+      },
+      "Surveillance": {
+        "precision": 0.6768,
+        "recall": 0.9853,
+        "f1": 0.8024,
+        "support": 68
+      },
+      "Danger": {
+        "precision": 1.0,
+        "recall": 0.7527,
+        "f1": 0.8589,
+        "support": 93
+      }
+    },
+    "f1_macro": 0.884,
+    "accuracy": 0.9533,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        536,
+        9,
+        0
+      ],
+      [
+        1,
+        67,
+        0
+      ],
+      [
+        0,
+        23,
+        70
+      ]
+    ],
+    "false_alarm_rate": 0.0165,
+    "danger_missed_rate": 0.2473,
+    "danger_as_normal_rate": 0.0
+  },
+  "logistic_regression": {
+    "n": 706,
+    "per_class": {
+      "Normal": {
+        "precision": 1.0,
+        "recall": 0.9853,
+        "f1": 0.9926,
+        "support": 545
+      },
+      "Surveillance": {
+        "precision": 0.7692,
+        "recall": 0.8824,
+        "f1": 0.8219,
+        "support": 68
+      },
+      "Danger": {
+        "precision": 0.9121,
+        "recall": 0.8925,
+        "f1": 0.9022,
+        "support": 93
+      }
+    },
+    "f1_macro": 0.9056,
+    "accuracy": 0.9632,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        537,
+        8,
+        0
+      ],
+      [
+        0,
+        60,
+        8
+      ],
+      [
+        0,
+        10,
+        83
+      ]
+    ],
+    "false_alarm_rate": 0.0147,
+    "danger_missed_rate": 0.1075,
+    "danger_as_normal_rate": 0.0
+  },
+  "decision_tree_d3": {
+    "n": 706,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9963,
+        "recall": 0.9908,
+        "f1": 0.9936,
+        "support": 545
+      },
+      "Surveillance": {
+        "precision": 0.7975,
+        "recall": 0.9265,
+        "f1": 0.8571,
+        "support": 68
+      },
+      "Danger": {
+        "precision": 0.9647,
+        "recall": 0.8817,
+        "f1": 0.9213,
+        "support": 93
+      }
+    },
+    "f1_macro": 0.924,
+    "accuracy": 0.9703,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        540,
+        5,
+        0
+      ],
+      [
+        2,
+        63,
+        3
+      ],
+      [
+        0,
+        11,
+        82
+      ]
+    ],
+    "false_alarm_rate": 0.0092,
+    "danger_missed_rate": 0.1183,
+    "danger_as_normal_rate": 0.0
+  },
+  "random_forest": {
+    "n": 706,
+    "per_class": {
+      "Normal": {
+        "precision": 1.0,
+        "recall": 0.9872,
+        "f1": 0.9935,
+        "support": 545
+      },
+      "Surveillance": {
+        "precision": 0.7632,
+        "recall": 0.8529,
+        "f1": 0.8056,
+        "support": 68
+      },
+      "Danger": {
+        "precision": 0.8913,
+        "recall": 0.8817,
+        "f1": 0.8865,
+        "support": 93
+      }
+    },
+    "f1_macro": 0.8952,
+    "accuracy": 0.9603,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        538,
+        7,
+        0
+      ],
+      [
+        0,
+        58,
+        10
+      ],
+      [
+        0,
+        11,
+        82
+      ]
+    ],
+    "false_alarm_rate": 0.0128,
+    "danger_missed_rate": 0.1183,
+    "danger_as_normal_rate": 0.0
+  },
+  "gradient_boosting": {
+    "n": 706,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9927,
+        "recall": 0.9927,
+        "f1": 0.9927,
+        "support": 545
+      },
+      "Surveillance": {
+        "precision": 0.8167,
+        "recall": 0.7206,
+        "f1": 0.7656,
+        "support": 68
+      },
+      "Danger": {
+        "precision": 0.8515,
+        "recall": 0.9247,
+        "f1": 0.8866,
+        "support": 93
+      }
+    },
+    "f1_macro": 0.8816,
+    "accuracy": 0.9575,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        541,
+        4,
+        0
+      ],
+      [
+        4,
+        49,
+        15
+      ],
+      [
+        0,
+        7,
+        86
+      ]
+    ],
+    "false_alarm_rate": 0.0073,
+    "danger_missed_rate": 0.0753,
+    "danger_as_normal_rate": 0.0
+  }
+}

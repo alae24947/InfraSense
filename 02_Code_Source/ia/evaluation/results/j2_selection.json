@@ -1,0 +1,664 @@
+{
+  "label": "[M] sélection CV par séquence sur train ; évaluation unique sur val ; test non lu",
+  "data": "dataset_v1.csv sha256:09f59c4f86527f4d",
+  "selection_cv_train": {
+    "n_sequences_train": 168,
+    "summary": {
+      "R0_regle_v0_k6_crack": {
+        "f1_macro_mean": 0.7017,
+        "f1_macro_std_over_folds": 0.0393,
+        "false_alarm_rate_mean": 0.2936,
+        "danger_missed_rate_mean": 0.1062,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.8938,
+        "f1_diff_vs_R1_mean": -0.166,
+        "folds_better_than_R1": "0/5"
+      },
+      "R1_regle_fixe_k12": {
+        "f1_macro_mean": 0.8677,
+        "f1_macro_std_over_folds": 0.0404,
+        "false_alarm_rate_mean": 0.031,
+        "danger_missed_rate_mean": 0.2122,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.7878,
+        "f1_diff_vs_R1_mean": 0.0,
+        "folds_better_than_R1": "0/5"
+      },
+      "R2_regle_reglee_k12": {
+        "f1_macro_mean": 0.8713,
+        "f1_macro_std_over_folds": 0.0456,
+        "false_alarm_rate_mean": 0.031,
+        "danger_missed_rate_mean": 0.1356,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.8644,
+        "f1_diff_vs_R1_mean": 0.0035,
+        "folds_better_than_R1": "2/5"
+      },
+      "L0_logreg_5feat_v0_reappris": {
+        "f1_macro_mean": 0.8183,
+        "f1_macro_std_over_folds": 0.0309,
+        "false_alarm_rate_mean": 0.0871,
+        "danger_missed_rate_mean": 0.1166,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.8834,
+        "f1_diff_vs_R1_mean": -0.0494,
+        "folds_better_than_R1": "0/5"
+      },
+      "L1_logreg_multi": {
+        "f1_macro_mean": 0.8785,
+        "f1_macro_std_over_folds": 0.0315,
+        "false_alarm_rate_mean": 0.0578,
+        "danger_missed_rate_mean": 0.0526,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.9474,
+        "f1_diff_vs_R1_mean": 0.0108,
+        "folds_better_than_R1": "4/5"
+      },
+      "L2_logreg_multi+cur": {
+        "f1_macro_mean": 0.8783,
+        "f1_macro_std_over_folds": 0.0292,
+        "false_alarm_rate_mean": 0.057,
+        "danger_missed_rate_mean": 0.0526,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.9474,
+        "f1_diff_vs_R1_mean": 0.0105,
+        "folds_better_than_R1": "4/5"
+      },
+      "L3_logreg_multi+crack": {
+        "f1_macro_mean": 0.8732,
+        "f1_macro_std_over_folds": 0.0263,
+        "false_alarm_rate_mean": 0.0614,
+        "danger_missed_rate_mean": 0.0626,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.9374,
+        "f1_diff_vs_R1_mean": 0.0054,
+        "folds_better_than_R1": "3/5"
+      },
+      "F1_max_L1_R2": {
+        "f1_macro_mean": 0.873,
+        "f1_macro_std_over_folds": 0.0305,
+        "false_alarm_rate_mean": 0.0603,
+        "danger_missed_rate_mean": 0.0366,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.9634,
+        "f1_diff_vs_R1_mean": 0.0053,
+        "folds_better_than_R1": "2/5"
+      },
+      "L4_logreg_multi_C_tau_regles": {
+        "f1_macro_mean": 0.879,
+        "f1_macro_std_over_folds": 0.0322,
+        "false_alarm_rate_mean": 0.0576,
+        "danger_missed_rate_mean": 0.073,
+        "danger_as_normal_rate_mean": 0.0,
+        "danger_recall_mean": 0.927,
+        "f1_diff_vs_R1_mean": 0.0113,
+        "folds_better_than_R1": "3/5"
+      }
+    },
+    "tuned_per_fold": [
+      {
+        "pli": 0,
+        "R2_seuils": [
+          0.98,
+          0.945
+        ],
+        "L4_C": 1.0,
+        "L4_tau": 0.65
+      },
+      {
+        "pli": 1,
+        "R2_seuils": [
+          0.98,
+          0.945
+        ],
+        "L4_C": 0.1,
+        "L4_tau": 0.65
+      },
+      {
+        "pli": 2,
+        "R2_seuils": [
+          0.98,
+          0.945
+        ],
+        "L4_C": 10.0,
+        "L4_tau": 0.5
+      },
+      {
+        "pli": 3,
+        "R2_seuils": [
+          0.98,
+          0.945
+        ],
+        "L4_C": 0.1,
+        "L4_tau": 0.65
+      },
+      {
+        "pli": 4,
+        "R2_seuils": [
+          0.98,
+          0.94
+        ],
+        "L4_C": 0.1,
+        "L4_tau": 0.6
+      }
+    ],
+    "C_sensitivity_f1_macro_mean": {
+      "0.1": 0.8789,
+      "1.0": 0.8788,
+      "10.0": 0.8785,
+      "100.0": 0.8786
+    }
+  },
+  "holdout_val": {
+    "tuned_on_train": {
+      "R2_seuils": [
+        0.98,
+        0.945
+      ],
+      "L4_C": 1.0,
+      "L4_tau": 0.6
+    },
+    "n_val_sequences": 36,
+    "n_val_damage_sequences": 4,
+    "metrics": {
+      "AVANT_LR_livree_v0": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9806,
+            "recall": 0.8074,
+            "f1": 0.8856,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.3158,
+            "recall": 0.6032,
+            "f1": 0.4145,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.3527,
+            "recall": 0.7157,
+            "f1": 0.4725,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.5909,
+        "accuracy": 0.7816,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1266,
+            218,
+            84
+          ],
+          [
+            25,
+            114,
+            50
+          ],
+          [
+            0,
+            29,
+            73
+          ]
+        ],
+        "false_alarm_rate": 0.1926,
+        "danger_missed_rate": 0.2843,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 0.0,
+        "delay_danger_rows_median": 0.5,
+        "danger_never_detected": "0/4"
+      },
+      "AVANT_baseline_livree_v0": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9973,
+            "recall": 0.7047,
+            "f1": 0.8259,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.2743,
+            "recall": 0.9101,
+            "f1": 0.4216,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.7016,
+            "recall": 0.8529,
+            "f1": 0.7699,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.6724,
+        "accuracy": 0.7337,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1105,
+            440,
+            23
+          ],
+          [
+            3,
+            172,
+            14
+          ],
+          [
+            0,
+            15,
+            87
+          ]
+        ],
+        "false_alarm_rate": 0.2953,
+        "danger_missed_rate": 0.1471,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 0.0,
+        "delay_danger_rows_median": 4.5,
+        "danger_never_detected": "0/4"
+      },
+      "R1_regle_fixe_k12": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9781,
+            "recall": 0.9681,
+            "f1": 0.9731,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.6798,
+            "recall": 0.8201,
+            "f1": 0.7434,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.9494,
+            "recall": 0.7353,
+            "f1": 0.8287,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.8484,
+        "accuracy": 0.9403,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1518,
+            46,
+            4
+          ],
+          [
+            34,
+            155,
+            0
+          ],
+          [
+            0,
+            27,
+            75
+          ]
+        ],
+        "false_alarm_rate": 0.0319,
+        "danger_missed_rate": 0.2647,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 1.5,
+        "delay_danger_rows_median": 6.0,
+        "danger_never_detected": "0/4"
+      },
+      "R2_regle_reglee_k12": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9781,
+            "recall": 0.9681,
+            "f1": 0.9731,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.7089,
+            "recall": 0.7989,
+            "f1": 0.7512,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.9149,
+            "recall": 0.8431,
+            "f1": 0.8776,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.8673,
+        "accuracy": 0.9441,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1518,
+            46,
+            4
+          ],
+          [
+            34,
+            151,
+            4
+          ],
+          [
+            0,
+            16,
+            86
+          ]
+        ],
+        "false_alarm_rate": 0.0319,
+        "danger_missed_rate": 0.1569,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 1.5,
+        "delay_danger_rows_median": 0.5,
+        "danger_never_detected": "0/4"
+      },
+      "L1_logreg_multi": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9866,
+            "recall": 0.9388,
+            "f1": 0.9621,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.6054,
+            "recall": 0.836,
+            "f1": 0.7022,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.8491,
+            "recall": 0.8824,
+            "f1": 0.8654,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.8432,
+        "accuracy": 0.9252,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1472,
+            91,
+            5
+          ],
+          [
+            20,
+            158,
+            11
+          ],
+          [
+            0,
+            12,
+            90
+          ]
+        ],
+        "false_alarm_rate": 0.0612,
+        "danger_missed_rate": 0.1176,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 0.0,
+        "delay_danger_rows_median": 2.5,
+        "danger_never_detected": "0/4"
+      },
+      "L4_logreg_multi_C_tau_regles": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9866,
+            "recall": 0.9388,
+            "f1": 0.9621,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.6046,
+            "recall": 0.8413,
+            "f1": 0.7035,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.8558,
+            "recall": 0.8725,
+            "f1": 0.8641,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.8432,
+        "accuracy": 0.9252,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1472,
+            91,
+            5
+          ],
+          [
+            20,
+            159,
+            10
+          ],
+          [
+            0,
+            13,
+            89
+          ]
+        ],
+        "false_alarm_rate": 0.0612,
+        "danger_missed_rate": 0.1275,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 0.0,
+        "delay_danger_rows_median": 3.0,
+        "danger_never_detected": "0/4"
+      },
+      "F1_max_L1_R2": {
+        "n": 1859,
+        "per_class": {
+          "Normal": {
+            "precision": 0.9866,
+            "recall": 0.9369,
+            "f1": 0.9611,
+            "support": 1568
+          },
+          "Surveillance": {
+            "precision": 0.6023,
+            "recall": 0.8254,
+            "f1": 0.6964,
+            "support": 189
+          },
+          "Danger": {
+            "precision": 0.8378,
+            "recall": 0.9118,
+            "f1": 0.8732,
+            "support": 102
+          }
+        },
+        "f1_macro": 0.8436,
+        "accuracy": 0.9242,
+        "confusion_matrix_rows_true_cols_pred": [
+          [
+            1469,
+            94,
+            5
+          ],
+          [
+            20,
+            156,
+            13
+          ],
+          [
+            0,
+            9,
+            93
+          ]
+        ],
+        "false_alarm_rate": 0.0631,
+        "danger_missed_rate": 0.0882,
+        "danger_as_normal_rate": 0.0,
+        "delay_surv_rows_median": 0.0,
+        "delay_danger_rows_median": 0.5,
+        "danger_never_detected": "0/4"
+      }
+    },
+    "bootstrap_ci95_by_sequence": {
+      "AVANT_LR_livree_v0": {
+        "f1_macro": [
+          0.4543,
+          0.6534
+        ],
+        "false_alarm_rate": [
+          0.1563,
+          0.233
+        ],
+        "danger_missed_rate": [
+          0.1765,
+          0.4625
+        ]
+      },
+      "AVANT_baseline_livree_v0": {
+        "f1_macro": [
+          0.5228,
+          0.7494
+        ],
+        "false_alarm_rate": [
+          0.2062,
+          0.3937
+        ],
+        "danger_missed_rate": [
+          0.0,
+          0.2329
+        ]
+      },
+      "R1_regle_fixe_k12": {
+        "f1_macro": [
+          0.7647,
+          0.8902
+        ],
+        "false_alarm_rate": [
+          0.0147,
+          0.0559
+        ],
+        "danger_missed_rate": [
+          0.069,
+          0.4521
+        ]
+      },
+      "R2_regle_reglee_k12": {
+        "f1_macro": [
+          0.7952,
+          0.9059
+        ],
+        "false_alarm_rate": [
+          0.0147,
+          0.0559
+        ],
+        "danger_missed_rate": [
+          0.0345,
+          0.3636
+        ]
+      },
+      "L1_logreg_multi": {
+        "f1_macro": [
+          0.7521,
+          0.9055
+        ],
+        "false_alarm_rate": [
+          0.0298,
+          0.105
+        ],
+        "danger_missed_rate": [
+          0.0235,
+          0.3182
+        ]
+      },
+      "L4_logreg_multi_C_tau_regles": {
+        "f1_macro": [
+          0.7566,
+          0.9002
+        ],
+        "false_alarm_rate": [
+          0.0298,
+          0.105
+        ],
+        "danger_missed_rate": [
+          0.0353,
+          0.3182
+        ]
+      },
+      "F1_max_L1_R2": {
+        "f1_macro": [
+          0.7491,
+          0.9019
+        ],
+        "false_alarm_rate": [
+          0.0307,
+          0.1072
+        ],
+        "danger_missed_rate": [
+          0.0118,
+          0.3182
+        ]
+      }
+    },
+    "paired_vs_avant": {
+      "AVANT_baseline_livree_v0": {
+        "delta_f1_vs_avant_IC95": [
+          0.0231,
+          0.1457
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.3448,
+          0.0455
+        ]
+      },
+      "R1_regle_fixe_k12": {
+        "delta_f1_vs_avant_IC95": [
+          0.211,
+          0.3462
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.2758,
+          0.2273
+        ]
+      },
+      "R2_regle_reglee_k12": {
+        "delta_f1_vs_avant_IC95": [
+          0.2305,
+          0.3626
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.3375,
+          0.1818
+        ]
+      },
+      "L1_logreg_multi": {
+        "delta_f1_vs_avant_IC95": [
+          0.2052,
+          0.3352
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.425,
+          0.1364
+        ]
+      },
+      "L4_logreg_multi_C_tau_regles": {
+        "delta_f1_vs_avant_IC95": [
+          0.2058,
+          0.3305
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.425,
+          0.1364
+        ]
+      },
+      "F1_max_L1_R2": {
+        "delta_f1_vs_avant_IC95": [
+          0.2084,
+          0.3299
+        ],
+        "delta_danger_manque_vs_avant_IC95": [
+          -0.45,
+          0.1364
+        ]
+      }
+    }
+  }
+}

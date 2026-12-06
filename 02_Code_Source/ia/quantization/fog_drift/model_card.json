@@ -1,0 +1,125 @@
+{
+  "name": "edge_drift_logreg_int8",
+  "version": "drift-q8-0.1.0",
+  "created_utc": "2026-12-02T23:01:04+00:00",
+  "type": "multinomial_logistic_regression, poids int8 par classe, entrées int8, accumulateur int32",
+  "features": [
+    "ratio_med",
+    "ratio_cur",
+    "crack_mm",
+    "crack_med",
+    "crack_rise"
+  ],
+  "x_scale": 0.02634676732122898,
+  "w_scale": [
+    0.04183488339185715,
+    0.010460988618433475,
+    0.044041797518730164
+  ],
+  "label": "[M] dataset v0 synthétique ; val = 1 seule séquence de fissuration (fragile). Tailles : octets de paramètres sérialisés [M]. RAM/Flash/temps ESP32 : à mesurer à la compilation.",
+  "results": {
+    "float64 (référence)": {
+      "param_bytes": 224,
+      "f1_macro_val": 0.8998,
+      "false_alarm_rate_val": 0.0,
+      "danger_missed_rate_val": 0.2273,
+      "agreement_with_float64_train_val": 1.0,
+      "confusion_val": [
+        [
+          108,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          17
+        ]
+      ]
+    },
+    "float32": {
+      "param_bytes": 112,
+      "f1_macro_val": 0.8998,
+      "false_alarm_rate_val": 0.0,
+      "danger_missed_rate_val": 0.2273,
+      "agreement_with_float64_train_val": 1.0,
+      "confusion_val": [
+        [
+          108,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          17
+        ]
+      ]
+    },
+    "int8 poids (W8)": {
+      "param_bytes": 83,
+      "f1_macro_val": 0.8998,
+      "false_alarm_rate_val": 0.0,
+      "danger_missed_rate_val": 0.2273,
+      "agreement_with_float64_train_val": 1.0,
+      "confusion_val": [
+        [
+          108,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          17
+        ]
+      ]
+    },
+    "int8 poids + entrées (W8A8)": {
+      "param_bytes": 83,
+      "f1_macro_val": 0.8998,
+      "false_alarm_rate_val": 0.0,
+      "danger_missed_rate_val": 0.2273,
+      "agreement_with_float64_train_val": 1.0,
+      "confusion_val": [
+        [
+          108,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          5,
+          17
+        ]
+      ]
+    }
+  },
+  "f1_loss_float64_to_w8a8_val": 0.0,
+  "notes": [
+    "Quantification int8 RÉELLEMENT appliquée (poids ET entrées).",
+    "Le modèle n'a que 28 paramètres : le gain de taille est minuscule ; l'intérêt est la méthode.",
+    "Les indicateurs (ratio, médiane, historique de 6 fenêtres) sont calculés par le firmware en float.",
+    "f_healthy_hz jamais utilisée ; test non utilisé."
+  ]
+}

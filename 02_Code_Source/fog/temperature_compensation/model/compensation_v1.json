@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "card": {
+    "name": "temperature_compensation",
+    "version": "fog-0.2.0-v1",
+    "type": "linear_regression_per_building_robust_clipping",
+    "features": [
+      "bldg",
+      "t_c"
+    ],
+    "target": "f_hz (bâtiment sain)",
+    "training_data": "dataset_v1.csv sha256:09f59c4f86527f4d (train, healthy, portes de validité, robuste)",
+    "created_utc": "2026-12-04T10:22:28+00:00",
+    "metrics": {
+      "label": "[M] mesuré, split val, lignes saines",
+      "val": {
+        "A. moindres carrés, sans portes": {
+          "ratio_median": 1.0011,
+          "ratio_sigma_robust": 0.0206,
+          "part_ratio_hors_10pct": 0.0178,
+          "mae_hz_vs_vraie_freq_saine": 0.0111
+        },
+        "B. moindres carrés + portes": {
+          "ratio_median": 1.0018,
+          "ratio_sigma_robust": 0.0205,
+          "part_ratio_hors_10pct": 0.0178,
+          "mae_hz_vs_vraie_freq_saine": 0.0175
+        },
+        "C. robuste (écrêtage) + portes": {
+          "ratio_median": 1.0001,
+          "ratio_sigma_robust": 0.0204,
+          "part_ratio_hors_10pct": 0.0199,
+          "mae_hz_vs_vraie_freq_saine": 0.0057
+        },
+        "D. sans compensation (médiane)": {
+          "ratio_median": 0.999,
+          "ratio_sigma_robust": 0.0207,
+          "part_ratio_hors_10pct": 0.0199,
+          "mae_hz_vs_vraie_freq_saine": 0.0174
+        }
+      }
+    },
+    "note": "f_healthy_hz jamais utilisée en entrée ; métriques calculées sur le split val."
+  },
+  "coefs": {
+    "building1": {
+      "slope_hz_per_c": -0.007335689222095535,
+      "intercept_hz": 6.979273352054586,
+      "n_train": 2080,
+      "r2_train": 0.05545388477643287,
+      "t_min_c": 9.41,
+      "t_max_c": 29.06,
+      "n_rejected": 202
+    },
+    "building2": {
+      "slope_hz_per_c": -0.012077109667915028,
+      "intercept_hz": 9.340700900779545,
+      "n_train": 2149,
+      "r2_train": 0.09772793250863143,
+      "t_min_c": 8.52,
+      "t_max_c": 29.78,
+      "n_rejected": 151
+    }
+  }
+}

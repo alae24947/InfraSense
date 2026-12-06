@@ -1,0 +1,59 @@
+{
+  "name": "edge_shock_tree",
+  "version": "edge-0.1.0",
+  "type": "DecisionTreeClassifier",
+  "features": [
+    "rms_g",
+    "peak_g",
+    "crest"
+  ],
+  "target": "shock_label",
+  "params": {
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced",
+    "random_state": 0
+  },
+  "n_nodes": 3,
+  "n_leaves": 2,
+  "depth": 1,
+  "model_h_bytes": 898,
+  "ram_static_bytes_E": 0,
+  "notes": [
+    "[E] RAM statique 0 octet : aucune variable globale ; pile de quelques octets.",
+    "Flash réelle : à mesurer à la compilation ESP32 (Yasmine), pas estimée ici.",
+    "Seuils float32 : PAS de quantification int8.",
+    "Données synthétiques v0 : chocs trivialement séparables (F1 = 1,0 partout) : ces scores ne prouvent pas la robustesse ; val = 6 chocs seulement."
+  ],
+  "metrics": {
+    "baseline_rule_val": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 154
+    },
+    "tree_float32_val": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 154
+    },
+    "tree_cv_f1_by_sequence_train": {
+      "folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "false_shocks_on_sensor_fault_val": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "valide_v1",
+  "version": "fog-0.2.0",
+  "source": "J2 (4 déc.) : dataset_v1.csv sha256:09f59c4f86527f4d. Surveillance ratio <= 0,98 (d >= 2 %, règle d'Alae). Danger ratio <= 0,945 : réglé par CV par séquence sur TRAIN seul (choisi dans 4 plis sur 5 et sur le train complet ; la règle physique 0,94 est retardée par la médiane, d'où un seuil un peu plus tôt). Médiane k = 12 (étude B1). Pas de règle crack_mm : l'état v1 ne dépend que de d. Preuve : ia/evaluation/results/j2_selection.json.",
+  "window": 12,
+  "surveillance": {"ratio_max": 0.98, "crack_mm_min": null},
+  "danger": {"ratio_max": 0.945, "crack_mm_min": null}
+}

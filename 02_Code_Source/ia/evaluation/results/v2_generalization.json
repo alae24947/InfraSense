@@ -1,0 +1,113 @@
+{
+  "modele": "fog-0.2.0",
+  "data": "dataset_v2.csv sha256:1440afeebd0120e6 (val)",
+  "n_val_sequences": 40,
+  "n_val_damage_sequences": 8,
+  "advanced": {
+    "n": 2285,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9925,
+        "recall": 0.9257,
+        "f1": 0.9579,
+        "support": 1710
+      },
+      "Surveillance": {
+        "precision": 0.7254,
+        "recall": 0.9291,
+        "f1": 0.8147,
+        "support": 381
+      },
+      "Danger": {
+        "precision": 0.9109,
+        "recall": 0.9485,
+        "f1": 0.9293,
+        "support": 194
+      }
+    },
+    "f1_macro": 0.9007,
+    "accuracy": 0.9282,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        1583,
+        124,
+        3
+      ],
+      [
+        12,
+        354,
+        15
+      ],
+      [
+        0,
+        10,
+        184
+      ]
+    ],
+    "false_alarm_rate": 0.0743,
+    "danger_missed_rate": 0.0515,
+    "danger_as_normal_rate": 0.0
+  },
+  "baseline": {
+    "n": 2285,
+    "per_class": {
+      "Normal": {
+        "precision": 0.9793,
+        "recall": 0.9661,
+        "f1": 0.9726,
+        "support": 1710
+      },
+      "Surveillance": {
+        "precision": 0.7962,
+        "recall": 0.8714,
+        "f1": 0.8321,
+        "support": 381
+      },
+      "Danger": {
+        "precision": 0.9061,
+        "recall": 0.8454,
+        "f1": 0.8747,
+        "support": 194
+      }
+    },
+    "f1_macro": 0.8931,
+    "accuracy": 0.94,
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        1652,
+        55,
+        3
+      ],
+      [
+        35,
+        332,
+        14
+      ],
+      [
+        0,
+        30,
+        164
+      ]
+    ],
+    "false_alarm_rate": 0.0339,
+    "danger_missed_rate": 0.1546,
+    "danger_as_normal_rate": 0.0
+  },
+  "par_variante": {
+    "none": {
+      "fenetres": 1858,
+      "fausses_alarmes": 0.0684,
+      "danger_manque": 0.0746
+    },
+    "benign_crack": {
+      "fenetres": 192,
+      "fausses_alarmes": 0.0052,
+      "danger_manque": null
+    },
+    "no_crack_gauge": {
+      "fenetres": 235,
+      "fausses_alarmes": 0.3294,
+      "danger_manque": 0.0
+    }
+  }
+}
