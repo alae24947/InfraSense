@@ -1,0 +1,23 @@
+# InfraSense Team 21 - Fog/Cloud stack (CdC 7.1). From 02_Code_Source/:
+#   bash scripts/make_env.sh        # once: .env + broker passwd (git-ignored)
+#   docker compose up -d mosquitto  # Jalon 2: broker with passwords + ACL
+#   docker compose logs mosquitto   # evidence
+name: infrasense21
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: infrasense21-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./fog/mqtt/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/#' -C 1 -W 3 -u nobody -P x 2>&1 | grep -qiE 'not authori|refused'"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  mosquitto-data:
