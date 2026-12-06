@@ -1,0 +1,85 @@
+{
+  "label": "[M] CV par séquence train+val, test non lu",
+  "data": "dataset_v1.csv sha256:09f59c4f86527f4d",
+  "par_pli": {
+    "A_regle_fixe": {
+      "fa_avec_mean": 0.0306,
+      "fa_avec_std": 0.0125,
+      "fa_sans_mean": 0.0425,
+      "fa_sans_std": 0.0099,
+      "gain_fa_mean": 0.0119,
+      "gain_fa_std": 0.0048,
+      "plis_ou_la_compensation_aide": "5/5",
+      "f1_gain_mean": 0.0237
+    },
+    "B_regle_reglee": {
+      "fa_avec_mean": 0.0306,
+      "fa_avec_std": 0.0125,
+      "fa_sans_mean": 0.0396,
+      "fa_sans_std": 0.0131,
+      "gain_fa_mean": 0.0091,
+      "gain_fa_std": 0.0069,
+      "plis_ou_la_compensation_aide": "4/5",
+      "f1_gain_mean": 0.0301
+    },
+    "D_logreg_multi": {
+      "fa_avec_mean": 0.0567,
+      "fa_avec_std": 0.0214,
+      "fa_sans_mean": 0.0791,
+      "fa_sans_std": 0.0225,
+      "gain_fa_mean": 0.0224,
+      "gain_fa_std": 0.0118,
+      "plis_ou_la_compensation_aide": "5/5",
+      "f1_gain_mean": 0.0316
+    }
+  },
+  "par_sequence": {
+    "A_regle_fixe": {
+      "n_sequences": 204,
+      "n_sequences_avec_difference": 52,
+      "fa_seq_avec_mean": 0.0299,
+      "fa_seq_sans_mean": 0.0415,
+      "wilcoxon_p_unilateral": 0.0013
+    },
+    "B_regle_reglee": {
+      "n_sequences": 204,
+      "n_sequences_avec_difference": 54,
+      "fa_seq_avec_mean": 0.0299,
+      "fa_seq_sans_mean": 0.0387,
+      "wilcoxon_p_unilateral": 0.0124
+    },
+    "D_logreg_multi": {
+      "n_sequences": 204,
+      "n_sequences_avec_difference": 95,
+      "fa_seq_avec_mean": 0.0558,
+      "fa_seq_sans_mean": 0.0774,
+      "wilcoxon_p_unilateral": 0.0038
+    }
+  },
+  "effet_temperature": {
+    "par_batiment": {
+      "building1": {
+        "pente_Hz_par_degC": -0.00684,
+        "pente_pct_par_degC": -0.1,
+        "plage_T_degC": [
+          9.4,
+          29.1
+        ],
+        "effet_total_Hz": 0.134,
+        "effet_total_pct": 1.96
+      },
+      "building2": {
+        "pente_Hz_par_degC": -0.01092,
+        "pente_pct_par_degC": -0.12,
+        "plage_T_degC": [
+          8.5,
+          29.8
+        ],
+        "effet_total_Hz": 0.232,
+        "effet_total_pct": 2.56
+      }
+    },
+    "bruit_robuste_1_fenetre_pct": 2.09,
+    "bruit_robuste_mediane12_pct": 0.76
+  }
+}

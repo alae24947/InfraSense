@@ -1,0 +1,7 @@
+{
+  "status": "provisoire",
+  "source": "MAR-1 : seuils proposés, réglés sur train+val du dataset v0 (synthétique). A revalider avec le dataset v1 et la règle de state_label d'Alae.",
+  "window": 6,
+  "surveillance": {"ratio_max": 0.98, "crack_mm_min": 0.37},
+  "danger": {"ratio_max": 0.94, "crack_mm_min": 0.65}
+}

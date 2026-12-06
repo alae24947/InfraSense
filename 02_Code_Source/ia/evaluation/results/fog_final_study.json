@@ -1,0 +1,70 @@
+{
+  "label": "[M] CV par séquence train+val, test non lu",
+  "data": "dataset_v1.csv sha256:09f59c4f86527f4d",
+  "k": 12,
+  "summary": {
+    "A_regle_fixe": {
+      "f1_macro_mean": 0.8712,
+      "f1_macro_std_over_folds": 0.0198,
+      "false_alarm_mean": 0.0306,
+      "danger_missed_mean": 0.203,
+      "danger_as_normal_mean": 0.0,
+      "f1_diff_vs_A_mean": 0.0,
+      "f1_diff_vs_A_folds_positive": "0/5"
+    },
+    "B_regle_reglee": {
+      "f1_macro_mean": 0.8795,
+      "f1_macro_std_over_folds": 0.0235,
+      "false_alarm_mean": 0.0306,
+      "danger_missed_mean": 0.125,
+      "danger_as_normal_mean": 0.0,
+      "f1_diff_vs_A_mean": 0.0083,
+      "f1_diff_vs_A_folds_positive": "3/5"
+    },
+    "C_logreg_k12": {
+      "f1_macro_mean": 0.8548,
+      "f1_macro_std_over_folds": 0.0286,
+      "false_alarm_mean": 0.0648,
+      "danger_missed_mean": 0.0779,
+      "danger_as_normal_mean": 0.0,
+      "f1_diff_vs_A_mean": -0.0164,
+      "f1_diff_vs_A_folds_positive": "1/5"
+    },
+    "D_logreg_multi": {
+      "f1_macro_mean": 0.8753,
+      "f1_macro_std_over_folds": 0.0324,
+      "false_alarm_mean": 0.0567,
+      "danger_missed_mean": 0.0642,
+      "danger_as_normal_mean": 0.0,
+      "f1_diff_vs_A_mean": 0.0041,
+      "f1_diff_vs_A_folds_positive": "3/5"
+    }
+  },
+  "thresholds_chosen_per_fold": [
+    {
+      "pli": 0,
+      "seuil_surveillance": 0.98,
+      "seuil_danger": 0.94
+    },
+    {
+      "pli": 1,
+      "seuil_surveillance": 0.98,
+      "seuil_danger": 0.945
+    },
+    {
+      "pli": 2,
+      "seuil_surveillance": 0.98,
+      "seuil_danger": 0.945
+    },
+    {
+      "pli": 3,
+      "seuil_surveillance": 0.98,
+      "seuil_danger": 0.945
+    },
+    {
+      "pli": 4,
+      "seuil_surveillance": 0.98,
+      "seuil_danger": 0.945
+    }
+  ]
+}

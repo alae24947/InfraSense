@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "card": {
+    "name": "temperature_compensation",
+    "version": "fog-0.1.0",
+    "type": "linear_regression_per_building",
+    "features": [
+      "bldg",
+      "t_c"
+    ],
+    "target": "f_hz (bâtiment sain)",
+    "training_data": "dataset_v0.csv sha256:8c9eab00382ee80d (train, healthy)",
+    "created_utc": "2026-12-02T19:35:30+00:00",
+    "metrics": {
+      "label": "[M] mesuré, données synthétiques v0, split val, régime healthy",
+      "n_train": 404,
+      "n_val": 102,
+      "ratio_val_mean": 0.99967,
+      "ratio_val_std": 0.00502,
+      "ratio_val_min": 0.98671,
+      "resid_std_hz_compensated": 0.03421,
+      "resid_std_hz_no_compensation": 0.05535,
+      "mae_hz_vs_true_healthy": 0.00283
+    },
+    "note": "f_healthy_hz jamais utilisée en entrée ; métriques calculées sur le split val."
+  },
+  "coefs": {
+    "building1": {
+      "slope_hz_per_c": -0.011397242905716795,
+      "intercept_hz": 7.067979423081516,
+      "n_train": 234,
+      "r2_train": 0.8249164025369208,
+      "t_min_c": 11.54,
+      "t_max_c": 28.4
+    },
+    "building2": {
+      "slope_hz_per_c": -0.01208766306277578,
+      "intercept_hz": 9.339419519851537,
+      "n_train": 170,
+      "r2_train": 0.8595245907300858,
+      "t_min_c": 11.63,
+      "t_max_c": 28.56
+    }
+  }
+}

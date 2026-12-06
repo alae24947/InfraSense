@@ -1,0 +1,105 @@
+{
+  "label": "[M] CV par séquence train+val, test non lu",
+  "data": "dataset_v1.csv sha256:09f59c4f86527f4d",
+  "k": 12,
+  "results": {
+    "regle_seuils|compensation": {
+      "f1_macro_mean": 0.8712,
+      "f1_macro_std_over_folds": 0.0198,
+      "false_alarm_mean": 0.0306,
+      "danger_missed_mean": 0.203,
+      "danger_as_normal_mean": 0.0
+    },
+    "regle_seuils|sans_comp": {
+      "f1_macro_mean": 0.8475,
+      "f1_macro_std_over_folds": 0.0147,
+      "false_alarm_mean": 0.0425,
+      "danger_missed_mean": 0.2076,
+      "danger_as_normal_mean": 0.0
+    },
+    "logreg|freq|compensation": {
+      "f1_macro_mean": 0.8534,
+      "f1_macro_std_over_folds": 0.0285,
+      "false_alarm_mean": 0.0651,
+      "danger_missed_mean": 0.0779,
+      "danger_as_normal_mean": 0.0
+    },
+    "logreg|freq|sans_comp": {
+      "f1_macro_mean": 0.83,
+      "f1_macro_std_over_folds": 0.0168,
+      "false_alarm_mean": 0.0825,
+      "danger_missed_mean": 0.0828,
+      "danger_as_normal_mean": 0.0
+    },
+    "logreg|freq+crack|compensation": {
+      "f1_macro_mean": 0.8615,
+      "f1_macro_std_over_folds": 0.0276,
+      "false_alarm_mean": 0.0629,
+      "danger_missed_mean": 0.0765,
+      "danger_as_normal_mean": 0.0
+    },
+    "logreg|freq+crack|sans_comp": {
+      "f1_macro_mean": 0.8412,
+      "f1_macro_std_over_folds": 0.0232,
+      "false_alarm_mean": 0.0794,
+      "danger_missed_mean": 0.0872,
+      "danger_as_normal_mean": 0.0
+    },
+    "logreg|crack_seul|compensation": {
+      "f1_macro_mean": 0.704,
+      "f1_macro_std_over_folds": 0.0885,
+      "false_alarm_mean": 0.1717,
+      "danger_missed_mean": 0.1546,
+      "danger_as_normal_mean": 0.0526
+    },
+    "logreg|crack_seul|sans_comp": {
+      "f1_macro_mean": 0.704,
+      "f1_macro_std_over_folds": 0.0885,
+      "false_alarm_mean": 0.1717,
+      "danger_missed_mean": 0.1546,
+      "danger_as_normal_mean": 0.0526
+    },
+    "arbre_d3|freq|compensation": {
+      "f1_macro_mean": 0.8591,
+      "f1_macro_std_over_folds": 0.0298,
+      "false_alarm_mean": 0.0635,
+      "danger_missed_mean": 0.102,
+      "danger_as_normal_mean": 0.0
+    },
+    "arbre_d3|freq|sans_comp": {
+      "f1_macro_mean": 0.8128,
+      "f1_macro_std_over_folds": 0.0256,
+      "false_alarm_mean": 0.1138,
+      "danger_missed_mean": 0.1218,
+      "danger_as_normal_mean": 0.0
+    },
+    "arbre_d3|freq+crack|compensation": {
+      "f1_macro_mean": 0.8394,
+      "f1_macro_std_over_folds": 0.039,
+      "false_alarm_mean": 0.0755,
+      "danger_missed_mean": 0.101,
+      "danger_as_normal_mean": 0.0
+    },
+    "arbre_d3|freq+crack|sans_comp": {
+      "f1_macro_mean": 0.8273,
+      "f1_macro_std_over_folds": 0.0454,
+      "false_alarm_mean": 0.0853,
+      "danger_missed_mean": 0.1228,
+      "danger_as_normal_mean": 0.0
+    },
+    "arbre_d3|crack_seul|compensation": {
+      "f1_macro_mean": 0.6909,
+      "f1_macro_std_over_folds": 0.0929,
+      "false_alarm_mean": 0.2085,
+      "danger_missed_mean": 0.1673,
+      "danger_as_normal_mean": 0.0565
+    },
+    "arbre_d3|crack_seul|sans_comp": {
+      "f1_macro_mean": 0.6909,
+      "f1_macro_std_over_folds": 0.0929,
+      "false_alarm_mean": 0.2085,
+      "danger_missed_mean": 0.1673,
+      "danger_as_normal_mean": 0.0565
+    }
+  }
+}

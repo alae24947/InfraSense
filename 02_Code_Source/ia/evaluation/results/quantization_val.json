@@ -1,0 +1,98 @@
+{
+  "float64 (référence)": {
+    "param_bytes": 224,
+    "f1_macro_val": 0.8998,
+    "false_alarm_rate_val": 0.0,
+    "danger_missed_rate_val": 0.2273,
+    "agreement_with_float64_train_val": 1.0,
+    "confusion_val": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        5,
+        17
+      ]
+    ]
+  },
+  "float32": {
+    "param_bytes": 112,
+    "f1_macro_val": 0.8998,
+    "false_alarm_rate_val": 0.0,
+    "danger_missed_rate_val": 0.2273,
+    "agreement_with_float64_train_val": 1.0,
+    "confusion_val": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        5,
+        17
+      ]
+    ]
+  },
+  "int8 poids (W8)": {
+    "param_bytes": 83,
+    "f1_macro_val": 0.8998,
+    "false_alarm_rate_val": 0.0,
+    "danger_missed_rate_val": 0.2273,
+    "agreement_with_float64_train_val": 1.0,
+    "confusion_val": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        5,
+        17
+      ]
+    ]
+  },
+  "int8 poids + entrées (W8A8)": {
+    "param_bytes": 83,
+    "f1_macro_val": 0.8998,
+    "false_alarm_rate_val": 0.0,
+    "danger_missed_rate_val": 0.2273,
+    "agreement_with_float64_train_val": 1.0,
+    "confusion_val": [
+      [
+        108,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        5,
+        17
+      ]
+    ]
+  }
+}
