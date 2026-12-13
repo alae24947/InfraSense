@@ -164,3 +164,11 @@ A sensitivity run backs this: regenerating v2 with −0.15 or −0.05 %/°C give
 
 **Pending:** Yasmine's real Flash limit, and confirmation that `test_row_t` suits the firmware.
 **Note:** stuck MPU windows export `rms_g ≈ 3e-16` (the float64 residue of removing the mean of a constant). This is the degenerate case already covered by IT-8 vector `flat_float_residue`.
+
+
+
+---
+
+## Jalon 3: one-line decisions (all members, dated, author in brackets)
+
+ - 13 Dec 2026 [Maroua, B2]: the Edge model is called through a stable wrapper `edge_model_predict(const float x[4])` in `edge/model_edge.h` (not the exporter's class name), inputs raw `{rms_g, peak_g, crest, f_hz}`, output 0 normal / 1 shock; a stub (rule `peak_g >= 0.05 g`) is published first so that D1 can start; target = `shock_label` only (faults stay on flag bits).
