@@ -33,12 +33,15 @@ def main():
     ap.add_argument("--read-only", action="store_true", help="never publish (public broker, option A)")
     ap.add_argument("--k", type=int, default=int(env.get("FOG_K", 12)))
     ap.add_argument("--db", default=os.environ.get("FOG_DB", str(FOG / "storage" / "fog.sqlite")))
-    ap.add_argument("--comp", default=str(FOG / "temperature_compensation" / "compensation_v2.json"))
+    ap.add_argument("--comp", default=str(FOG / "temperature_compensation" / "compensation_v3.json"))
+    ap.add_argument("--rule-only", action="store_true", help="ignore MODELS_DIR, decide with the median rule (D4 fallback)")
     ap.add_argument("--max-seconds", type=float, default=0, help="stop after N s (tests)")
     a = ap.parse_args()
 
     store = Store(a.db)
-    eng = FogEngine.from_file(a.comp, k=a.k, store=store)
+    eng = (FogEngine.from_file(a.comp, k=a.k, store=store) if a.rule_only
+           else FogEngine.with_latest_model(a.comp, k=a.k, store=store))     # D4: latest model of MODELS_DIR, else rule
+    print(f"[FOG] decision: {'model ' + eng.model_version if eng.model_version else 'median rule K=' + str(a.k)}", flush=True)
     c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"equipe21-fog-{os.getpid()}")
     if a.local:
         c.username_pw_set(env["FOG_USER"], env["FOG_PASSWORD"])
