@@ -5,6 +5,7 @@
 | `params.json` | Feature computation (contract v2: Hann symmetric + log-parabola, band 1–20 Hz) | [C], owner Sabrina |
 | `schemas/*.schema.json` | JSON Schema (draft 2020-12) of each MQTT message, schema 1 | **Proposal**, to approve (README Step 2) |
 | `examples/*.json` | One valid example per message | Proposal |
+| `schemas/fog_model_metadata.schema.json` | Fog model `metadata.json` (Jalon 3 D3/D8), checked by `validate_contract.VALIDATORS` | Published 14 Dec 2026 (Alae), to review |
 
 ## Topics (prefix `m2i2a/equipe21/<bldg>/`, bldg = `building1` | `building2`)
 
@@ -52,6 +53,39 @@ Published 13 Dec 2026 by Maroua (B2), for D1 (Yasmine + Kenza): a stub first (13
 | Test | `scripts/run_model_edge_host.sh` (in `run_all_checks.sh`): compiles with `-std=c++17 -Wall -Wextra -Werror` and checks the interface |
 
 The Edge model detects shocks only; sensor faults stay on the flag bits (`test_data.h` rows of class "fault" are scored against `shock_label`).
+
+## Fog model file and `metadata.json` (tasks D3 + D8)
+
+Published 14 Dec 2026 by Alae (D3 preparation, D8 versioning), for Maroua (D3 training, D4 Fog integration), Kaouther (B4 `GET /api/modele/latest`) and Sabrina (D9). Format name: **`fog-model-1`**.
+
+**Models folder** (`fog/anomaly_detection/fog_model_io.MODELS_DIR` = `02_Code_Source/cloud/models/`, **provisional until Kaouther confirms the folder B4 serves**; git-ignored):
+
+| File | Content |
+|---|---|
+| `fog_vN.joblib` | `joblib` dump of **one fitted scikit-learn classifier**: `predict(X)` on a float64 array whose columns follow `features`, `classes_ == [0, 1, 2]` (Normal, Surveillance, Danger). Never overwritten |
+| `fog_vN.json` | Metadata of version N (`schemas/fog_model_metadata.schema.json`) |
+| `metadata.json` | Copy of the **latest** `fog_vN.json`. Written last, atomically: the API and the Fog read this first |
+
+**Main `metadata.json` fields** (the schema lists all of them):
+
+| Field | Use |
+|---|---|
+| `model_version` (`fog-vN`) | Value for the HTTP version header of `GET /api/modele/latest`, for `fog/state.model_version` (B6) and for `cmd/model` (D9) |
+| `file`, `sha256`, `size_bytes` | The API serves `file`; the Fog refuses a file whose sha256 differs |
+| `features` | Input columns in order, from `fog/anomaly_detection/fog_features.py` (`d_med, d_mad, d_slope_ph, t_c, crack_med, crack_slope_ph, valid_frac`; without the `crack_*` two for the ablation) |
+| `feature_builder` | `version` (`fogfeat-1`), `k`, `l_slope`, `gate`. The Fog must build the features with these values; `fog_model_io.feature_builder(meta)` does it |
+| `compensation` | The f_exp(T) = a + b·T coefficients the features were computed with: the Fog uses **these**, not another compensation file |
+| `metrics.val`, `metrics.val_rule`, `metrics.val_subsets` | Validation only (macro-F1, F1 per class, H1, `benign_crack` / `no_crack_gauge`). The test score is Maroua's single D3 evaluation |
+| `training_data`, `libs`, `reason`, `previous` | Data used (file, md5, rows, time span), library versions (a `.joblib` needs the same scikit-learn on the Fog), why it was trained, the version it replaces |
+
+**Fog side (D4):**
+```python
+import fog_model_io as fmio
+est, meta = fmio.load()                      # latest; checks schema, sha256, feature version
+hf = fmio.feature_builder(meta)              # same K, L, compensation as in training
+state = fmio.predict_state(est, meta, hf.update(telemetry))   # None until K valid windows
+```
+Writer: `ia/training/retrain.py` (D8). Tests: `scripts/test_fog_model_pipeline.py` (18 checks).
 
 ## v3 proposals (to decide in Step 2)
 
