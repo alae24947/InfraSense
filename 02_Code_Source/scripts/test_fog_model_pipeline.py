@@ -134,7 +134,8 @@ check(fmio.predict_state(e2, mm, None) is None and fmio.predict_state(e2, mm, {*
 # 6. retrain.py
 R = TMP / "retrain"
 cfg = json.loads(retrain.CONFIG.read_text(encoding="utf-8"))
-cfg["estimator"]["params"] = {**cfg["estimator"]["params"], "n_estimators": 20}
+fast = {k: 20 for k in ("n_estimators", "max_iter") if k in cfg["estimator"]["params"]}   # small model, any estimator (D3: HGB)
+cfg["estimator"]["params"] = {**cfg["estimator"]["params"], **fast}
 (TMP / "cfg.json").write_text(json.dumps(cfg), encoding="utf-8")
 args = ["--models-dir", str(R), "--config", str(TMP / "cfg.json")]
 retrain.main(args + ["--dry-run"])
