@@ -1,5 +1,13 @@
 # Fog: decision engine (`fog_engine.py`)
 
+| File | Role |
+|---|---|
+| `fog_engine.py` | Current decision (median rule, below) |
+| `fog_features.py` | **Jalon 3 D3:** history features of the Fog model (`d_med, d_mad, d_slope_ph, t_c, crack_med, crack_slope_ph, valid_frac`), standard library only. The **same code** builds the training data (`ia/data_preprocessing/fog_dataset.py`); on 1 800 v3 telemetries its median and state equal `fog_engine.py`'s exactly [M-syn] |
+| `fog_model_io.py` | **Jalon 3 D3/D8:** model file format `fog-model-1` (`save`, `load` with sha256 + feature-version checks, `feature_builder`, `predict_state`). Format: `contract/README.md` |
+
+Test: `python 02_Code_Source/scripts/test_fog_model_pipeline.py` → **18/18 PASS** [M-syn]. Integration into `fog_engine.py` is task D4 (Maroua + Kaouther).
+
 The method is that of `ia/evaluation/fog_aggregation_study.py`, selected on validation (decision D4):
 
 1. **Contract validation.** Each message is checked with `scripts/validate_contract.py` rules. An invalid one is rejected and stored with its reason (P20).
