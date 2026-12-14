@@ -21,6 +21,7 @@ step "IT-8 desktop, clamp off"         it8_clamp0.log    bash "$S/run_it8_host.s
 step "IT-8 desktop, clamp on (P5)"     it8_clamp1.log    bash "$S/run_it8_host.sh" 1
 step "Edge logic host test + IT-1"     edge_logic.log    bash "$S/run_edge_logic_host.sh"
 step "Fog engine unit test"            fog_engine.log    "$PYTHON" "$S/test_fog_engine.py"
+step "Edge model header (B2)"          model_edge.log    bash "$S/run_model_edge_host.sh"
 step "03_Simulation in sync with edge" wokwi_sync.log    bash "$S/sync_wokwi.sh" --check
 if [ "${1:-}" = --broker ]; then
   step "IT-6 broker auth + ACL"        it6_acl.log       bash "$S/test_broker_acl.sh"
