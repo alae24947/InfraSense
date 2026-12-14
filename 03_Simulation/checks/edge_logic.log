@@ -34,4 +34,4 @@ PASS accepted params update only the given keys
 
 EDGE LOGIC: all PASS (0 FAIL)
 
-LOG C:/Users/Alae/InfraSense/03_Simulation/checks/edge_messages.log: 10 accepted, 0 rejected (0 on cmd/model)
+LOG /Users/macbookair/dev/InfraSense/03_Simulation/checks/edge_messages.log: 10 accepted, 0 rejected (0 on cmd/model)
