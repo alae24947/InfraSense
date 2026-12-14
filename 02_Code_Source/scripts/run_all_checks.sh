@@ -15,12 +15,13 @@ step() {   # name, log, command...
   if "$@" > "$OUT/$log" 2>&1; then R+=("PASS $name"); else R+=("FAIL $name (see 03_Simulation/checks/$log)"); fi
   tail -2 "$OUT/$log"
 }
-step "data tests (13)"                 data_tests.log    "$PYTHON" "$ROOT/02_Code_Source/ia/tests/run_data_tests.py"
+step "data tests (21)"                 data_tests.log    "$PYTHON" "$ROOT/02_Code_Source/ia/tests/run_data_tests.py"
 step "IT-1 contract self-test"         it1_selftest.log  "$PYTHON" "$S/validate_contract.py"
 step "IT-8 desktop, clamp off"         it8_clamp0.log    bash "$S/run_it8_host.sh" 0
 step "IT-8 desktop, clamp on (P5)"     it8_clamp1.log    bash "$S/run_it8_host.sh" 1
 step "Edge logic host test + IT-1"     edge_logic.log    bash "$S/run_edge_logic_host.sh"
 step "Fog engine unit test"            fog_engine.log    "$PYTHON" "$S/test_fog_engine.py"
+step "Fog model pipeline (D3, D8)"    fog_model_pipeline.log "$PYTHON" "$S/test_fog_model_pipeline.py"
 step "Edge model header (B2)"          model_edge.log    bash "$S/run_model_edge_host.sh"
 step "03_Simulation in sync with edge" wokwi_sync.log    bash "$S/sync_wokwi.sh" --check
 if [ "${1:-}" = --broker ]; then
