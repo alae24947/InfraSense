@@ -78,7 +78,17 @@ inline uint8_t env_flags(const EnvReading& e, int rail) {
 }
 
 // ---------------------------------------------------------------- local alarm rules [A]
-inline bool shock_rule(float peak_g, float shock_g) { return peak_g >= shock_g; }
+// shock_rule = (peak_g >= shock_g), decided on the IEEE-754 bit patterns as integers: for finite or infinite
+// non-negative floats the integer order is the float order, so the result does not depend on FPU registers.
+// Why: 14 Dec 2026, Wokwi, edge-0.2.0, nothing touched: one alert with peak_g = 0.01076 < 0.05 (same value in
+// the [SHOCK] line and the alert), i.e. only the float comparison was wrong (decisions.md). NaN or negative -> no shock.
+inline uint32_t float_bits(float v) { uint32_t u; memcpy(&u, &v, sizeof u); return u; }
+inline bool shock_rule(float peak_g, float shock_g) {
+  const uint32_t p = float_bits(peak_g), s = float_bits(shock_g);
+  if ((p | s) & 0x80000000u) return false;                  // negative (shock_g is validated in [0.01, 2])
+  if (p > 0x7f800000u || s > 0x7f800000u) return false;     // NaN
+  return p >= s;
+}
 
 // Crack jump between two consecutive VALID readings (a reading at the rails is a sensor fault, not a crack).
 inline bool crack_jump_rule(float prev_mm, bool prev_ok, float now_mm, bool now_ok, float jump_mm, float* delta) {

@@ -1,4 +1,4 @@
-compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+compiler: docker gcc:14
 model_edge.h version=edge-rf8d6-v2 stub=0
 PASS EDGE_MODEL_N_FEATURES == 4
 PASS EDGE_MODEL_NORMAL == 0 and EDGE_MODEL_SHOCK == 1

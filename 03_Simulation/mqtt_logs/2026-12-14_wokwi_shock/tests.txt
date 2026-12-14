@@ -1,0 +1,25 @@
+Wokwi shock test + one false shock alert, firmware edge-0.2.0 (contract v3), 14 Dec 2026
+
+Setup: same as ../2026-12-14_wokwi_fog/tests.txt (public broker, Fog read-only, compensation_v3.json, K=12).
+The log holds 3 simulation sessions (status online/offline between them); session 0 = 1 telemetry, ignore.
+
+Session 1: shock test (MPU6050 accel X slider moved by hand) [M]
+  75 telemetries seq 0..74; 4 shock alerts, peak_g 0.504 / 0.886 / 0.236 / 0.606 >= 0.05; window -> buzzer 29-32 ms;
+  alert round trip 376-461 ms. Telemetries 15, 17, 18, 20 carry bit4 (flags 52); 18 has no alert = 5 s alert cooldown.
+  Buzzer sound and red LED (3 s) confirmed by eye and ear by the operator.
+  Fog: shocked telemetries left out of the median (their f_hz 1.39 / 6.92 / 2.71 Hz), building1 stays Normal.
+  Open point: after the slider moves, 35 of 71 unflagged telemetries are > 0.05 Hz from f_sim (max 4.89 Hz, seq 45);
+  before them the error is ~0.01 Hz. Likely sub-threshold slider movements (a step < 0.05 g is not flagged but
+  spoils that spectrum); not confirmed. Fog d_med reached +0.0086 (threshold 0.02).
+
+Session 2: nothing touched [M]
+  42 telemetries seq 0..41; unflagged |f_hz - f_sim| median 0.0037 Hz, max 0.012 Hz.
+  ONE FALSE SHOCK: [SHOCK] win=28 peak_g=0.0108 >= 0.050, alert value 0.01075742, threshold 0.05, telemetry 7 flags 52.
+  The rule is peak_g >= shock_g and the same value was printed and sent, so only the float comparison was wrong.
+  validate_contract.py --log: 128 accepted, 1 rejected = that alert ("shock alert below its threshold");
+  the Fog also rejected it (stop line: rejected 1).
+  Fix in edge_logic.h (same day): shock_rule compares the float bit patterns as integers (no FPU registers),
+  host test: identical to the float compare on 200036 pairs; the firmware logs [WARN] if the float compare disagrees.
+  To confirm: run the fixed firmware untouched and look for [WARN] lines and alerts below 0.05.
+
+Previous logs (edge-0.1.0, 6 Dec): no alert below its threshold.

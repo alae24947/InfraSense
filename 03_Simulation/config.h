@@ -10,7 +10,7 @@
 #define MODE_PUBLIC 1
 #endif
 
-#define FW_VERSION "edge-0.1.0"
+#define FW_VERSION "edge-0.2.0"   // 0.2.0: contract v3 telemetry (4-spectra average, OR of window flags)
 #define NODE_ID "node1"
 #define BLDG "building1"
 #define TOPIC_PREFIX "m2i2a/equipe21/" BLDG "/"
