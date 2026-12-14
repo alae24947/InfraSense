@@ -1,4 +1,4 @@
-IT-8 desktop: 2026-12-14T17:27:37Z compiler=docker gcc:14 -O2 -std=c++17 -Wall -Wextra -DFEAT_CLAMP_DELTA=1 -DFEAT_USE_DOUBLE=0
+IT-8 desktop: 2026-12-14T22:03:30Z compiler=Apple clang version 17.0.0 (clang-1700.0.13.5) -O2 -std=c++17 -Wall -Wextra -DFEAT_CLAMP_DELTA=1 -DFEAT_USE_DOUBLE=0
 
 == test_vectors.json  (tol rel 0.001, f_hz abs 0.01) ==
   PASS clean_sine_6.84Hz            rms 0.00424001/0.00424  peak 0.0061091/0.006109  crest 1.44082/1.44082  f_hz 6.8393/6.8393 (d=0.0000)
