@@ -14,6 +14,7 @@ Simulation only (Wokwi). Version `edge-0.1.0`, Jalon 2 prototype.
 | `platformio.ini`, `wokwi.toml`, `diagram.json` | PlatformIO build + VS Code Wokwi |
 | `it8_vectors.h` | Generated (`scripts/make_it8_vectors_h.py`): on-device IT-8 |
 | `test_data.h` | Data-side test header (ALA-7) for the Edge model replay (Jalon 3) |
+| `model_edge.h` | Generated (`ia/quantization/export_edge_model.py`, task B2): shock classifier, compressed random forest (8 trees, depth 6). `int edge_model_predict(const float x[4])`, x = `{rms_g, peak_g, crest, f_hz}`, 0 normal / 1 shock; interface in `../contract/README.md`. Host test: `scripts/run_model_edge_host.sh`. Not yet called by `firmware.ino` (task D1); not yet in `sync_wokwi.sh` |
 
 `03_Simulation/` holds a copy for wokwi.com (`sketch.ino` = `firmware.ino`). Run `bash 02_Code_Source/scripts/sync_wokwi.sh` after every change; `--check` verifies the copy.
 
