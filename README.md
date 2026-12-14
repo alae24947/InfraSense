@@ -1,7 +1,5 @@
 # InfraSense: AIoT Structural Health Monitoring
 
-**Team 21** · Master 2 I2A, Embedded Systems and IoT · Université M'Hamed Bougara de Boumerdès (UMBB) · Supervisor: Dr. Djerbi
-
 InfraSense monitors the structural health of buildings using an **Edge / Fog / Cloud** IoT architecture with AI at each layer. An ESP32 node measures vibration, temperature, humidity and crack opening. It extracts the structure's natural frequency on the device and raises local alarms on shocks. It sends telemetry over MQTT to a Fog service, which corrects the frequency for temperature and classifies the building as **Normal**, **Surveillance** or **Danger**.
 
 > **Try it, no installation needed:** [public Wokwi simulation](https://wokwi.com/projects/482507623176732673). It runs the real ESP32 firmware in the browser and connects to a public MQTT broker.
