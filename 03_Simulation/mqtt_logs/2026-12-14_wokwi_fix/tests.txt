@@ -1,0 +1,20 @@
+Wokwi run with the shock_rule fix (edge_logic.h, integer compare) + Fog reconnect fix, 14 Dec 2026
+
+1. Edge, fixed firmware, nothing touched, 18 min 26 s of simulation [M]
+   Source: serial_monitor.log (Wokwi serial monitor, saved by the operator).
+   107 telemetries (seq 0..106, about 428 windows): no [SHOCK] line, no [WARN] line (float/int disagreement),
+   f_hz within ~0.017 Hz of f_sim = 6.84 Hz, missed_ticks 0, overflow 0, msg_dropped 0, heap stable.
+   Before the fix, the false shock came at window 28 (../2026-12-14_wokwi_shock/tests.txt).
+   seq 43 flags 38 = one DHT22 read error (bit1) in that telemetry; the Fog leaves it out (bit1 is in INVALID_MASK).
+   Around seq 42 broker.emqx.io dropped the connection ("MQTT connect failed ... returnCode=6"); the Edge reconnected alone.
+
+2. Fog, before the fix [M]
+   sub_public_partial.log + fog_service_before_fix.log: both recorders stopped receiving at that same drop
+   (last telemetry seq 41, then the Edge's offline status) because a manual paho loop() does not reconnect.
+   validate_contract.py --log sub_public_partial.log: 11 accepted, 0 rejected.
+
+3. Fog, after the fix [M]
+   reconnect_relay.log + fog_service_reconnect_test.log: fog_service.py --read-only through a local relay to
+   broker.emqx.io that cuts the connection at 8 s and refuses new ones until 16 s.
+   The Fog logged "connection lost ... reconnecting", retried, reconnected at ~17 s, subscribed again and
+   processed the live Wokwi telemetry again (n_valid 1 -> 2).

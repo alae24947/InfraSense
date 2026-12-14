@@ -63,12 +63,24 @@ def main():
                 cl.publish(f"m2i2a/equipe21/{b}/fog/state", json.dumps(out), qos=1, retain=True)
 
     c.on_connect, c.on_message = on_connect, on_message
-    c.reconnect_delay_set(1, 30)
     c.connect(a.host, a.port, keepalive=30)
     t0 = time.time()
+    delay, next_try = 1.0, 0.0           # manual loop() never reconnects by itself: retry with backoff 1 -> 30 s
     try:
         while not a.max_seconds or time.time() - t0 < a.max_seconds:
-            c.loop(timeout=0.5)
+            rc = c.loop(timeout=0.5)
+            if rc == mqtt.MQTT_ERR_SUCCESS:
+                delay = 1.0
+                continue
+            if time.time() < next_try:
+                time.sleep(0.5)
+                continue
+            print(f"[FOG] connection lost ({mqtt.error_string(rc)}), reconnecting (next wait {delay:.0f} s)", flush=True)
+            try:
+                c.reconnect()            # on_connect subscribes again
+            except OSError as e:
+                print(f"[FOG] reconnect failed: {e}", flush=True)
+            next_try, delay = time.time() + delay, min(delay * 2, 30.0)
     except KeyboardInterrupt:
         pass
     print(f"[FOG] stop: {dict(eng.stats)}", flush=True)

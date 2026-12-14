@@ -184,11 +184,14 @@ static void taskProc(void*) {
   static WindowMsg w;
   static char b[MQTT_BUF - 64];
   uint32_t telSeq = 0, lastShockMs = 0; int nWin = 0;
+  static SpectrumAcc acc;                                 // contract v3: spectra of the telemetry's windows
+  spectrum_reset(acc);
+  uint8_t telFlags = 0;                                   // contract v3: OR of the window flags
   for (;;) {
     if (xQueueReceive(qWin, &w, portMAX_DELAY) != pdTRUE) continue;
     trace(TR_PROC, 1);
     uint32_t t0 = micros();
-    EdgeFeatures f = compute_features(w.x);
+    EdgeFeatures f = compute_features(w.x, &acc);
     uint32_t dt = micros() - t0; gInferUs = dt; if (dt > gInferMaxUs) gInferMaxUs = dt;   // [I] simulator timing
 
     EnvReading e;
@@ -197,7 +200,14 @@ static void taskProc(void*) {
     portENTER_CRITICAL(&paramsMux); p = gParams; portEXIT_CRITICAL(&paramsMux);
 
     uint8_t flags = w.flags | env_flags(e, CRACK_RAIL_ADC) | (SIM_ENABLED ? FLAG_SYNTHETIC : 0) | (clockSynced() ? 0 : FLAG_NO_CLOCK);
-    if (!(w.flags & FLAG_MPU_ERR) && shock_rule(f.peak_g, p.shock_g)) {
+    const bool shockInt = shock_rule(f.peak_g, p.shock_g);          // integer decision (edge_logic.h)
+    { volatile float pk = f.peak_g, th = p.shock_g;                 // diagnostic only: the plain float compare
+      if ((pk >= th) != shockInt) {
+        static uint32_t nMismatch = 0;
+        slog("[WARN] float compare disagrees with shock_rule: peak_g=%.5f shock_g=%.3f float=%d int=%d (n=%lu)",
+             f.peak_g, p.shock_g, (int)(pk >= th), (int)shockInt, (unsigned long)++nMismatch);
+      } }
+    if (!(w.flags & FLAG_MPU_ERR) && shockInt) {
       flags |= FLAG_SHOCK;
       alarmOn();                                          // local alarm first, network second (IT-7)
       uint32_t lat = micros() - w.t_ready_us; gLastAlarmLatencyUs = lat;
@@ -207,8 +217,10 @@ static void taskProc(void*) {
         slog("[SHOCK] win=%lu peak_g=%.4f >= %.3f buzzer latency=%lu us [I]", (unsigned long)w.index, f.peak_g, p.shock_g, (unsigned long)lat);
       }
     }
+    telFlags |= flags;
     if (++nWin >= p.telemetry_every_n_windows) {
-      TelemetryIn m{NODE_ID, BLDG, FW_VERSION, telSeq++, nowMs(), f.rms_g, f.peak_g, f.crest, f.f_hz, e, flags,
+      const float fTel = (f.crest == 0.0f) ? 0.0f : spectrum_f_hz(acc);   // degenerate last window: f_hz = 0
+      TelemetryIn m{NODE_ID, BLDG, FW_VERSION, telSeq++, nowMs(), f.rms_g, f.peak_g, f.crest, fTel, e, telFlags,
                     (uint16_t)nWin, gOverflow, 0.0f, SIM_A_RMS_G};
 #if SIM_ENABLED
       SimVibration s; s.init(SIM_F0_HZ, SIM_ALPHA_PCT_PER_C, SIM_T_REF_C, SIM_A_RMS_G, SIM_NOISE_RMS_G, FEAT_FS_HZ, 1);
@@ -216,8 +228,8 @@ static void taskProc(void*) {
 #endif
       if (build_telemetry(b, sizeof b, m) > 0) queueMsg(MSG_TELEMETRY, m.seq, b);
       slog("[TEL] seq=%lu rms=%.5f peak=%.4f crest=%.3f f_hz=%.4f (f_sim=%.4f) T=%.1f crack=%.3f d=%.3f flags=%u infer=%lu us",
-           (unsigned long)m.seq, f.rms_g, f.peak_g, f.crest, f.f_hz, m.f_sim_hz, e.t_c, e.crack_mm, e.d, flags, (unsigned long)dt);
-      nWin = 0;
+           (unsigned long)m.seq, f.rms_g, f.peak_g, f.crest, fTel, m.f_sim_hz, e.t_c, e.crack_mm, e.d, telFlags, (unsigned long)dt);
+      nWin = 0; telFlags = 0; spectrum_reset(acc);
     }
     trace(TR_PROC, 0);
   }

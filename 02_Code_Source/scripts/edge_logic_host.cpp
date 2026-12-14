@@ -64,6 +64,19 @@ int main(int argc, char** argv) {
   check(shock_rule(fs.peak_g, SHOCK_G_DEFAULT), "accelX slider step 0.3 g mid-window -> shock", det);
   EdgeFeatures fs2 = sim_window(s, 20, 0, 0.0f, 0.1f, 200);
   check(shock_rule(fs2.peak_g, SHOCK_G_DEFAULT), "step 0.1 g near window end -> shock");
+  {  // integer-domain shock_rule == plain float compare on every non-negative value (and no shock on NaN)
+    int bad = 0; uint32_t r = 12345;
+    const float edges[] = {0.0f, 1e-30f, 0.01f, 0.0107574f, 0.0499999f, 0.05f, 0.0500001f, 2.0f, INFINITY};
+    for (float a : edges) for (float b : {0.01f, 0.05f, 0.0500001f, 2.0f}) if (shock_rule(a, b) != (a >= b)) bad++;
+    for (int i = 0; i < 200000; i++) {
+      r = r * 1664525u + 1013904223u; float a = (r >> 8) * (3.0f / 16777216.0f);
+      r = r * 1664525u + 1013904223u; float b = 0.01f + (r >> 8) * (1.99f / 16777216.0f);
+      if (shock_rule(a, b) != (a >= b)) bad++;
+    }
+    if (shock_rule(NAN, SHOCK_G_DEFAULT)) bad++;
+    std::snprintf(det, sizeof det, "(%d differences on 200036 pairs)", bad);
+    check(bad == 0, "integer shock_rule == float compare (peak >= shock_g), NaN -> no shock", det);
+  }
   EdgeFeatures flat;
   { float x[FEAT_N]; for (int i = 0; i < FEAT_N; i++) x[i] = 1.0f; flat = compute_features(x); }
   check(flat.crest == 0 && flat.f_hz == 0 && !shock_rule(flat.peak_g, SHOCK_G_DEFAULT),
@@ -112,19 +125,19 @@ int main(int argc, char** argv) {
   ModelParams cur{SHOCK_G_DEFAULT, CRACK_JUMP_MM_DEFAULT, TELEMETRY_EVERY_N_WINDOWS}, out = cur;
   char ver[24]; const char* why;
   struct { const char* json; bool ok; const char* name; } cases[] = {
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{}}", true, "README Step 1a downlink"},
-    {"{\"schema\":1,\"version\":\"edge-0.2.0\",\"params\":{\"shock_g\":0.08,\"telemetry_every_n_windows\":2}}", true, "params applied"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{}}", true, "README Step 1a downlink"},
+    {"{\"schema\":1,\"version\":\"edge-0.3.0\",\"params\":{\"shock_g\":0.08,\"telemetry_every_n_windows\":2}}", true, "params applied"},
     {" { \"params\" : { \"crack_jump_mm\" : 0.5 } , \"version\" : \"edge-1.0.0\" , \"schema\" : 1 } ", true, "any key order + spaces"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.0\",\"params\":{}}", false, "same version"},
-    {"{\"schema\":1,\"version\":\"edge-0.0.9\",\"params\":{}}", false, "older version"},
-    {"{\"schema\":2,\"version\":\"edge-0.1.1\",\"params\":{}}", false, "schema 2"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"wifi_pass\":1}}", false, "unknown param"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"shock_g\":0}}", false, "shock_g out of range"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{\"telemetry_every_n_windows\":2.5}}", false, "non-integer N"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{},\"cmd\":\"reboot\"}", false, "unknown key"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\"}", false, "missing params"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.0\",\"params\":{}}", false, "same version"},
+    {"{\"schema\":1,\"version\":\"edge-0.1.9\",\"params\":{}}", false, "older version"},
+    {"{\"schema\":2,\"version\":\"edge-0.2.1\",\"params\":{}}", false, "schema 2"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{\"wifi_pass\":1}}", false, "unknown param"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{\"shock_g\":0}}", false, "shock_g out of range"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{\"telemetry_every_n_windows\":2.5}}", false, "non-integer N"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{},\"cmd\":\"reboot\"}", false, "unknown key"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\"}", false, "missing params"},
     {"{\"schema\":1,\"version\":\"1.0\",\"params\":{}}", false, "bad version format"},
-    {"{\"schema\":1,\"version\":\"edge-0.1.1\",\"params\":{}} x", false, "trailing data"},
+    {"{\"schema\":1,\"version\":\"edge-0.2.1\",\"params\":{}} x", false, "trailing data"},
     {"hack", false, "not JSON"},
     {"", false, "empty (retained clear)"},
   };
@@ -136,7 +149,7 @@ int main(int argc, char** argv) {
   }
   parse_cmd_model(cases[1].json, FW_VERSION, cur, &out, ver, sizeof ver, &why);
   check(out.shock_g == 0.08f && out.telemetry_every_n_windows == 2 && out.crack_jump_mm == cur.crack_jump_mm &&
-        !std::strcmp(ver, "edge-0.2.0"), "accepted params update only the given keys");
+        !std::strcmp(ver, "edge-0.3.0"), "accepted params update only the given keys");
 
   std::fclose(log);
   std::printf("\nEDGE LOGIC: %s (%d FAIL)\n", fails ? "FAIL" : "all PASS", fails);

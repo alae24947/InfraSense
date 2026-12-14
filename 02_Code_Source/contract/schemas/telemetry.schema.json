@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://infrasense.team21/contract/telemetry.schema.json",
   "title": "Telemetry (topic m2i2a/equipe21/<bldg>/telemetry, QoS 0, not retained)",
-  "description": "One message every telemetry_every_n_windows windows (params.json). Features = last window (contract 4.4), env = latest DHT22 + crack readings.",
+  "description": "One message every telemetry_every_n_windows windows (params.json). Contract v3: rms_g/peak_g/crest = last window; f_hz = mean of the n_win window spectra (params.json telemetry_features); flags = OR over those windows; env = latest DHT22 + crack readings.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "node", "bldg", "seq", "ts_ms", "fw", "rms_g", "peak_g", "crest", "f_hz", "t_c", "rh", "crack_mm", "flags"],
