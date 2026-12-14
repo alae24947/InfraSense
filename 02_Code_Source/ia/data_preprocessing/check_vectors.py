@@ -1,7 +1,8 @@
 """Checks features.py (or C++ results) against test vectors. Prints PASS/FAIL per vector; exit code 1 on any FAIL.
 
 Usage (from this folder):
-  python check_vectors.py                          # test_vectors.json + test_vectors_extra.json vs features.py
+  python check_vectors.py                          # test_vectors.json, _extra.json, _telemetry.json vs features.py
+  (a file with "kind": "telemetry" holds n_win concatenated windows per vector: features.telemetry_features, contract v3)
   python check_vectors.py test_vectors.json        # one file
   python check_vectors.py --results cpp_out.json   # compare Yasmine's numbers: {"vector_name": {"rms_g":..,"peak_g":..,"crest":..,"f_hz":..}}
 """
@@ -47,7 +48,7 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--results", help="JSON with results from another implementation (e.g. C++)")
     a = ap.parse_args()
-    files = [Path(f) for f in a.files] or [HERE / "test_vectors.json", HERE / "test_vectors_extra.json"]
+    files = [Path(f) for f in a.files] or [HERE / "test_vectors.json", HERE / "test_vectors_extra.json", HERE / "test_vectors_telemetry.json"]
     ext = json.loads(Path(a.results).read_text(encoding="utf-8")) if a.results else None
     counts = {"PASS": 0, "INFO": 0, "FAIL": 0}
     for fp in files:
@@ -56,6 +57,7 @@ def main():
             continue
         doc = json.loads(fp.read_text(encoding="utf-8"))
         tol = doc.get("tolerance", {})
+        fn = F.telemetry_features if doc.get("kind") == "telemetry" else F.features
         tol_rel = tol.get("rms_peak_crest_rel", P["tol_rel"]["rms"])
         tol_f = tol.get("f_hz_abs", P["tol_f_hz"])
         print(f"\n== {fp.name}  (tol rel {tol_rel}, f_hz abs {tol_f}) ==")
@@ -67,7 +69,7 @@ def main():
                     continue
                 got = ext[v["name"]]
             else:
-                got = F.features(np.array(v["window"]))
+                got = fn(np.array(v["window"]))
             st, detail = check_vector(v, got, tol_rel, tol_f, P["min_rms"])
             counts[st] += 1
             print(f"  {st:<4} {v['name']:<28} {detail}")

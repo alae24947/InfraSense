@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "model": "f_exp(T) = a + b*T (Hz, degC)",
+  "source": "dataset_v3 train split, 3-MAD",
+  "label": "[M-syn] synthetic data; slope sign is an assumption for masonry (README P23)",
+  "thresholds": {
+    "d_surveillance": 0.02,
+    "d_danger": 0.06
+  },
+  "buildings": {
+    "building1": {
+      "a": 6.95560363390363,
+      "b": -0.006307975953670464,
+      "f20_hz": 6.8294441148302205
+    },
+    "building2": {
+      "a": 9.318824903229846,
+      "b": -0.01148180265937594,
+      "f20_hz": 9.089188850042326
+    }
+  }
+}
