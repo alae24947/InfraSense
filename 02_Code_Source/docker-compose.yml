@@ -1,7 +1,7 @@
 # InfraSense Team 21 - Fog/Cloud stack (CdC 7.1). From 02_Code_Source/:
-#   bash scripts/make_env.sh        # once: .env + broker passwd (git-ignored)
-#   docker compose up -d mosquitto  # Jalon 2: broker with passwords + ACL
-#   docker compose logs mosquitto   # evidence
+#   bash scripts/make_env.sh && bash scripts/gen_certs.sh     # once: .env, broker passwd, TLS certs (all git-ignored)
+#   docker compose up -d --build                              # mosquitto + fog + cloud (+ dashboard: profile later)
+#   docker compose ps                                         # expect 3 x healthy / running
 name: infrasense21
 services:
   mosquitto:
@@ -9,6 +9,7 @@ services:
     container_name: infrasense21-mosquitto
     ports:
       - "1883:1883"
+      - "8883:8883"
     volumes:
       - ./fog/mqtt/config:/mosquitto/config
       - mosquitto-data:/mosquitto/data
@@ -19,5 +20,42 @@ services:
       timeout: 5s
       retries: 3
 
+  cloud:
+    build: { context: ., dockerfile: cloud/Dockerfile }
+    container_name: infrasense21-cloud
+    env_file: .env
+    environment:
+      DB_PATH: /data/cloud.db            # names used by Kaouther's draft API (branch feat/kaouther-emulator); adapt to B4
+      MODEL_DIR: /models
+      MODELS_DIR: /models
+    volumes:
+      - cloud-data:/data
+      - ./cloud/models:/models           # retrain.py writes fog_vN.* here (host), Cloud serves them
+    ports: ["8000:8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  fog:
+    build: { context: ., dockerfile: fog/Dockerfile }
+    container_name: infrasense21-fog
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MODELS_DIR: /models
+      FOG_DB: /data/fog.sqlite
+    volumes:
+      - ./.env:/app/.env:ro              # load_env() reads SRC/.env (FOG_USER, FOG_PASSWORD, FOG_K)
+      - fog-data:/data
+      - ./cloud/models:/models:ro        # D4: latest model of MODELS_DIR
+    depends_on:
+      mosquitto: { condition: service_healthy }   # D6 will add: cloud: { condition: service_healthy }
+    restart: unless-stopped
+
 volumes:
   mosquitto-data:
+  cloud-data:
+  fog-data:

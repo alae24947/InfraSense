@@ -53,3 +53,7 @@ desktop.ini
 
 # Internal team working notes: kept locally, never pushed
 /between_us_readme.md
+
+# TLS keys (B5)
+02_Code_Source/fog/mqtt/config/certs/
+02_Code_Source/cloud/models/

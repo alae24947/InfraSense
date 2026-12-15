@@ -1,0 +1,3 @@
+NAME                     IMAGE                 COMMAND                  SERVICE     CREATED       STATUS                 PORTS
+infrasense21-fog         infrasense21-fog      "python fog/service/…"   fog         6 hours ago   Up 6 hours             
+infrasense21-mosquitto   eclipse-mosquitto:2   "/docker-entrypoint.…"   mosquitto   6 hours ago   Up 6 hours (healthy)   0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp
