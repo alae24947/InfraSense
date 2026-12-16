@@ -55,6 +55,17 @@ services:
       mosquitto: { condition: service_healthy }   # D6 will add: cloud: { condition: service_healthy }
     restart: unless-stopped
 
+  dashboard:
+    build: { context: ., dockerfile: cloud/dashboard/Dockerfile }
+    container_name: infrasense21-dashboard
+    env_file: .env
+    environment:
+      CLOUD_API_URL: http://cloud:8000
+      DASH_SOURCE: api                    # falls back to built-in sample data when the Cloud API is unreachable
+      ROUTE_STATUS: /api/statuts          # route names: see cloud/dashboard/app.py header; confirm with Kaouther (B4)
+    ports: ["8501:8501"]
+    restart: unless-stopped
+
 volumes:
   mosquitto-data:
   cloud-data:
