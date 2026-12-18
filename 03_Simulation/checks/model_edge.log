@@ -1,4 +1,4 @@
-compiler: docker gcc:14
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
 model_edge.h version=edge-rf8d6-v2 stub=0
 PASS EDGE_MODEL_N_FEATURES == 4
 PASS EDGE_MODEL_NORMAL == 0 and EDGE_MODEL_SHOCK == 1
