@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
   std::fprintf(log, "%stelemetry %s\n", T, buf);
   m.seq = 2; m.env = e; m.rms_g = flat.rms_g; m.peak_g = flat.peak_g; m.crest = 0; m.f_hz = 0; m.flags = FLAG_SYNTHETIC;
   build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
-  m.seq = 3; m.rms_g = fs.rms_g; m.peak_g = fs.peak_g; m.crest = fs.crest; m.f_hz = fs.f_hz; m.flags = FLAG_SYNTHETIC | FLAG_SHOCK | FLAG_OVERFLOW; m.overflow = 2;
+  m.seq = 3; m.rms_g = fs.rms_g; m.peak_g = fs.peak_g; m.crest = fs.crest; m.f_hz = fs.f_hz; m.flags = (uint8_t)(FLAG_SYNTHETIC | FLAG_SHOCK | FLAG_OVERFLOW | fs.flags); m.overflow = 2;
   build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);
   m.seq = 4; m.flags = 0; m.rms_g = f.rms_g; m.peak_g = f.peak_g; m.crest = f.crest; m.f_hz = f.f_hz;   // real sensor, no sim block
   build_telemetry(buf, sizeof buf, m); std::fprintf(log, "%stelemetry %s\n", T, buf);

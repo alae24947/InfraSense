@@ -17,6 +17,7 @@ enum : uint8_t {
   FLAG_SHOCK = 1 << 4,
   FLAG_SYNTHETIC = 1 << 5,
   FLAG_NO_CLOCK = 1 << 6,
+  FLAG_PEAK_OOR = 1 << 7,   // [A] dominant peak outside [1,20] Hz: f_hz = 0 (B3/P6)
 };
 
 // ---------------------------------------------------------------- vibration injection (README P13)

@@ -23,6 +23,7 @@ step "Edge logic host test + IT-1"     edge_logic.log    bash "$S/run_edge_logic
 step "Fog engine unit test"            fog_engine.log    "$PYTHON" "$S/test_fog_engine.py"
 step "Fog model pipeline (D3, D8)"    fog_model_pipeline.log "$PYTHON" "$S/test_fog_model_pipeline.py"
 step "Edge model header (B2)"          model_edge.log    bash "$S/run_model_edge_host.sh"
+step "Edge replay model vs test_data (D2)" replay_edge.log bash "$S/run_replay_edge_host.sh"
 step "03_Simulation in sync with edge" wokwi_sync.log    bash "$S/sync_wokwi.sh" --check
 if [ "${1:-}" = --broker ]; then
   step "IT-6 broker auth + ACL"        it6_acl.log       bash "$S/test_broker_acl.sh"

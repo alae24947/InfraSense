@@ -5873,7 +5873,7 @@
     "rms_g": 0.00273920052,
     "peak_g": 0.00875732383,
     "crest": 3.19703643,
-    "f_hz": 18.6871879
+    "f_hz": 0.0
    },
    "degenerate": false,
    "informational_f_hz": true,
@@ -6433,7 +6433,7 @@
     "rms_g": 0.00268926003,
     "peak_g": 0.0108720566,
     "crest": 4.04276883,
-    "f_hz": 13.6399642
+    "f_hz": 0.0
    },
    "degenerate": false,
    "informational_f_hz": true,
@@ -6450,7 +6450,7 @@
   },
   {
    "name": "out_of_band_25Hz",
-   "note": "leakage peak inside the band: f_hz fake",
+   "note": "P6: dominant peak outside 1-20 Hz -> f_hz = 0",
    "window": [
     0.0,
     0.004,
@@ -6713,10 +6713,10 @@
     "rms_g": 0.00282842712,
     "peak_g": 0.004,
     "crest": 1.41421356,
-    "f_hz": 14.8660709
+    "f_hz": 0.0
    },
    "degenerate": false,
-   "informational_f_hz": true,
+   "informational_f_hz": false,
    "debug": {
     "peak_bin": 51,
     "peak_margin": 1.521,
@@ -9501,7 +9501,7 @@
     "rms_g": 0.120247408,
     "peak_g": 1.41061555,
     "crest": 11.7309435,
-    "f_hz": 19.5279446
+    "f_hz": 0.0
    },
    "degenerate": false,
    "informational_f_hz": true,
@@ -9781,7 +9781,7 @@
     "rms_g": 0.159815321,
     "peak_g": 1.8413407,
     "crest": 11.5216782,
-    "f_hz": 13.3238607
+    "f_hz": 0.0
    },
    "degenerate": false,
    "informational_f_hz": true,

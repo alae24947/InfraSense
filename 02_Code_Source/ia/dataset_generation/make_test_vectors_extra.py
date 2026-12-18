@@ -67,7 +67,7 @@ for f in (6.84, 9.10):
         add(f"damped_{f}Hz_{i}", 0.004 * resonator(rng, f) + rng.normal(0, C.MPU_NOISE_RMS_G, C.WINDOW))
 for i in range(4):
     add(f"noise_only_{i}", rng.normal(0, C.MPU_NOISE_RMS_G, C.WINDOW), "f_hz meaningless: no clear in-band peak", informational=True)
-add("out_of_band_25Hz", 0.004 * np.sin(2 * np.pi * 25 * t), "leakage peak inside the band: f_hz fake", informational=True)
+add("out_of_band_25Hz", 0.004 * np.sin(2 * np.pi * 25 * t), "P6: dominant peak outside 1-20 Hz -> f_hz = 0")
 for i, pk in enumerate((0.03, 0.05, 0.08, 0.15, 0.30)):
     x = 0.004 * resonator(rng, 6.84) + rng.normal(0, C.MPU_NOISE_RMS_G, C.WINDOW)
     n0 = 60 + 10 * i

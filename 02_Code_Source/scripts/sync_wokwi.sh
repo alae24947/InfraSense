@@ -5,7 +5,7 @@
 set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; SIM="$(cd "$SRC/../03_Simulation" && pwd)"
 E="$SRC/edge"
-pairs=("firmware.ino:sketch.ino" "config.h:config.h" "features_edge.h:features_edge.h" "edge_logic.h:edge_logic.h" "diagram.json:diagram.json")
+pairs=("firmware.ino:sketch.ino" "config.h:config.h" "features_edge.h:features_edge.h" "edge_logic.h:edge_logic.h" "model_edge.h:model_edge.h" "test_data.h:test_data.h" "diagram.json:diagram.json")
 rc=0
 for p in "${pairs[@]}"; do
   s="${p%%:*}"; d="${p##*:}"
