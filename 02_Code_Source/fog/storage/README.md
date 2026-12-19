@@ -5,12 +5,27 @@ SQLite, one file (default `fog/storage/fog.sqlite`, git-ignored). Tables:
 - `alert`;
 - `status`;
 - `fog_state` (every decision);
-- `reject` (topic, reason, raw payload).
+- `reject` (topic, reason, raw payload);
+- `outbox` (Jalon 3, D6): messages waiting for the Cloud. A row leaves the queue (`sent = 1`) only when the Cloud API answers 2xx; `tries` and `last_error` show the failed attempts.
 
-The Fog keeps everything locally, so it keeps working without the Cloud. This is the store-and-forward source for Jalon 3 (Cloud FastAPI).
+The Fog keeps everything locally, so it keeps working without the Cloud. With `CLOUD_URL` set, `../service/cloud_sender.py` sends the outbox to the Cloud API and retries while the Cloud is down (store-and-forward). The API rules are in `../../contract/README.md`, section "Fog → Cloud REST".
+
+A thread lock protects the SQLite connection, since the MQTT callbacks and the Cloud sender both use it.
 
 The Fog service is in `../service/fog_service.py`:
 ```bash
 python 02_Code_Source/fog/service/fog_service.py --host localhost --local          # Docker broker, fog21 from .env
 python 02_Code_Source/fog/service/fog_service.py --host broker.emqx.io --read-only # option A: listen only (P21)
+python 02_Code_Source/fog/service/fog_service.py --local --cloud-url http://localhost:8000   # + send to the Cloud API
+```
+
+Test of the Fog → Cloud link without the real Cloud (10 checks, including a Cloud outage):
+```bash
+python 02_Code_Source/scripts/test_cloud_outbox.py
+```
+
+Manual test with a fake Cloud in a second terminal:
+```bash
+python 02_Code_Source/scripts/fake_cloud_api.py --port 8000 --api-key test-key   # terminal 1; Ctrl+C = Cloud down
+curl http://localhost:8000/count                                                  # what arrived
 ```

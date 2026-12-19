@@ -47,3 +47,21 @@ python 02_Code_Source/scripts/validate_contract.py --log sub.log   # a mosquitto
 5. `resid_rel` + Fog thresholds in `params.json`.
 6. Dataset columns `fault_type`, `fault_sensor`, `d_true`.
 7. Decision IDs.
+
+## Fog → Cloud REST (Jalon 3, D6) — **proposal, to confirm with B4 (Kaouther)**
+
+The Fog sends with `fog/service/cloud_sender.py`. Every value below is a setting in `.env` (`CLOUD_*`), so if B4 chooses differently, only `.env` changes.
+
+| Route | Body | Sent when | Answer the Fog expects |
+|---|---|---|---|
+| `POST /api/mesures` | the `fog/state` message (`fog_state.schema.json`) | every Fog decision | 2xx |
+| `POST /api/alertes` | the Edge `alert` message + `"bldg"` | every accepted alert (QoS 1 duplicates removed) | 2xx |
+| `POST /api/statuts` (optional) | the Edge `status` message + `"bldg"` | Edge online/offline; off until `CLOUD_ROUTE_STATUS` is set | 2xx |
+
+Headers on every request:
+- `X-API-Key: <CLOUD_API_KEY>`: the API answers **401** if it is missing or wrong;
+- `X-Message-Id: <msg_id>`: unique id of the message. The API must store each `msg_id` **once** and answer 2xx again for a repeat. The Fog repeats a message when the Cloud saved it but the answer was lost; without this rule the Cloud would get duplicates.
+
+`msg_id` formats: `state:<bldg>:<ts_ms>`, `alert:<bldg>:<node>:<seq>:<ts_ms>`, `status:<bldg>:<node>:<state>:<ts_ms>`.
+
+Behaviour when the Cloud is down: messages wait in the Fog SQLite `outbox` table and are retried after 1, 2, 4, 8, 16, then every 30 s, in order; nothing is dropped. Test: `python 02_Code_Source/scripts/test_cloud_outbox.py` (uses `scripts/fake_cloud_api.py`, which follows these rules).
