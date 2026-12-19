@@ -1,5 +1,5 @@
-PASS v1_reproducible (v1 regenerated identical)
-PASS v2_reproducible (v2 + sequences regenerated identical)
+PASS v1_reproducible (v1 regenerated within rtol 1e-09)
+FAIL v2_reproducible: regenerated v2 differs
 PASS schema_v1_v2 (both files match their schema; same 18 columns)
 PASS loader_rejects_corruption (4 corruptions rejected)
 PASS leakage_v1 (splits disjoint, gaps >= 2 d, no extrapolation, inputs clean)
@@ -20,4 +20,4 @@ PASS v3_variants (f_hz error std: last window 0.535 -> 4-spectra average 0.118 H
 PASS test_vectors_telemetry_stable (14 contract v3 telemetry vectors regenerated identical)
 PASS fog_study_v3_runs (v3: trimmed K=12; v3_last: trimmed K=24; v3_alpha_pos: trimmed K=12; committed results up to date)
 
-21/21 tests passed
+20/21 tests passed; FAILED: ['v2_reproducible']

@@ -1,10 +1,12 @@
-PASS data tests (21)
+FAIL data tests (21) (see 03_Simulation/checks/data_tests.log)
 PASS IT-1 contract self-test
 PASS IT-8 desktop, clamp off
 PASS IT-8 desktop, clamp on (P5)
 PASS Edge logic host test + IT-1
 PASS Fog engine unit test
 PASS Fog model pipeline (D3, D8)
+PASS Fog engine with model (D4)
+PASS Retraining criterion (D8)
 PASS Edge model header (B2)
 PASS Edge replay model vs test_data (D2)
 PASS 03_Simulation in sync with edge

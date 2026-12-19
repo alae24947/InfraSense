@@ -1,10 +1,16 @@
 {
-  "status": "PLACEHOLDER until Maroua's D3 selection on validation: she replaces 'estimator' (and may change with_crack, k, l_slope) with the configuration she selects. retrain.py only reads this file.",
+  "status": "Selected by Maroua on validation (D3, results_fog_state_v3_val.md): gradient boosting, without crack_mm, K=12. retrain.py only reads this file.",
   "estimator": {
-    "class": "sklearn.ensemble.RandomForestClassifier",
-    "params": {"n_estimators": 100, "max_depth": 10, "min_samples_leaf": 5, "class_weight": "balanced", "random_state": 2027, "n_jobs": -1}
+    "class": "sklearn.ensemble.HistGradientBoostingClassifier",
+    "params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "class_weight": "balanced",
+      "random_state": 2027
+    }
   },
-  "with_crack": true,
+  "with_crack": false,
   "k": 12,
   "l_slope": 36,
   "gate": "device",

@@ -22,6 +22,8 @@ step "IT-8 desktop, clamp on (P5)"     it8_clamp1.log    bash "$S/run_it8_host.s
 step "Edge logic host test + IT-1"     edge_logic.log    bash "$S/run_edge_logic_host.sh"
 step "Fog engine unit test"            fog_engine.log    "$PYTHON" "$S/test_fog_engine.py"
 step "Fog model pipeline (D3, D8)"    fog_model_pipeline.log "$PYTHON" "$S/test_fog_model_pipeline.py"
+step "Fog engine with model (D4)"     fog_engine_model.log "$PYTHON" "$S/test_fog_engine_model.py"
+step "Retraining criterion (D8)"      retrain_criterion.log "$PYTHON" "$S/test_retrain_criterion.py"
 step "Edge model header (B2)"          model_edge.log    bash "$S/run_model_edge_host.sh"
 step "Edge replay model vs test_data (D2)" replay_edge.log bash "$S/run_replay_edge_host.sh"
 step "03_Simulation in sync with edge" wokwi_sync.log    bash "$S/sync_wokwi.sh" --check
