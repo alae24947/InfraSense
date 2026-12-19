@@ -39,6 +39,10 @@ FAULT_EPISODE_LEN = (5, 12)          # [A] rows, as v2: 51 s to 2 min of a fault
 
 # ---------------------------------------------------------------- device flags (contract common.schema.json)
 FLAG_MPU_ERR, FLAG_DHT_ERR, FLAG_CRACK_ERR, FLAG_OVERFLOW, FLAG_SHOCK, FLAG_SYNTHETIC, FLAG_NO_CLOCK = 1, 2, 4, 8, 16, 32, 64
+<<<<<<< HEAD
+=======
+FLAG_PEAK_OOR = 128                  # [C] B3/P6: dominant peak outside [1,20] Hz -> f_hz = 0
+>>>>>>> origin/main
 SHOCK_G_RULE = 0.05                  # [C] edge/config.h SHOCK_G_DEFAULT: flag bit 4 if peak_g >= 0.05 g (no MPU error)
 CRACK_RAIL_ADC, ADC_MAX = 4, 4095    # [C] edge/config.h CRACK_RAIL_ADC: ADC within 4 counts of a rail -> flag bit 2
 # Fault -> flag mapping [A], following firmware.ino:

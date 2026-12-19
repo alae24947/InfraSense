@@ -10,7 +10,11 @@
     "ts_ms": {"type": "integer", "minimum": 0, "description": "ms since Unix epoch UTC (NTP); uptime ms if flag bit 6 is set"},
     "flags": {
       "type": "integer", "minimum": 0, "maximum": 255,
+<<<<<<< HEAD
       "description": "bit0 MPU6050 error | bit1 DHT22 error | bit2 crack sensor error (out of range or stuck) | bit3 acquisition overflow (samples dropped) | bit4 shock in window | bit5 synthetic vibration or test values | bit6 clock not synced (ts_ms = uptime) | bit7 reserved"
+=======
+      "description": "bit0 MPU6050 error | bit1 DHT22 error | bit2 crack sensor error (out of range or stuck) | bit3 acquisition overflow (samples dropped) | bit4 shock in window | bit5 synthetic vibration or test values | bit6 clock not synced (ts_ms = uptime) | bit7 frequency peak outside [1,20] Hz in a window (f_hz = 0 if the telemetry peak is out of band)"
+>>>>>>> origin/main
     },
     "version": {"type": "string", "pattern": "^edge-[0-9]+\\.[0-9]+\\.[0-9]+$"}
   }

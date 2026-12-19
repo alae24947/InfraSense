@@ -2,7 +2,7 @@
 
 Do not edit by hand: re-run the script. [M-syn] synthetic data. Frequency path only, protocol (a) (flagged rows removed).
 
-Temperature compensation fitted on train: building1: f_exp = 6.9556 -0.00631*T Hz, building2: f_exp = 9.3188 -0.01148*T Hz
+Temperature compensation fitted on train: building1: f_exp = 6.9556 -0.00631*T Hz, building2: f_exp = 9.3187 -0.01148*T Hz
 
 Scoring set: valid rows with >= 24 valid rows of history in their sequence (same rows for every strategy). Delays: median over crack sequences, from the first truly damaged row to the first alarm, in minutes (rows are 0.170667 min apart).
 
@@ -13,40 +13,40 @@ Selection rule (fixed in advance): best validation macro-F1 with H1 <= 5 %.
 | strategy | macro_f1 | H1 % | seq FA % | recall S+ % | recall D % | delay S (min) | delay D (min) | missed_seqs | n_rows |
 |---|---|---|---|---|---|---|---|---|---|
 | single window | 0.848 | 5.9 | 93.8 | 92.3 | 84.7 | 0.3 | 0.3 | 0 | 7114 |
-| mean K=3 | 0.91 | 1.9 | 34.4 | 93.7 | 87.9 | 0.3 | 0.6 | 0 | 7114 |
-| median K=3 | 0.914 | 1.8 | 25 | 94.3 | 87.2 | 0.4 | 0.3 | 0 | 7114 |
-| trimmed K=3 | 0.91 | 1.9 | 34.4 | 93.7 | 87.9 | 0.3 | 0.6 | 0 | 7114 |
-| ewma K=3 | 0.907 | 2.1 | 53.1 | 93.6 | 87.6 | 0.3 | 0.6 | 0 | 7114 |
+| mean K=3 | 0.91 | 1.9 | 37.5 | 93.7 | 87.9 | 0.3 | 0.6 | 0 | 7114 |
+| median K=3 | 0.914 | 1.8 | 28.1 | 94.3 | 87.2 | 0.4 | 0.3 | 0 | 7114 |
+| trimmed K=3 | 0.91 | 1.9 | 37.5 | 93.7 | 87.9 | 0.3 | 0.6 | 0 | 7114 |
+| ewma K=3 | 0.906 | 2.1 | 53.1 | 93.6 | 87.6 | 0.3 | 0.6 | 0 | 7114 |
 | median K=3 +confirm2 | 0.921 | 1.4 | 6.2 | 94.6 | 87.1 | 0.8 | 0.6 | 0 | 7114 |
-| mean K=6 | 0.931 | 1 | 6.2 | 94 | 89.6 | 0.6 | 0.9 | 0 | 7114 |
+| mean K=6 | 0.93 | 1.1 | 9.4 | 94 | 89.6 | 0.6 | 0.9 | 0 | 7114 |
 | median K=6 | 0.929 | 1 | 0 | 94.3 | 87.6 | 0.9 | 1 | 0 | 7114 |
 | trimmed K=6 | 0.932 | 1 | 0 | 94.6 | 88.6 | 0.7 | 0.9 | 0 | 7114 |
-| ewma K=6 | 0.932 | 1 | 6.2 | 94.2 | 88.5 | 0.3 | 0.9 | 0 | 7114 |
+| ewma K=6 | 0.93 | 1.2 | 9.4 | 94.2 | 88.5 | 0.3 | 0.9 | 0 | 7114 |
 | median K=6 +confirm2 | 0.927 | 0.9 | 0 | 94.2 | 86.8 | 1 | 1.3 | 0 | 7114 |
-| mean K=12 | 0.938 | 0.6 | 0 | 93.4 | 88.8 | 0.9 | 1.4 | 0 | 7114 |
+| mean K=12 | 0.936 | 0.8 | 3.1 | 93.4 | 88.8 | 0.9 | 1.4 | 0 | 7114 |
 | median K=12 | 0.933 | 0.6 | 0 | 94.8 | 84.7 | 0.7 | 2.2 | 0 | 7114 |
 | trimmed K=12 | 0.937 | 0.5 | 0 | 94.4 | 86.7 | 0.9 | 1.9 | 0 | 7114 |
-| ewma K=12 | 0.939 | 0.4 | 0 | 93.7 | 87.8 | 0.5 | 1.2 | 0 | 7114 |
+| ewma K=12 | 0.937 | 0.6 | 3.1 | 93.7 | 87.8 | 0.5 | 1.2 | 0 | 7114 |
 | median K=12 +confirm2 | 0.929 | 0.5 | 0 | 94.6 | 83.3 | 0.9 | 2.4 | 0 | 7114 |
-| mean K=18 | 0.931 | 0.2 | 0 | 92.7 | 85.6 | 1.6 | 2 | 0 | 7114 |
+| mean K=18 | 0.928 | 0.5 | 3.1 | 92.7 | 85.6 | 1.6 | 2 | 0 | 7114 |
 | median K=18 | 0.927 | 0.3 | 0 | 95.1 | 81.4 | 1.4 | 2.7 | 0 | 7114 |
 | trimmed K=18 | 0.931 | 0.3 | 0 | 93.8 | 84 | 1.1 | 2.4 | 0 | 7114 |
-| ewma K=18 | 0.931 | 0.2 | 0 | 92.7 | 85.4 | 0.9 | 1.6 | 0 | 7114 |
+| ewma K=18 | 0.928 | 0.5 | 3.1 | 92.7 | 85.3 | 0.9 | 1.6 | 0 | 7114 |
 | median K=18 +confirm2 | 0.924 | 0.3 | 0 | 95 | 80.4 | 1.5 | 3 | 0 | 7114 |
-| mean K=24 | 0.916 | 0 | 0 | 92.1 | 80.7 | 1.9 | 2.6 | 0 | 7114 |
+| mean K=24 | 0.913 | 0.5 | 3.1 | 92.1 | 80.7 | 1.9 | 2.6 | 0 | 7114 |
 | median K=24 | 0.911 | 0.2 | 0 | 93.8 | 77.2 | 2 | 3.5 | 0 | 7114 |
 | trimmed K=24 | 0.913 | 0.2 | 0 | 92.6 | 79.2 | 1.6 | 3.2 | 0 | 7114 |
-| ewma K=24 | 0.919 | 0 | 0 | 91.7 | 82.1 | 1.5 | 2.4 | 0 | 7114 |
+| ewma K=24 | 0.916 | 0.3 | 3.1 | 91.7 | 82.1 | 1.5 | 2.4 | 0 | 7114 |
 | median K=24 +confirm2 | 0.906 | 0.2 | 0 | 93.4 | 76.1 | 2.2 | 3.7 | 0 | 7114 |
 
-**Selected on validation:** `ewma K=12`
+**Selected on validation:** `trimmed K=12`
 
 ## Test (reported once, for the selected strategy and the references)
 
 | strategy | macro_f1 | H1 % | seq FA % | recall S+ % | recall D % | delay S (min) | delay D (min) | missed_seqs | n_rows |
 |---|---|---|---|---|---|---|---|---|---|
-| ewma K=12 | 0.944 | 0.4 | 0 | 94.5 | 90.4 | 0.4 | 1.5 | 0 | 7102 |
-| single window | 0.86 | 5.3 | 100 | 92.8 | 88.1 | 0.2 | 0.2 | 0 | 7102 |
+| trimmed K=12 | 0.951 | 0.4 | 0 | 95.4 | 91.6 | 0.7 | 1.2 | 0 | 7102 |
+| single window | 0.86 | 5.4 | 100 | 92.8 | 88.1 | 0.2 | 0.2 | 0 | 7102 |
 | median K=6 | 0.948 | 0.7 | 0 | 95.9 | 92.1 | 0.1 | 0.7 | 0 | 7102 |
 | median K=12 | 0.951 | 0.4 | 0 | 95.4 | 90.7 | 1.1 | 1.2 | 0 | 7102 |
 | median K=24 | 0.932 | 0.1 | 0 | 93.4 | 85.6 | 2.6 | 2.6 | 0 | 7102 |
