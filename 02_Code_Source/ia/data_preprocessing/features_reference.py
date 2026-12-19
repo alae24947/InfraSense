@@ -36,9 +36,12 @@ def features(x):
 
 
 def _f(mag):
+<<<<<<< HEAD
+=======
     # B3/P6: if the DOMINANT peak of the whole spectrum is outside [FMIN,FMAX], f_hz is invalid (0).
     if not (FMIN <= int(np.argmax(mag)) * _DF <= FMAX):
         return 0.0
+>>>>>>> origin/main
     k = K_MIN + int(np.argmax(mag[K_MIN:K_MAX + 1]))
     a, b, c = mag[k - 1], mag[k], mag[k + 1]
     delta = 0.0

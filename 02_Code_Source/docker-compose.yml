@@ -5,10 +5,39 @@
 name: infrasense21
 services:
   mosquitto:
+<<<<<<< HEAD
+    build: ./fog/mqtt
+    restart: unless-stopped
+    environment:
+      TEAM_PREFIX: ${TEAM_PREFIX}
+      MQTT_EDGE_USER: ${MQTT_EDGE_USER}
+      MQTT_EDGE_PASSWORD: ${MQTT_EDGE_PASSWORD}
+      MQTT_FOG_USER: ${MQTT_FOG_USER}
+      MQTT_FOG_PASSWORD: ${MQTT_FOG_PASSWORD}
+    ports: ["1883:1883"]
+    volumes: ["mosquitto_data:/mosquitto/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -u \"$$MQTT_FOG_USER\" -P \"$$MQTT_FOG_PASSWORD\" -t \"$$TEAM_PREFIX/health\" -m ok -q 1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cloud-api:
+    build:
+      context: .
+      dockerfile: cloud/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      CLOUD_API_KEY: ${CLOUD_API_KEY}
+      DB_PATH: /data/cloud.db
+      MODEL_DIR: /models
+    ports: ["8000:8000"]
+=======
     image: eclipse-mosquitto:2
     container_name: infrasense21-mosquitto
     ports:
       - "1883:1883"
+>>>>>>> origin/main
     volumes:
       - ./fog/mqtt/config:/mosquitto/config
       - mosquitto-data:/mosquitto/data
