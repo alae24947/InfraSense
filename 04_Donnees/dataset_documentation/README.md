@@ -1,6 +1,7 @@
 # InfraSense dataset documentation (ALA-8)
 
 **Evaluation dataset:** `04_Donnees/dataset_v2.csv` (+ `dataset_v2_sequences.csv`), decision DD-7.
+**Jalon 3 (B1, 14 Dec 2026):** `dataset_v3.csv`: one row = one telemetry (10.24 s), for the Fog model (D3) and the live cadence (P12). See [dataset_v3.md](dataset_v3.md); variants `dataset_v3_avg4.csv` (4-spectra average) and `dataset_v3_alpha_pos.csv` (α > 0, P23). v2 stays the Edge evaluation dataset.
 **Frozen, kept for comparison:** `dataset_v1.csv` (byte-reproducible) and `dataset_v0.csv` (not for evaluation, see [dataset_v0_README.md](dataset_v0_README.md)).
 **Owner:** Alae (Data role), Team 21. **Version of this document:** 2.0, 4 December 2026.
 **Companion files:**
@@ -202,7 +203,7 @@ Full tables: [fog_aggregation_results_v2.md](fog_aggregation_results_v2.md).
 | L3 | Crack sequences accelerated (20 h) and independent | Not the same wall degrading over months | Documented as a scenario, not a prognosis |
 | L4 | `crack_mm` encodes `d` by construction | Scores with `crack_mm` are optimistic | **Mitigated in v2**: decoupled subsets in every split (section 5); D8 ablation required |
 | L5 | Fault types unevenly drawn in v1 (test without `dropout`) | No per-type evaluation on v1 | **Fixed in v2** (balanced pool, DD-1) |
-| L6 | One row = one single window every 10 min | The 4-spectra averaging of params v3 cannot be evaluated from rows | Fog on v1/v2 aggregates single windows (K = 12). If params v3 is adopted, store the averaged `f_hz` per telemetry in a v3 dataset |
+| L6 | One row = one single window every 10 min | The 4-spectra averaging of params v3 cannot be evaluated from rows | **Fixed in v3** (14 Dec 2026): one row per telemetry, `dataset_v3_avg4.csv` holds the averaged `f_hz` ([dataset_v3.md](dataset_v3.md)) |
 | L7 | Test is the coolest block (v2: 9.5 to 20.6 °C) | Inside the train range, but not the whole range | Accepted; report the compensation error separately |
 | L8 | Crack gauge range unknown (5 mm firmware, reported, vs 12 mm v0) | Only the `crack_oor` rails and the `drift` clipping depend on it | Provisional 5 mm in v2, DD-3 |
 | L9 | Labels are thresholds on a simulated `d` (2 %, 6 % [A]) | Class boundaries are a design choice | [label_rule.md](label_rule.md); tune on val only |
@@ -231,7 +232,9 @@ python ../tests/run_data_tests.py                            # 13 tests: reprodu
 | Value names, column order | Sabrina | v0/v1 names kept (DD-2) |
 | Crack gauge range | Sabrina, Yasmine | 5 mm provisional (DD-3) |
 | Fog aggregation: median K = 12 | Maroua, Kaouther | Selected by the study (DD-4); to adopt in the Fog step |
-| params v3 (4-spectra averaging) | Sabrina, Yasmine | Not adopted; v3 dataset needed if adopted (L6) |
+| params v3 (4-spectra averaging) | Sabrina, Yasmine | Not recorded as decided; both v3 files exist; the average removes the Fog's sequence false alarms at K = 12 [M-syn] ([dataset_v3.md](dataset_v3.md) §3) |
+| Fog K at the live cadence (10.24 s) | Maroua, Kaouther (D4) | v3 study: median K = 12 → 34 % of healthy sequences with a false alarm; trimmed K = 24 selected (single-window `f_hz`) |
+| Models folder served by `GET /api/modele/latest` | Kaouther (B4) | `02_Code_Source/cloud/models/` provisional (`fog_model_io.MODELS_DIR`) |
 | Z24 note (ALA-2) | Alae | **Done** ([z24_note.md](z24_note.md)); a masonry-specific temperature source is still missing |
 | C++ feature parity on 45 vectors (IT-8) | Yasmine | Pending; Python side 45/45 |
 | Flash limit for `edge/test_data.h` (ALA-7) | Yasmine | 60 rows, ~1.3 KB under a provisional 8 KB budget (DD-9) |

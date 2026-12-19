@@ -1,0 +1,19 @@
+Wokwi -> broker.emqx.io -> Fog (read-only) chain, firmware edge-0.2.0 (contract v3), 14 Dec 2026
+
+Setup
+  Edge   : online Wokwi project, MODE_PUBLIC, node1 / building1, sim=1, no shock, crack slider at 0
+  Fog    : fog_service.py --host broker.emqx.io --read-only
+           --comp fog/temperature_compensation/compensation_v3.json, K=12 (db kept outside the repo)
+  Record : raw subscriber on m2i2a/equipe21/# (mosquitto_sub -v format) -> sub_public.log
+
+Results [M]
+  IT-1   validate_contract.py --log sub_public.log : 58 accepted, 0 rejected
+  Edge   status online fw=edge-0.2.0; 56 telemetries seq 0..55, no gap; then status offline (simulation stopped)
+         n_win=4 on every telemetry; period 10237..10244 ms (median 10241, expected 10240)
+         f_hz - f_sim (6.84 Hz): mean -0.0005, std 0.0071, max |err| 0.0169 Hz
+         flags 100 on seq 0 (bit6 no clock + bit5 synthetic + bit2 crack gauge at rail), then 36 (bit5 + bit2):
+         OR of the window flags, as in contract v3; bit2 because crack = 0.000 mm reads the ADC rail
+  Fog    building1 Normal from the first telemetry; d_med -0.0011..-0.0019 (threshold 0.02); n_valid reached 12
+
+For comparison only (not the same conditions: that run had shocks, flags 52)
+  2026-12-06_task2/sub_public.log, edge-0.1.0 (last window only): median |err| 0.0123 Hz, 7 of 34 above 0.1 Hz

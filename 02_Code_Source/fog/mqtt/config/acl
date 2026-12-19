@@ -1,0 +1,19 @@
+# InfraSense Team 21 - topic ACL (least privilege). Anonymous clients get nothing (allow_anonymous false).
+# Topics: m2i2a/equipe21/<bldg>/{telemetry,alert,status,cmd/model,fog/state}
+
+# Edge node: publishes its data, reads only the model downlink. Cannot forge commands or Fog decisions.
+user edge21
+topic write m2i2a/equipe21/+/telemetry
+topic write m2i2a/equipe21/+/alert
+topic write m2i2a/equipe21/+/status
+topic read  m2i2a/equipe21/+/cmd/model
+
+# Fog service: reads everything of the team, publishes decisions and model updates.
+user fog21
+topic read  m2i2a/equipe21/#
+topic write m2i2a/equipe21/+/fog/state
+topic write m2i2a/equipe21/+/cmd/model
+
+# Dashboard / Cloud bridge: read-only.
+user viewer21
+topic read  m2i2a/equipe21/#

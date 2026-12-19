@@ -1,0 +1,11 @@
+E2E local 2026-12-06T20:37:51Z
+PASS emulator: 60 telemetry sent, QoS 1 alert acknowledged
+PASS fog: reached Surveillance then Danger
+PASS fog: shock alert received
+PASS viewer: fog/state published through the ACL
+PASS viewer: status online + offline
+  rows: telemetry 60 alert 1 fog_state 60
+PASS sqlite: telemetry, alert and decisions stored
+LOG C:/Users/Alae/InfraSense/03_Simulation/mqtt_logs/2026-12-06_e2e_local/sub_viewer.log: 123 accepted, 0 rejected (0 on cmd/model)
+PASS IT-1 on everything the viewer saw: 0 rejected
+E2E SUMMARY: 7 PASS, 0 FAIL

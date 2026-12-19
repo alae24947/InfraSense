@@ -1,5 +1,2 @@
-Adafruit MPU6050
-Adafruit Unified Sensor
-DHT sensor library
-ArduinoMqttClient
-ArduinoJson
+MQTT
+DHT sensor library for ESPx

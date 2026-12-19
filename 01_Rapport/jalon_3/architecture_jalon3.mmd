@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph EDGE[Edge - ESP32 Wokwi/firmware.ino]
+    MPU[MPU6050 100Hz] --> ACQ[acq task core1\nwindow 256]
+    DHT[DHT22 + crack/damage pots] --> ENV[env task core0]
+    ACQ --> QW[qWin]
+    QW --> PROC[proc task core1\nfeatures_edge.h + model_edge.h\nP6 bit7 f_hz=0]
+    ENV --> PROC
+    PROC --> ALARM[Buzzer/LED local alarm]
+    PROC --> QM[qMsg]
+    QM --> COMM[comm task core0\nWi-Fi/MQTT only]
+  end
+
+  COMM -->|telemetry QoS0 retained no| MQTT[(MQTT broker\nbroker.emqx.io)]
+  COMM -->|alert QoS1 retained no| MQTT
+  COMM -->|status QoS1 retained yes + LWT| MQTT
+  MQTT -->|cmd/model QoS1 retained yes| COMM
+
+  subgraph FOG[Fog]
+    VAL[validate_contract.py] --> ENG[fog_engine.py\naggregation + state]
+    ENG -->|fog/state QoS1 retained yes| MQTT
+    MODEL[fog_model_io / fog_vN.joblib\nmetadata.json] --> ENG
+  end
+
+  subgraph CLOUD[Cloud / REST B6]
+    API[API /api/modele/latest] --> MODEL
+    STORE[(DB/storage)] 
+  end
+
+  MQTT --> DASH[Dashboard / subscribers]
+  MQTT --> API

@@ -1,22 +1,49 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets: never committed (templates *.example ARE committed, CdC F.2)
 .env
+**/secrets.h
+**/mosquitto/passwd
+02_Code_Source/fog/mqtt/config/passwd
+**/mosquitto/data/
+**/mosquitto/log/
+
+# Build outputs
+.pio/
+build/
+*.exe
+*.o
+02_Code_Source/scripts/it8_host
+02_Code_Source/scripts/it8_host.out
 
 # Personal notes
 readme_alae_tasks.md
 
-# Jalon 3 artifacts
-dataset_v2*
+# Regenerable dataset v2 CSVs (python 02_Code_Source/ia/dataset_generation/generate_v2.py).
+# dataset_v2_schema.json IS committed: 8 tests and make_test_data_h.py need it (P10).
+04_Donnees/dataset_v2.csv
+04_Donnees/dataset_v2_sequences.csv
+# Dataset v3 (Jalon 3 B1, about 9 MB each): regenerable with generate_v3.py [--spectra avg4] [--alpha-pos].
+# dataset_v3_schema.json IS committed (the loader and run_data_tests.py need it).
+04_Donnees/dataset_v3*.csv
 
-# AI usage files
-*ai_usage_declaration*
-*ai_usage_log*
+# AI usage: the team decided not to submit these files (5 Dec 2026); they stay local only
+*ai_usage_*draft*
+00_Equipe/ai_usage_declaration.md
+00_Equipe/ai_usage_log.md
 
-# .gitattributes
-*.sh text eol=lf
-*.yml text eol=lf
+# The professor's files (inputs, not our work) and Windows folder settings: kept locally, never pushed
+/Cahier_des_charges_Projet_Homework_AIoT_M2_I2A_V2.docx
+/Grille_evaluation_soutenance_Projet_AIoT_M2_I2A.docx
+/Modele_Gantt_Projet_AIoT_M2_I2A.xlsx
+/Modeles_a_completer_Equipe_Solution_Comparatif_AIoT_M2_I2A.docx
+desktop.ini
 
+<<<<<<< HEAD
 .env
 02_Code_Source/cloud/api/models/*.joblib
 # Kaouther: local environment and broker secrets
@@ -26,3 +53,15 @@ venv/
 **/passwd
 # Local scratch files
 tmp/
+=======
+# Fog local database
+*.sqlite
+
+# trained model files: regenerable with ia/training/train_edge_v2.py
+02_Code_Source/ia/training/models/
+# Fog model versions written by ia/training/retrain.py (about 1.2 MB each, regenerable): never in Git or the ZIP
+02_Code_Source/cloud/models/
+
+# Internal team working notes: kept locally, never pushed
+/between_us_readme.md
+>>>>>>> origin/main

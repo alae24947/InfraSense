@@ -132,10 +132,17 @@
       "unit": "Hz",
       "observed_range": [
         0.0,
+<<<<<<< HEAD
         20.1852
       ],
       "role": "model input (edge feature 4)",
       "description": "dominant frequency, Hann + log-parabola on bins 3..51 of the MEAN magnitude spectrum of the 4 windows (contract v3); 0 if the last window has rms_g < 1e-6. dataset_v3_last.csv: last window only (contract v2)"
+=======
+        17.1265
+      ],
+      "role": "model input (edge feature 4)",
+      "description": "dominant frequency, Hann + log-parabola on bins 3..51 of the MEAN magnitude spectrum of the 4 windows (contract v3); 0 if the last window has rms_g < 1e-6 or if the dominant peak of the spectrum is outside 1-20 Hz (flag bit7, B3/P6). dataset_v3_last.csv: last window only (contract v2)"
+>>>>>>> origin/main
     },
     {
       "name": "flags",
@@ -143,14 +150,22 @@
       "unit": null,
       "observed_range": [
         0.0,
+<<<<<<< HEAD
         16.0
+=======
+        144.0
+>>>>>>> origin/main
       ],
       "valid_range": [
         0,
         255
       ],
       "role": "gate (device field, not a default input)",
+<<<<<<< HEAD
       "description": "telemetry flags as the firmware sets them, OR over the 4 windows: bit0 MPU error (dropout), bit2 crack gauge at a rail, bit4 a window with peak_g >= 0.05 g without MPU error"
+=======
+      "description": "telemetry flags as the firmware sets them, OR over the 4 windows: bit0 MPU error (dropout), bit2 crack gauge at a rail, bit4 a window with peak_g >= 0.05 g without MPU error, bit7 frequency peak outside [1,20] Hz in a window (f_hz = 0 if the telemetry peak is out of band)"
+>>>>>>> origin/main
     },
     {
       "name": "f_healthy_hz",

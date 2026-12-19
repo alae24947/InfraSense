@@ -26,7 +26,7 @@ import dataset_io as dio
 D1, D2 = dio.D_SURVEILLANCE, dio.D_DANGER
 KS = (3, 6, 12, 18, 24)
 KMAX = max(KS)
-ROW_MIN = 10                      # minutes between rows (gen_config.ROW_SPACING_MIN)
+ROW_MIN = 10                      # minutes between rows; main() sets it from ts_ms (v1/v2: 10, v3: 10.24 s = 0.170667)
 H1_MAX = 0.05
 
 
@@ -124,7 +124,7 @@ def table(df, fit):
 def fmt(t):
     t = t.copy()
     for c in ("macro_f1", "H1", "seq_FA", "recall_dmg", "recall_danger"): t[c] = (100 * t[c]).round(1) if c != "macro_f1" else t[c].round(3)
-    for c in ("delay_S_min", "delay_D_min"): t[c] = t[c].round(0)
+    for c in ("delay_S_min", "delay_D_min"): t[c] = t[c].round(0 if ROW_MIN >= 1 else 1)   # v3 delays are ~1-2 min
     return t.rename(columns={"H1": "H1 %", "seq_FA": "seq FA %", "recall_dmg": "recall S+ %", "recall_danger": "recall D %",
                              "delay_S_min": "delay S (min)", "delay_D_min": "delay D (min)"})
 
@@ -142,6 +142,9 @@ def main():
     ap.add_argument("--out", default=None); a = ap.parse_args()
     df = dio.add_flags(dio.load(a.version))
     df["row_in_seq"] = df.groupby("seq_id").cumcount()
+    global ROW_MIN
+    step = float(df.groupby("seq_id").ts_ms.diff().median()) / 60000
+    ROW_MIN = int(step) if step == int(step) else step
     fit = compensation(df[df.split == "train"])
     val = table(df[df.split == "val"], fit)
     ok = val[val.H1 <= H1_MAX]
@@ -151,7 +154,7 @@ def main():
              "Do not edit by hand: re-run the script. [M-syn] synthetic data. Frequency path only, protocol (a) (flagged rows removed).", "",
              "Temperature compensation fitted on train: " + ", ".join(f"{b}: f_exp = {c[1]:.4f} {c[0]:+.5f}*T Hz" for b, c in fit.items()), "",
              f"Scoring set: valid rows with >= {KMAX} valid rows of history in their sequence (same rows for every strategy). "
-             "Delays: median over crack sequences, from the first truly damaged row to the first alarm, in minutes (rows are 10 min apart).", "",
+             f"Delays: median over crack sequences, from the first truly damaged row to the first alarm, in minutes (rows are {ROW_MIN:g} min apart).", "",
              f"Selection rule (fixed in advance): best validation macro-F1 with H1 <= {100 * H1_MAX:.0f} %.", "",
              "## Validation (selection)", "", md(fmt(val)), "",
              f"**Selected on validation:** `{best}`", "",

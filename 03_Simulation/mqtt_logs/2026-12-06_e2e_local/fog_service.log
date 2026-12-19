@@ -1,0 +1,65 @@
+[FOG] connected localhost:1883 rc=Success K=12 db=C:/Users/Alae/InfraSense/03_Simulation/mqtt_logs/2026-12-06_e2e_local/fog.sqlite read_only=False
+[FOG] m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "online", "fw": "edge-0.1.0"}
+[FOG] building1 state=0 (Normal) CHANGED d_med=-0.0009 f_med=6.8321 n_valid=1
+[FOG] building1 state=0 (Normal) d_med=-0.0004 f_med=6.8284 n_valid=2
+[FOG] building1 state=0 (Normal) d_med=0.0001 f_med=6.8247 n_valid=3
+[FOG] building1 state=0 (Normal) d_med=0.0015 f_med=6.8155 n_valid=4
+[FOG] building1 state=0 (Normal) d_med=0.0029 f_med=6.8062 n_valid=5
+[FOG] building1 state=0 (Normal) d_med=0.0044 f_med=6.7955 n_valid=6
+[FOG] building1 state=0 (Normal) d_med=0.0059 f_med=6.7848 n_valid=7
+[FOG] building1 state=0 (Normal) d_med=0.0064 f_med=6.7804 n_valid=8
+[FOG] building1 state=0 (Normal) d_med=0.0069 f_med=6.776 n_valid=9
+[FOG] building1 state=0 (Normal) d_med=0.0079 f_med=6.771 n_valid=10
+[FOG] building1 state=0 (Normal) d_med=0.0079 f_med=6.771 n_valid=10
+[FOG] m2i2a/equipe21/building1/alert {"schema": 1, "node": "node1", "bldg": "building1", "seq": 0, "ts_ms": 1796589446884, "type": "shock", "value": 0.161113, "threshold": 0.05, "latency_us": 0, "flags": 48}
+[FOG] building1 state=0 (Normal) d_med=0.0088 f_med=6.766 n_valid=11
+[FOG] building1 state=0 (Normal) d_med=0.0091 f_med=6.7637 n_valid=12
+[FOG] building1 state=0 (Normal) d_med=0.0106 f_med=6.7542 n_valid=12
+[FOG] building1 state=0 (Normal) d_med=0.0121 f_med=6.7439 n_valid=12
+[FOG] building1 state=0 (Normal) d_med=0.0164 f_med=6.7153 n_valid=12
+[FOG] building1 state=1 (Surveillance) CHANGED d_med=0.0215 f_med=6.679 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0231 f_med=6.6657 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0238 f_med=6.6619 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0257 f_med=6.651 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0281 f_med=6.6352 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0289 f_med=6.628 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0301 f_med=6.6204 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0329 f_med=6.6025 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0353 f_med=6.5849 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0377 f_med=6.5694 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0399 f_med=6.5554 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0412 f_med=6.5463 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0433 f_med=6.5298 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0452 f_med=6.5175 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0478 f_med=6.4999 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0503 f_med=6.482 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0506 f_med=6.4816 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0524 f_med=6.4694 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0550 f_med=6.451 n_valid=12
+[FOG] building1 state=1 (Surveillance) d_med=0.0575 f_med=6.433 n_valid=12
+[FOG] building1 state=2 (Danger) CHANGED d_med=0.0602 f_med=6.4135 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0618 f_med=6.4023 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0626 f_med=6.3986 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0640 f_med=6.3904 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0667 f_med=6.3713 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0698 f_med=6.3506 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0724 f_med=6.333 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0751 f_med=6.3133 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0772 f_med=6.2977 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0784 f_med=6.29 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0801 f_med=6.2788 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0821 f_med=6.2654 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0835 f_med=6.2563 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0857 f_med=6.2417 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0897 f_med=6.2157 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0928 f_med=6.1953 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0956 f_med=6.1752 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0980 f_med=6.1585 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0988 f_med=6.151 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.0994 f_med=6.146 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.1000 f_med=6.1429 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.1024 f_med=6.1267 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.1046 f_med=6.1118 n_valid=12
+[FOG] building1 state=2 (Danger) d_med=0.1072 f_med=6.0955 n_valid=12
+[FOG] m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "offline"}
+[FOG] stop: {'status': 2, 'telemetry': 60, 'flagged': 1, 'alert': 1}

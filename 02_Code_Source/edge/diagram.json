@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "InfraSense Team 21",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": -140, "left": 190, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -150, "left": -130, "attrs": { "temperature": "20", "humidity": "55" } },
+    { "type": "wokwi-potentiometer", "id": "crack", "top": 230, "left": -170, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "damage", "top": 230, "left": -50, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 200, "left": 200, "attrs": { "volume": "0.2" } },
+    { "type": "wokwi-led", "id": "led", "top": 110, "left": 250, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 160, "left": 300, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu:VCC", "esp:3V3", "red", [] ],
+    [ "imu:GND", "esp:GND.2", "black", [] ],
+    [ "imu:SDA", "esp:21", "blue", [] ],
+    [ "imu:SCL", "esp:22", "orange", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [] ],
+    [ "dht:GND", "esp:GND.1", "black", [] ],
+    [ "dht:SDA", "esp:15", "green", [] ],
+    [ "crack:VCC", "esp:3V3", "red", [] ],
+    [ "crack:GND", "esp:GND.1", "black", [] ],
+    [ "crack:SIG", "esp:34", "violet", [] ],
+    [ "damage:VCC", "esp:3V3", "red", [] ],
+    [ "damage:GND", "esp:GND.1", "black", [] ],
+    [ "damage:SIG", "esp:35", "gold", [] ],
+    [ "bz:1", "esp:GND.3", "black", [] ],
+    [ "bz:2", "esp:25", "magenta", [] ],
+    [ "led:A", "esp:26", "red", [] ],
+    [ "led:C", "r1:1", "black", [] ],
+    [ "r1:2", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

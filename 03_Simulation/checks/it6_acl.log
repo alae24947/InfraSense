@@ -1,0 +1,17 @@
+IT-6 broker ACL tests 2026-12-06T20:37:08Z (passwords from .env, not shown)
+1 anonymous -> Connection error: Connection Refused: not authorised
+Error: The connection was refused
+PASS 1 anonymous refused
+2 wrong password -> Connection error: Connection Refused: not authorised
+Error: The connection was refused
+PASS 2 wrong password refused
+3 edge writes fog/state (should be dropped)
+4 edge forges cmd/model (should be dropped)
+5 edge alert QoS 1 (allowed), rc=0
+6 viewer publishes cmd/model (should be dropped)
+PASS 3,4,6 forged messages never delivered
+PASS 3,4,6 broker logged 3 'Denied PUBLISH'
+PASS 5 alert delivered to fog21
+LOG C:/Users/Alae/InfraSense/03_Simulation/mqtt_logs/2026-12-06_acl/sub_local.log: 3 accepted, 0 rejected (0 on cmd/model)
+PASS 5 IT-1 on sub_local.log: 0 rejected
+IT-6 SUMMARY: 6 PASS, 0 FAIL

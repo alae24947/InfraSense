@@ -1,0 +1,13 @@
+features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
+validation  model: macro-F1 0.9535  F1 {'normal': 0.9904, 'surveillance': 0.9196, 'danger': 0.9505}  H1 0.0167
+validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
+validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
+validation  no_crack_gauge: H1 0.1564  recall of damaged rows 0.9978  (n 698)
+written /var/folders/9n/k0j1lc1s69g1qxvjkhtznpwh0000gn/T/infrasense_criterion_mqph092p/m/fog_v1.joblib (82 KB) + fog_v1.json + metadata.json [fog-v1, previous None]
+PASS no drift: ['OK', 'OK', 'OK', 'OK']
+PASS constant f_hz offset -1.5 %: ['CHECK', 'CHECK', 'CHECK', 'CHECK'] (inspect, never RETRAIN)
+PASS temperatures +15 degC: CHECK, C2 reported
+PASS MPU error on 1 telemetry in 3: ['MAINTENANCE', 'MAINTENANCE', 'MAINTENANCE', 'MAINTENANCE']
+PASS 30 telemetries only: not enough data
+
+RETRAIN CRITERION: 5/5 PASS
