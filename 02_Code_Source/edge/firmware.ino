@@ -23,8 +23,16 @@
 #include "config.h"
 #include "features_edge.h"
 #include "edge_logic.h"
+#include "model_edge.h"
 #ifdef IT8_REPLAY
 #include "it8_vectors.h"   // pio run -e it8: on-device IT-8 (scripts/make_it8_vectors_h.py)
+#endif
+
+#ifndef REPLAY_MODE
+#define REPLAY_MODE 0
+#endif
+#if REPLAY_MODE
+#include "test_data.h"
 #endif
 
 // ---------------------------------------------------------------- shared objects
@@ -39,6 +47,7 @@ enum MsgKind : uint8_t { MSG_TELEMETRY, MSG_ALERT };
 struct OutMsg {
   MsgKind kind;
   uint32_t seq;
+  uint8_t attempts;   // alert publish attempts (P29)
   char payload[MQTT_BUF - 64];
 };
 
@@ -97,7 +106,7 @@ static void alarmOn() {
 }
 
 static void queueMsg(MsgKind kind, uint32_t seq, const char* payload) {
-  OutMsg m; m.kind = kind; m.seq = seq;
+  OutMsg m; m.kind = kind; m.seq = seq; m.attempts = 0;
   snprintf(m.payload, sizeof m.payload, "%s", payload);
   if (xQueueSend(qMsg, &m, 0) != pdTRUE) gMsgDropped++;   // never block the real-time path
 }
@@ -162,7 +171,7 @@ static void taskAcq(void*) {
     }
     float g;
     if (mpuReadX(&g)) lastG = g; else { g = lastG; w.flags |= FLAG_MPU_ERR; }
-#if SIM_ENABLED
+#if SIM_ENABLED && !REPLAY_MODE
     g += sim.next(w.t_c, w.d);
 #endif
     w.x[i++] = g;
@@ -181,46 +190,85 @@ static void taskAcq(void*) {
 
 // ---------------------------------------------------------------- proc task (prio 3, core 1)
 static void taskProc(void*) {
+#if REPLAY_MODE
+  // D2: replay labelled rows from test_data.h (no sensors). Compares edge model vs shock_label.
+  {
+    int pass = 0, fail = 0;
+    slog("[REPLAY] begin n=%d model=%s", TEST_DATA_N, EDGE_MODEL_VERSION);
+    for (int i = 0; i < TEST_DATA_N; i++) {
+      const test_row_t& r = TEST_DATA[i];
+      const float x[EDGE_MODEL_N_FEATURES] = {r.rms_g, r.peak_g, r.crest, r.f_hz};
+      const int pred = edge_model_predict(x);
+      const int expect = (r.shock_label != 0) ? EDGE_MODEL_SHOCK : EDGE_MODEL_NORMAL; // edge model: shock only
+      const bool ok = (pred == expect);
+      if (ok) pass++; else fail++;
+      slog("[REPLAY] i=%d seq=%u class=%u shock=%u fault=%u pred=%d expect=%d %s [M]",
+           i, (unsigned)r.seq_id, (unsigned)r.edge_class, (unsigned)r.shock_label,
+           (unsigned)r.fault_type, pred, expect, ok ? "PASS" : "FAIL");
+      vTaskDelay(pdMS_TO_TICKS(5));
+    }
+    slog("[REPLAY] end pass=%d fail=%d n=%d [M]", pass, fail, TEST_DATA_N);
+  }
+  for (;;) vTaskDelay(pdMS_TO_TICKS(1000));
+#else
   static WindowMsg w;
   static char b[MQTT_BUF - 64];
   uint32_t telSeq = 0, lastShockMs = 0; int nWin = 0;
+  static SpectrumAcc acc;                                 // contract v3: spectra of the telemetry's windows
+  spectrum_reset(acc);
+  uint8_t telFlags = 0;                                   // contract v3: OR of the window flags
   for (;;) {
     if (xQueueReceive(qWin, &w, portMAX_DELAY) != pdTRUE) continue;
     trace(TR_PROC, 1);
     uint32_t t0 = micros();
-    EdgeFeatures f = compute_features(w.x);
+    EdgeFeatures f = compute_features(w.x, &acc);
     uint32_t dt = micros() - t0; gInferUs = dt; if (dt > gInferMaxUs) gInferMaxUs = dt;   // [I] simulator timing
+
+    // D1: Edge shock model inference (model_edge.h). Decision/alarm remains the peak_g rule (contract).
+    const float feat4[EDGE_MODEL_N_FEATURES] = {f.rms_g, f.peak_g, f.crest, f.f_hz};
+    const int modelPred = edge_model_predict(feat4);
 
     EnvReading e;
     xSemaphoreTake(envMutex, portMAX_DELAY); e = gEnv; xSemaphoreGive(envMutex);
     ModelParams p;
     portENTER_CRITICAL(&paramsMux); p = gParams; portEXIT_CRITICAL(&paramsMux);
 
-    uint8_t flags = w.flags | env_flags(e, CRACK_RAIL_ADC) | (SIM_ENABLED ? FLAG_SYNTHETIC : 0) | (clockSynced() ? 0 : FLAG_NO_CLOCK);
-    if (!(w.flags & FLAG_MPU_ERR) && shock_rule(f.peak_g, p.shock_g)) {
+    uint8_t flags = f.flags | w.flags | env_flags(e, CRACK_RAIL_ADC) | (SIM_ENABLED ? FLAG_SYNTHETIC : 0) | (clockSynced() ? 0 : FLAG_NO_CLOCK);
+    const bool shockInt = shock_rule(f.peak_g, p.shock_g);          // integer decision (edge_logic.h)
+    { volatile float pk = f.peak_g, th = p.shock_g;                 // diagnostic only: the plain float compare
+      if ((pk >= th) != shockInt) {
+        static uint32_t nMismatch = 0;
+        slog("[WARN] float compare disagrees with shock_rule: peak_g=%.5f shock_g=%.3f float=%d int=%d (n=%lu)",
+             f.peak_g, p.shock_g, (int)(pk >= th), (int)shockInt, (unsigned long)++nMismatch);
+      } }
+    if (!(w.flags & FLAG_MPU_ERR) && shockInt) {
       flags |= FLAG_SHOCK;
       alarmOn();                                          // local alarm first, network second (IT-7)
       uint32_t lat = micros() - w.t_ready_us; gLastAlarmLatencyUs = lat;
       if (millis() - lastShockMs > ALARM_COOLDOWN_MS || lastShockMs == 0) {
         lastShockMs = millis();
         raiseAlert("shock", f.peak_g, p.shock_g, lat, flags);
-        slog("[SHOCK] win=%lu peak_g=%.4f >= %.3f buzzer latency=%lu us [I]", (unsigned long)w.index, f.peak_g, p.shock_g, (unsigned long)lat);
+        slog("[SHOCK] win=%lu peak_g=%.4f >= %.3f model=%d buzzer latency=%lu us [I]", (unsigned long)w.index, f.peak_g, p.shock_g, modelPred, (unsigned long)lat);
       }
     }
+    telFlags |= flags;
     if (++nWin >= p.telemetry_every_n_windows) {
-      TelemetryIn m{NODE_ID, BLDG, FW_VERSION, telSeq++, nowMs(), f.rms_g, f.peak_g, f.crest, f.f_hz, e, flags,
+      const float fTel = (f.crest == 0.0f) ? 0.0f : spectrum_f_hz(acc);   // degenerate last window: f_hz = 0
+      if (fTel == 0.0f && f.crest != 0.0f) telFlags |= FLAG_PEAK_OOR;    // mean spectrum outside the band (B3/P6)
+      TelemetryIn m{NODE_ID, BLDG, FW_VERSION, telSeq++, nowMs(), f.rms_g, f.peak_g, f.crest, fTel, e, telFlags,
                     (uint16_t)nWin, gOverflow, 0.0f, SIM_A_RMS_G};
 #if SIM_ENABLED
       SimVibration s; s.init(SIM_F0_HZ, SIM_ALPHA_PCT_PER_C, SIM_T_REF_C, SIM_A_RMS_G, SIM_NOISE_RMS_G, FEAT_FS_HZ, 1);
       m.f_sim_hz = s.f_sim(w.t_c, w.d);
 #endif
       if (build_telemetry(b, sizeof b, m) > 0) queueMsg(MSG_TELEMETRY, m.seq, b);
-      slog("[TEL] seq=%lu rms=%.5f peak=%.4f crest=%.3f f_hz=%.4f (f_sim=%.4f) T=%.1f crack=%.3f d=%.3f flags=%u infer=%lu us",
-           (unsigned long)m.seq, f.rms_g, f.peak_g, f.crest, f.f_hz, m.f_sim_hz, e.t_c, e.crack_mm, e.d, flags, (unsigned long)dt);
-      nWin = 0;
+      slog("[TEL] seq=%lu rms=%.5f peak=%.4f crest=%.3f f_hz=%.4f (f_sim=%.4f) T=%.1f crack=%.3f d=%.3f flags=%u infer=%lu us model=%d [M]",
+           (unsigned long)m.seq, f.rms_g, f.peak_g, f.crest, fTel, m.f_sim_hz, e.t_c, e.crack_mm, e.d, telFlags, (unsigned long)dt, modelPred);
+      nWin = 0; telFlags = 0; spectrum_reset(acc);
     }
     trace(TR_PROC, 0);
   }
+#endif
 }
 
 // ---------------------------------------------------------------- env task (prio 1, core 0)
@@ -334,7 +382,9 @@ static void handleSerial() {
 static void taskComm(void*) {
   uint32_t backoff = 1000, nextTry = 0, lastStats = 0;
   uint64_t mac = ESP.getEfuseMac();
-  snprintf(clientId, sizeof clientId, "equipe21-%s-%04X", NODE_ID, (unsigned)(mac >> 32) & 0xFFFF);
+  // P26 (B3): random suffix so two copies of the Wokwi project do not kick each other off the broker.
+  snprintf(clientId, sizeof clientId, "equipe21-%s-%04X-%04X", NODE_ID,
+           (unsigned)(mac >> 32) & 0xFFFF, (unsigned)esp_random() & 0xFFFF);
   WiFi.mode(WIFI_STA);
 #ifdef WIFI_CHANNEL
   WiFi.begin(WIFI_SSID, WIFI_PASS, WIFI_CHANNEL);
@@ -360,9 +410,19 @@ static void taskComm(void*) {
       trace(TR_COMM, 1);
       if (m.kind == MSG_ALERT) {
         uint32_t t0 = millis();
+        // P29 (B3): one line on the first attempt, then only the final result.
+        if (m.attempts == 0) slog("[ALERT q1] seq=%lu first attempt [I]", (unsigned long)m.seq);
         bool ok = mqtt.connected() && mqtt.publish(TOPIC_PREFIX "alert", m.payload, false, 1);   // true only after PUBACK
-        slog("[ALERT q1] seq=%lu ok=%d rtt=%lu ms [I]", (unsigned long)m.seq, ok, (unsigned long)(millis() - t0));
-        if (!ok && uxQueueSpacesAvailable(qMsg) > 2) xQueueSendToFront(qMsg, &m, 0);   // keep the alert for later
+        m.attempts++;
+        if (ok) {
+          slog("[ALERT q1] seq=%lu delivered after %u attempt(s) rtt=%lu ms [I]",
+               (unsigned long)m.seq, (unsigned)m.attempts, (unsigned long)(millis() - t0));
+        } else if (uxQueueSpacesAvailable(qMsg) > 2) {
+          xQueueSendToFront(qMsg, &m, 0);   // keep the alert for later
+        } else {
+          slog("[ALERT q1] seq=%lu FINAL FAIL: dropped after %u attempt(s) [I]",
+               (unsigned long)m.seq, (unsigned)m.attempts);
+        }
         if (!ok) vTaskDelay(pdMS_TO_TICKS(500));
       } else if (mqtt.connected()) {
         mqtt.publish(TOPIC_PREFIX "telemetry", m.payload, false, 0);

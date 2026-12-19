@@ -27,6 +27,9 @@ readme_alae_tasks.md
 # dataset_v2_schema.json IS committed: 8 tests and make_test_data_h.py need it (P10).
 04_Donnees/dataset_v2.csv
 04_Donnees/dataset_v2_sequences.csv
+# Dataset v3 (Jalon 3 B1, about 9 MB each): regenerable with generate_v3.py [--spectra avg4] [--alpha-pos].
+# dataset_v3_schema.json IS committed (the loader and run_data_tests.py need it).
+04_Donnees/dataset_v3*.csv
 
 # AI usage: the team decided not to submit these files (5 Dec 2026); they stay local only
 *ai_usage_*draft*
@@ -45,6 +48,12 @@ desktop.ini
 
 # trained model files: regenerable with ia/training/train_edge_v2.py
 02_Code_Source/ia/training/models/
+# Fog model versions written by ia/training/retrain.py (about 1.2 MB each, regenerable): never in Git or the ZIP
+02_Code_Source/cloud/models/
 
 # Internal team working notes: kept locally, never pushed
 /between_us_readme.md
+
+# TLS keys (B5)
+02_Code_Source/fog/mqtt/config/certs/
+02_Code_Source/cloud/models/

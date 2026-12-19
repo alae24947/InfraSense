@@ -2,6 +2,7 @@
 # IT-8 desktop half. Usage (repo root or anywhere):  bash 02_Code_Source/scripts/run_it8_host.sh [CLAMP 0|1] [float|double]
 # Compiles edge/features_edge.h with g++ (or Docker gcc:14 if g++ is missing), runs the 45 vectors,
 # then checks EACH vector file separately (README P4: clean_sine_6.84Hz exists in both files).
+# test_vectors_telemetry.json (contract v3): 4-window telemetries, f_hz from the averaged spectrum.
 # Prints to stdout (run_all_checks.sh saves it as 03_Simulation/checks/it8_clamp<0|1>.log); temp files only. Exit 0 = 0 FAIL.
 set -euo pipefail
 CLAMP="${1:-0}"; PREC="${2:-float}"
@@ -25,7 +26,7 @@ fi
 TAG="clamp${CLAMP}_${PREC}"; LOG="$TMP/it8_host_${TAG}.log"; : > "$LOG"
 echo "IT-8 desktop: $(date -u +%FT%TZ) compiler=$CXX $FLAGS" | tee -a "$LOG"
 RC=0
-for VF in test_vectors.json test_vectors_extra.json; do
+for VF in test_vectors.json test_vectors_extra.json test_vectors_telemetry.json; do   # telemetry = contract v3 average
   "$PY" -c "import json,sys
 for v in json.load(open(sys.argv[1],encoding='utf-8'))['vectors']:
     print(v['name'], len(v['window']), *v['window'])" "$PRE/$VF" > "$TMP/in.txt"

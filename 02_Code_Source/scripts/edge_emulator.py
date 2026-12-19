@@ -27,12 +27,18 @@ def f_sim(t_c, d):
     return F0 * (1 + ALPHA / 100 * (t_c - TREF)) * (1 - d)
 
 
-def window(rng, t_c, d, phase=0.0, shock_g=0.0):
-    t = np.arange(N) / FS
-    x = A_RMS * math.sqrt(2) * np.sin(2 * np.pi * f_sim(t_c, d) * t + phase) + rng.normal(0, NOISE, N)
+def window(rng, t_c, d, phase=0.0, shock_g=0.0, n_win=1):
+    """n_win consecutive windows of one continuous injection (contract v3 telemetry); a shock goes in the last window."""
+    n = N * n_win
+    t = np.arange(n) / FS
+    x = A_RMS * math.sqrt(2) * np.sin(2 * np.pi * f_sim(t_c, d) * t + phase) + rng.normal(0, NOISE, n)
     if shock_g:
-        x[N // 2:] += shock_g                              # accelX slider step = shock path
+        x[n - N // 2:] += shock_g                          # accelX slider step = shock path
     return x
+
+
+N_WIN = 4                                                    # params.json telemetry_every_n_windows
+FW = "edge-0.2.0"                                            # = edge/config.h FW_VERSION (contract v3)
 
 
 def telemetry_stream(n, d_from=0.0, d_to=0.0, t_c=20.0, shock_at=(), seed=1, node="node1", bldg="building1", dht_error_at=()):
@@ -41,13 +47,18 @@ def telemetry_stream(n, d_from=0.0, d_to=0.0, t_c=20.0, shock_at=(), seed=1, nod
         d = d_from + (d_to - d_from) * (i / max(n - 1, 1))
         T = t_c + rng.normal(0, 0.2)
         shock = 0.3 if i in shock_at else 0.0
-        f = F.features(window(rng, T, d, rng.uniform(0, 2 * np.pi), shock))
-        flags = 32 | (16 if f["peak_g"] >= 0.05 else 0) | (2 if i in dht_error_at else 0)
+        x = window(rng, T, d, rng.uniform(0, 2 * np.pi), shock, N_WIN)
+        f = F.telemetry_features(x)                          # contract v3: last-window rms/peak/crest, averaged f_hz
+        win_f = [F.features(x[j * N:(j + 1) * N]) for j in range(N_WIN)]
+        any_shock = any(w["peak_g"] >= 0.05 for w in win_f)
+        # B3/P6 bit7: OR over windows (f_hz = 0 non-degenerate), or averaged f_hz = 0 non-degenerate
+        peak_oor = (f["f_hz"] == 0.0 and f["crest"] != 0.0) or any(w["crest"] != 0.0 and w["f_hz"] == 0.0 for w in win_f)
+        flags = 32 | (16 if any_shock else 0) | (2 if i in dht_error_at else 0) | (128 if peak_oor else 0)   # OR over the windows
         crest = round(f["crest"], 6)
-        yield {"schema": 1, "node": node, "bldg": bldg, "seq": i, "ts_ms": int(time.time() * 1000), "fw": "edge-0.1.0",
+        yield {"schema": 1, "node": node, "bldg": bldg, "seq": i, "ts_ms": int(time.time() * 1000), "fw": FW,
                "rms_g": float(f"{f['rms_g']:.7g}"), "peak_g": float(f"{f['peak_g']:.7g}"), "crest": crest,
                "f_hz": round(f["f_hz"], 4), "t_c": None if i in dht_error_at else round(T, 2),
-               "rh": None if i in dht_error_at else 55.0, "crack_mm": 0.4, "flags": flags, "n_win": 4, "overflow": 0,
+               "rh": None if i in dht_error_at else 55.0, "crack_mm": 0.4, "flags": flags, "n_win": N_WIN, "overflow": 0,
                "sim": {"f_sim_hz": round(f_sim(T, d), 4), "d": round(d, 4), "a_rms_g": A_RMS}}
 
 
@@ -80,7 +91,7 @@ def main():
         e = load_env(); c.username_pw_set(e["EDGE_USER"], e["EDGE_PASSWORD"])
     c.will_set(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "offline"}), qos=1, retain=True)
     c.connect(a.host, a.port, keepalive=10); c.loop_start()
-    c.publish(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "online", "fw": "edge-0.1.0"}), qos=1, retain=True)
+    c.publish(pre + "status", json.dumps({"schema": 1, "node": "node1", "state": "online", "fw": FW}), qos=1, retain=True)
     aseq = 0
     for m in telemetry_stream(a.n, d0, d1, shock_at=shocks, bldg=a.bldg):
         c.publish(pre + "telemetry", json.dumps(m), qos=0)

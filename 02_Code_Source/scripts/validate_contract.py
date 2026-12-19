@@ -58,6 +58,10 @@ def semantic(kind, msg, bldg=None):
         err.append(f"bldg {msg['bldg']} != topic {bldg}")
     if kind == "telemetry":
         rms, peak, crest, f = msg["rms_g"], msg["peak_g"], msg["crest"], msg["f_hz"]
+<<<<<<< HEAD
+=======
+        fl = msg["flags"]
+>>>>>>> origin/main
         if rms < MIN_RMS:
             if crest != 0 or f != 0:
                 err.append("degenerate window must have crest = 0 and f_hz = 0")
@@ -66,9 +70,18 @@ def semantic(kind, msg, bldg=None):
                 err.append("peak_g < rms_g")
             if abs(crest - peak / rms) > max(TOL_REL * crest, 2e-6):   # 6-decimal rounding on the wire
                 err.append(f"crest {crest} != peak/rms {peak / rms:.6f}")
+<<<<<<< HEAD
             if not (BAND[0] - BAND_SLACK_HZ <= f <= BAND[1] + BAND_SLACK_HZ):
                 err.append(f"f_hz {f} outside band {BAND} (+-{BAND_SLACK_HZ})")
         fl = msg["flags"]
+=======
+            if f == 0.0:
+                if not fl & 128:                                         # P6/B3 flag bit7: peak outside [1,20] Hz
+                    err.append("f_hz 0 requires flag bit 7 (frequency peak outside band)")
+            elif not (BAND[0] - BAND_SLACK_HZ <= f <= BAND[1] + BAND_SLACK_HZ):
+                err.append(f"f_hz {f} outside band {BAND} (+-{BAND_SLACK_HZ})")
+            # bit7 is ORed over the windows (contract v3), so it may be set while the averaged f_hz is valid.
+>>>>>>> origin/main
         if ("sim" in msg) != bool(fl & 32):
             err.append("sim block present iff flag bit 5 (synthetic) is set")
         if (msg["t_c"] is None) != bool(fl & 2) or (msg["rh"] is None) != bool(fl & 2):
@@ -100,6 +113,10 @@ def _mutants():
         ("telemetry negative rms", "telemetry", lambda d: d.__setitem__("rms_g", -0.1)),
         ("telemetry crest inconsistent", "telemetry", lambda d: d.__setitem__("crest", 3.0)),
         ("telemetry f_hz out of band", "telemetry", lambda d: d.__setitem__("f_hz", 30.0)),
+<<<<<<< HEAD
+=======
+        ("telemetry f_hz 0 without bit 7", "telemetry", lambda d: d.__setitem__("f_hz", 0.0)),
+>>>>>>> origin/main
         ("telemetry degenerate with f_hz", "telemetry", lambda d: d.update(rms_g=0.0, peak_g=0.0, crest=0.0)),
         ("telemetry sim without bit 5", "telemetry", lambda d: d.__setitem__("flags", 0)),
         ("telemetry null t_c without bit 1", "telemetry", lambda d: d.__setitem__("t_c", None)),
@@ -130,6 +147,13 @@ def self_test():
     d = copy.deepcopy(examples["telemetry"]); d.update(rms_g=0.0, peak_g=0.0, crest=0.0, f_hz=0.0)
     e = validate("telemetry", d); n += 1
     print(f"{'PASS' if not e else 'FAIL'} degenerate telemetry accepted" + (f": {e}" if e else "")); ok &= not e
+<<<<<<< HEAD
+=======
+    # P6/B3: f_hz = 0 with flag bit7 (peak outside 1-20 Hz) is valid
+    d = copy.deepcopy(examples["telemetry"]); d.update(f_hz=0.0, flags=d["flags"] | 128)
+    e = validate("telemetry", d); n += 1
+    print(f"{'PASS' if not e else 'FAIL'} out-of-band telemetry (f_hz 0, bit7) accepted" + (f": {e}" if e else "")); ok &= not e
+>>>>>>> origin/main
     for name, kind, mut in _mutants():
         base = "status_online" if kind == "status" else kind
         d = copy.deepcopy(examples[base]); mut(d)

@@ -1,0 +1,6 @@
+.env
+**/passwd
+**/certs
+**/*.sqlite
+**/__pycache__
+cloud/models

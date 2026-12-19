@@ -1,0 +1,10 @@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+model_edge.h version=edge-rf8d6-v2 stub=0
+PASS EDGE_MODEL_N_FEATURES == 4
+PASS EDGE_MODEL_NORMAL == 0 and EDGE_MODEL_SHOCK == 1
+PASS edge_model_predict returns only 0 or 1
+PASS trained model: version is not the stub
+PASS trained model: 8 trees
+PASS trained model: typical ambient window -> normal
+PASS trained model: typical shock -> shock
+MODEL_EDGE HOST: 7 PASS, 0 FAIL

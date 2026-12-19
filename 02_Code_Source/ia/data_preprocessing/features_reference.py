@@ -32,7 +32,16 @@ def features(x):
     if rms < MIN_RMS:
         return {"rms_g": rms, "peak_g": peak, "crest": 0.0, "f_hz": 0.0}
     crest = peak / rms
-    mag = np.abs(np.fft.rfft(x * _HANN))
+    return {"rms_g": rms, "peak_g": peak, "crest": float(crest), "f_hz": _f(np.abs(np.fft.rfft(x * _HANN)))}
+
+
+def _f(mag):
+<<<<<<< HEAD
+=======
+    # B3/P6: if the DOMINANT peak of the whole spectrum is outside [FMIN,FMAX], f_hz is invalid (0).
+    if not (FMIN <= int(np.argmax(mag)) * _DF <= FMAX):
+        return 0.0
+>>>>>>> origin/main
     k = K_MIN + int(np.argmax(mag[K_MIN:K_MAX + 1]))
     a, b, c = mag[k - 1], mag[k], mag[k + 1]
     delta = 0.0
@@ -41,4 +50,19 @@ def features(x):
         d = la - 2.0 * lb + lc
         if d != 0.0:
             delta = 0.5 * (la - lc) / d
-    return {"rms_g": rms, "peak_g": peak, "crest": float(crest), "f_hz": float((k + delta) * _DF)}
+    return float((k + delta) * _DF)
+
+
+def telemetry_features(x):
+    """Contract v3 (independent of features.py): last-window rms/peak/crest; f_hz from the mean Hann magnitude
+    spectrum of the non-degenerate windows; 0 if the last window is degenerate."""
+    x = np.asarray(x, dtype=np.float64)
+    if x.size < N or x.size % N:
+        raise ValueError(f"telemetry needs a multiple of {N} samples, got {x.size}")
+    wins = [w - w.mean() for w in x.reshape(-1, N)]
+    out = features(x[-N:])
+    if out["crest"] == 0.0:
+        return out
+    mags = [np.abs(np.fft.rfft(w * _HANN)) for w in wins if np.sqrt(np.mean(w * w)) >= MIN_RMS]
+    out["f_hz"] = _f(np.mean(mags, axis=0))
+    return out

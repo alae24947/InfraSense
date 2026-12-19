@@ -1,0 +1,1309 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.2.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+[TEL] seq=0 rms=0.00498 peak=0.0142 crest=2.854 f_hz=6.8460 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=30388 us
+WiFi OK ip=10.10.0.2
+[TEL] seq=1 rms=0.00487 peak=0.0116 crest=2.376 f_hz=6.8283 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=17406 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=2 rms=0.00493 peak=0.0121 crest=2.449 f_hz=6.8512 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28564 us
+[TEL] seq=3 rms=0.00491 peak=0.0139 crest=2.840 f_hz=6.8319 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28244 us
+[TEL] seq=4 rms=0.00465 peak=0.0112 crest=2.405 f_hz=6.8460 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28396 us
+[STATS] uptime=60s jitter n=5848 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28583 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3356 comm=3192 env=2140 B | heap=182248 | mqtt=1
+[TEL] seq=5 rms=0.00525 peak=0.0148 crest=2.817 f_hz=6.8497 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27075 us
+[STATS] uptime=65s jitter n=6347 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27075 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3356 comm=2508 env=2140 B | heap=181984 | mqtt=1
+[TR] capturing 2 s (auto at 65 s)
+[TR] begin n=486 (us task start) tasks: 0 acq 1 proc 2 comm 3 env
+[TR] 65027380 0 1
+[TR] 65028183 0 0
+[TR] 65031250 2 1
+[TR] 65031663 2 0
+[TR] 65037380 0 1
+[TR] 65038145 0 0
+[TR] 65047381 0 1
+[TR] 65048189 0 0
+[TR] 65057381 0 1
+[TR] 65058141 0 0
+[TR] 65067382 0 1
+[TR] 65068208 0 0
+[TR] 65077383 0 1
+[TR] 65078156 0 0
+[TR] 65081460 2 1
+[TR] 65081855 2 0
+[TR] 65087383 0 1
+[TR] 65088208 0 0
+[TR] 65097384 0 1
+[TR] 65098158 0 0
+[TR] 65107384 0 1
+[TR] 65108213 0 0
+[TR] 65117385 0 1
+[TR] 65118153 0 0
+[TR] 65127385 0 1
+[TR] 65128121 0 0
+[TR] 65131460 2 1
+[TR] 65131856 2 0
+[TR] 65137386 0 1
+[TR] 65138056 0 0
+[TR] 65147386 0 1
+[TR] 65148190 0 0
+[TR] 65157387 0 1
+[TR] 65158112 0 0
+[TR] 65167387 0 1
+[TR] 65168180 0 0
+[TR] 65177388 0 1
+[TR] 65178118 0 0
+[TR] 65181460 2 1
+[TR] 65181855 2 0
+[TR] 65187388 0 1
+[TR] 65188208 0 0
+[TR] 65197389 0 1
+[TR] 65198139 0 0
+[TR] 65207390 0 1
+[TR] 65208207 0 0
+[TR] 65217390 0 1
+[TR] 65218154 0 0
+[TR] 65227391 0 1
+[TR] 65228213 0 0
+[TR] 65231460 2 1
+[TR] 65231855 2 0
+[TR] 65237391 0 1
+[TR] 65238141 0 0
+[TR] 65247392 0 1
+[TR] 65248219 0 0
+[TR] 65257392 0 1
+[TR] 65258145 0 0
+[TR] 65267393 0 1
+[TR] 65268089 0 0
+[TR] 65277393 0 1
+[TR] 65278053 0 0
+[TR] 65281460 2 1
+[TR] 65281855 2 0
+[TR] 65287394 0 1
+[TR] 65288125 0 0
+[TR] 65297394 0 1
+[TR] 65298124 0 0
+[TR] 65307395 0 1
+[TR] 65308179 0 0
+[TR] 65317396 0 1
+[TR] 65318123 0 0
+[TR] 65327396 0 1
+[TR] 65328212 0 0
+[TR] 65331460 2 1
+[TR] 65331855 2 0
+[TR] 65337397 0 1
+[TR] 65338146 0 0
+[TR] 65347397 0 1
+[TR] 65348205 0 0
+[TR] 65357398 0 1
+[TR] 65358146 0 0
+[TR] 65367398 0 1
+[TR] 65368231 0 0
+[TR] 65377399 0 1
+[TR] 65378148 0 0
+[TR] 65381460 2 1
+[TR] 65381855 2 0
+[TR] 65387399 0 1
+[TR] 65388225 0 0
+[TR] 65397400 0 1
+[TR] 65398168 0 0
+[TR] 65407400 0 1
+[TR] 65408225 0 0
+[TR] 65417401 0 1
+[TR] 65418062 0 0
+[TR] 65427401 0 1
+[TR] 65428126 0 0
+[TR] 65431460 2 1
+[TR] 65431855 2 0
+[TR] 65437402 0 1
+[TR] 65438131 0 0
+[TR] 65447403 0 1
+[TR] 65448167 0 0
+[TR] 65457403 0 1
+[TR] 65458143 0 0
+[TR] 65467404 0 1
+[TR] 65468218 0 0
+[TR] 65477404 0 1
+[TR] 65478178 0 0
+[TR] 65481460 2 1
+[TR] 65481855 2 0
+[TR] 65487405 0 1
+[TR] 65488231 0 0
+[TR] 65497405 0 1
+[TR] 65498165 0 0
+[TR] 65507406 0 1
+[TR] 65508236 0 0
+[TR] 65512432 3 1
+[TR] 65517383 0 1
+[TR] 65517579 0 0
+[TR] 65517589 1 1
+[TR] 65518702 3 0
+[TR] 65527407 0 1
+[TR] 65528256 0 0
+[TR] 65528757 1 0
+[TR] 65531460 2 1
+[TR] 65531856 2 0
+[TR] 65537408 0 1
+[TR] 65538181 0 0
+[TR] 65547408 0 1
+[TR] 65548231 0 0
+[TR] 65557409 0 1
+[TR] 65558179 0 0
+[TR] 65567409 0 1
+[TR] 65568143 0 0
+[TR] 65577410 0 1
+[TR] 65578081 0 0
+[TR] 65581460 2 1
+[TR] 65581855 2 0
+[TR] 65587410 0 1
+[TR] 65588213 0 0
+[TR] 65597410 0 1
+[TR] 65598136 0 0
+[TR] 65607410 0 1
+[TR] 65608217 0 0
+[TR] 65617410 0 1
+[TR] 65618170 0 0
+[TR] 65627410 0 1
+[TR] 65628239 0 0
+[TR] 65631460 2 1
+[TR] 65631855 2 0
+[TR] 65637410 0 1
+[TR] 65638167 0 0
+[TR] 65647410 0 1
+[TR] 65648243 0 0
+[TR] 65657409 0 1
+[TR] 65658182 0 0
+[TR] 65667406 0 1
+[TR] 65668259 0 0
+[TR] 65677407 0 1
+[TR] 65678190 0 0
+[TR] 65681460 2 1
+[TR] 65681855 2 0
+[TR] 65687407 0 1
+[TR] 65688268 0 0
+[TR] 65697408 0 1
+[TR] 65698190 0 0
+[TR] 65707408 0 1
+[TR] 65708263 0 0
+[TR] 65717409 0 1
+[TR] 65718103 0 0
+[TR] 65727412 0 1
+[TR] 65728250 0 0
+[TR] 65731460 2 1
+[TR] 65731855 2 0
+[TR] 65737413 0 1
+[TR] 65738189 0 0
+[TR] 65747415 0 1
+[TR] 65748240 0 0
+[TR] 65757416 0 1
+[TR] 65758212 0 0
+[TR] 65767416 0 1
+[TR] 65768130 0 0
+[TR] 65777416 0 1
+[TR] 65778229 0 0
+[TR] 65781460 2 1
+[TR] 65781855 2 0
+[TR] 65787417 0 1
+[TR] 65788279 0 0
+[TR] 65797418 0 1
+[TR] 65798215 0 0
+[TR] 65807419 0 1
+[TR] 65808295 0 0
+[TR] 65817417 0 1
+[TR] 65818216 0 0
+[TR] 65827418 0 1
+[TR] 65828290 0 0
+[TR] 65831460 2 1
+[TR] 65831855 2 0
+[TR] 65837419 0 1
+[TR] 65838216 0 0
+[TR] 65847420 0 1
+[TR] 65848292 0 0
+[TR] 65857427 0 1
+[TR] 65858145 0 0
+[TR] 65867427 0 1
+[TR] 65868210 0 0
+[TR] 65877426 0 1
+[TR] 65878217 0 0
+[TR] 65881460 2 1
+[TR] 65881855 2 0
+[TR] 65887427 0 1
+[TR] 65888267 0 0
+[TR] 65897426 0 1
+[TR] 65898204 0 0
+[TR] 65907427 0 1
+[TR] 65908282 0 0
+[TR] 65917427 0 1
+[TR] 65918238 0 0
+[TR] 65927427 0 1
+[TR] 65928302 0 0
+[TR] 65931460 2 1
+[TR] 65931855 2 0
+[TR] 65937427 0 1
+[TR] 65938238 0 0
+[TR] 65947427 0 1
+[TR] 65948311 0 0
+[TR] 65957427 0 1
+[TR] 65958249 0 0
+[TR] 65967427 0 1
+[TR] 65968286 0 0
+[TR] 65977427 0 1
+[TR] 65978251 0 0
+[TR] 65981460 2 1
+[TR] 65981855 2 0
+[TR] 65987427 0 1
+[TR] 65988301 0 0
+[TR] 65997427 0 1
+[TR] 65998242 0 0
+[TR] 66007427 0 1
+[TR] 66008205 0 0
+[TR] 66017421 0 1
+[TR] 66017996 0 0
+[TR] 66027427 0 1
+[TR] 66028270 0 0
+[TR] 66031460 2 1
+[TR] 66031855 2 0
+[TR] 66037427 0 1
+[TR] 66038202 0 0
+[TR] 66047427 0 1
+[TR] 66048280 0 0
+[TR] 66057427 0 1
+[TR] 66058242 0 0
+[TR] 66067427 0 1
+[TR] 66068303 0 0
+[TR] 66077427 0 1
+[TR] 66078240 0 0
+[TR] 66081460 2 1
+[TR] 66081855 2 0
+[TR] 66087427 0 1
+[TR] 66088303 0 0
+[TR] 66097427 0 1
+[TR] 66098250 0 0
+[TR] 66107427 0 1
+[TR] 66108303 0 0
+[TR] 66117427 0 1
+[TR] 66118239 0 0
+[TR] 66127427 0 1
+[TR] 66128315 0 0
+[TR] 66131460 2 1
+[TR] 66131855 2 0
+[TR] 66137427 0 1
+[TR] 66138244 0 0
+[TR] 66147427 0 1
+[TR] 66148203 0 0
+[TR] 66157427 0 1
+[TR] 66158146 0 0
+[TR] 66167427 0 1
+[TR] 66168279 0 0
+[TR] 66177426 0 1
+[TR] 66178205 0 0
+[TR] 66181460 2 1
+[TR] 66181855 2 0
+[TR] 66187426 0 1
+[TR] 66188265 0 0
+[TR] 66197426 0 1
+[TR] 66198216 0 0
+[TR] 66207426 0 1
+[TR] 66208308 0 0
+[TR] 66217426 0 1
+[TR] 66218236 0 0
+[TR] 66227426 0 1
+[TR] 66228302 0 0
+[TR] 66231460 2 1
+[TR] 66231855 2 0
+[TR] 66237427 0 1
+[TR] 66238235 0 0
+[TR] 66247426 0 1
+[TR] 66248313 0 0
+[TR] 66257428 0 1
+[TR] 66258241 0 0
+[TR] 66267423 0 1
+[TR] 66268157 0 0
+[TR] 66277431 0 1
+[TR] 66278242 0 0
+[TR] 66281460 2 1
+[TR] 66281855 2 0
+[TR] 66287432 0 1
+[TR] 66288315 0 0
+[TR] 66297433 0 1
+[TR] 66298152 0 0
+[TR] 66307434 0 1
+[TR] 66308224 0 0
+[TR] 66317435 0 1
+[TR] 66318226 0 0
+[TR] 66327435 0 1
+[TR] 66328278 0 0
+[TR] 66331460 2 1
+[TR] 66331855 2 0
+[TR] 66337434 0 1
+[TR] 66338228 0 0
+[TR] 66347434 0 1
+[TR] 66348295 0 0
+[TR] 66357433 0 1
+[TR] 66358247 0 0
+[TR] 66367433 0 1
+[TR] 66368292 0 0
+[TR] 66377433 0 1
+[TR] 66378243 0 0
+[TR] 66381460 2 1
+[TR] 66381855 2 0
+[TR] 66387432 0 1
+[TR] 66388320 0 0
+[TR] 66397432 0 1
+[TR] 66398241 0 0
+[TR] 66407431 0 1
+[TR] 66408309 0 0
+[TR] 66417432 0 1
+[TR] 66418258 0 0
+[TR] 66427432 0 1
+[TR] 66428293 0 0
+[TR] 66431460 2 1
+[TR] 66431855 2 0
+[TR] 66437432 0 1
+[TR] 66438253 0 0
+[TR] 66447433 0 1
+[TR] 66448221 0 0
+[TR] 66457433 0 1
+[TR] 66458152 0 0
+[TR] 66467433 0 1
+[TR] 66468286 0 0
+[TR] 66477434 0 1
+[TR] 66478211 0 0
+[TR] 66481460 2 1
+[TR] 66481855 2 0
+[TR] 66487434 0 1
+[TR] 66488293 0 0
+[TR] 66497435 0 1
+[TR] 66498250 0 0
+[TR] 66507435 0 1
+[TR] 66508298 0 0
+[TR] 66517430 0 1
+[TR] 66518106 0 0
+[TR] 66527436 0 1
+[TR] 66528314 0 0
+[TR] 66531460 2 1
+[TR] 66531855 2 0
+[TR] 66537436 0 1
+[TR] 66538262 0 0
+[TR] 66547436 0 1
+[TR] 66548315 0 0
+[TR] 66557436 0 1
+[TR] 66558260 0 0
+[TR] 66567436 0 1
+[TR] 66568313 0 0
+[TR] 66577436 0 1
+[TR] 66578258 0 0
+[TR] 66581460 2 1
+[TR] 66581855 2 0
+[TR] 66587436 0 1
+[TR] 66588224 0 0
+[TR] 66597436 0 1
+[TR] 66598156 0 0
+[TR] 66607436 0 1
+[TR] 66608291 0 0
+[TR] 66617436 0 1
+[TR] 66618214 0 0
+[TR] 66627436 0 1
+[TR] 66628279 0 0
+[TR] 66631460 2 1
+[TR] 66631855 2 0
+[TR] 66637436 0 1
+[TR] 66638225 0 0
+[TR] 66647436 0 1
+[TR] 66648312 0 0
+[TR] 66657436 0 1
+[TR] 66658252 0 0
+[TR] 66667436 0 1
+[TR] 66668308 0 0
+[TR] 66677436 0 1
+[TR] 66678264 0 0
+[TR] 66681460 2 1
+[TR] 66681855 2 0
+[TR] 66687436 0 1
+[TR] 66688325 0 0
+[TR] 66697437 0 1
+[TR] 66698253 0 0
+[TR] 66707437 0 1
+[TR] 66708316 0 0
+[TR] 66717437 0 1
+[TR] 66718253 0 0
+[TR] 66727438 0 1
+[TR] 66728309 0 0
+[TR] 66731460 2 1
+[TR] 66731855 2 0
+[TR] 66737438 0 1
+[TR] 66738159 0 0
+[TR] 66747447 0 1
+[TR] 66748237 0 0
+[TR] 66757447 0 1
+[TR] 66758238 0 0
+[TR] 66767440 0 1
+[TR] 66768168 0 0
+[TR] 66777447 0 1
+[TR] 66778239 0 0
+[TR] 66781460 2 1
+[TR] 66781855 2 0
+[TR] 66787447 0 1
+[TR] 66788327 0 0
+[TR] 66797447 0 1
+[TR] 66798262 0 0
+[TR] 66807447 0 1
+[TR] 66808329 0 0
+[TR] 66817447 0 1
+[TR] 66818262 0 0
+[TR] 66827447 0 1
+[TR] 66828340 0 0
+[TR] 66831460 2 1
+[TR] 66831855 2 0
+[TR] 66837447 0 1
+[TR] 66838265 0 0
+[TR] 66847447 0 1
+[TR] 66848311 0 0
+[TR] 66857447 0 1
+[TR] 66858276 0 0
+[TR] 66867447 0 1
+[TR] 66868319 0 0
+[TR] 66877447 0 1
+[TR] 66878269 0 0
+[TR] 66881460 2 1
+[TR] 66881855 2 0
+[TR] 66887447 0 1
+[TR] 66888236 0 0
+[TR] 66897447 0 1
+[TR] 66898240 0 0
+[TR] 66907447 0 1
+[TR] 66908288 0 0
+[TR] 66917447 0 1
+[TR] 66918226 0 0
+[TR] 66927448 0 1
+[TR] 66928308 0 0
+[TR] 66931460 2 1
+[TR] 66931855 2 0
+[TR] 66937448 0 1
+[TR] 66938262 0 0
+[TR] 66947448 0 1
+[TR] 66948320 0 0
+[TR] 66957478 0 1
+[TR] 66958272 0 0
+[TR] 66967465 0 1
+[TR] 66968318 0 0
+[TR] 66977465 0 1
+[TR] 66978269 0 0
+[TR] 66981460 2 1
+[TR] 66981855 2 0
+[TR] 66987466 0 1
+[TR] 66988327 0 0
+[TR] 66997467 0 1
+[TR] 66998270 0 0
+[TR] 67007467 0 1
+[TR] 67008326 0 0
+[TR] 67017449 0 1
+[TR] 67018143 0 0
+[TR] 67027469 0 1
+[TR] 67028238 0 0
+[TR] end
+[TEL] seq=6 rms=0.00487 peak=0.0124 crest=2.539 f_hz=6.8336 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25781 us
+[TEL] seq=7 rms=0.00462 peak=0.0106 crest=2.297 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28303 us
+[TEL] seq=8 rms=0.00532 peak=0.0116 crest=2.180 f_hz=6.8399 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27347 us
+[TEL] seq=9 rms=0.00491 peak=0.0135 crest=2.751 f_hz=6.8352 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25903 us
+[TEL] seq=10 rms=0.00506 peak=0.0146 crest=2.878 f_hz=6.8488 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28940 us
+[STATS] uptime=120s jitter n=11852 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28235 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=181984 | mqtt=1
+[TEL] seq=11 rms=0.00471 peak=0.0115 crest=2.434 f_hz=6.8269 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26964 us
+[TEL] seq=12 rms=0.00489 peak=0.0124 crest=2.528 f_hz=6.8332 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25932 us
+[TEL] seq=13 rms=0.00502 peak=0.0129 crest=2.577 f_hz=6.8445 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25685 us
+[TEL] seq=14 rms=0.00486 peak=0.0135 crest=2.769 f_hz=6.8354 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28816 us
+[TEL] seq=15 rms=0.00466 peak=0.0142 crest=3.057 f_hz=6.8488 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30297 us
+[TEL] seq=16 rms=0.00475 peak=0.0119 crest=2.502 f_hz=6.8271 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26179 us
+[STATS] uptime=180s jitter n=17856 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30217 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=17 rms=0.00479 peak=0.0107 crest=2.224 f_hz=6.8392 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28360 us
+[TEL] seq=18 rms=0.00513 peak=0.0132 crest=2.583 f_hz=6.8375 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25067 us
+[TEL] seq=19 rms=0.00473 peak=0.0123 crest=2.595 f_hz=6.8519 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28181 us
+[TEL] seq=20 rms=0.00493 peak=0.0120 crest=2.427 f_hz=6.8445 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29985 us
+[TEL] seq=21 rms=0.00489 peak=0.0131 crest=2.672 f_hz=6.8410 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28999 us
+[TEL] seq=22 rms=0.00484 peak=0.0132 crest=2.726 f_hz=6.8393 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30026 us
+[STATS] uptime=240s jitter n=23860 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30285 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=23 rms=0.00485 peak=0.0118 crest=2.427 f_hz=6.8339 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25811 us
+[TEL] seq=24 rms=0.00475 peak=0.0109 crest=2.301 f_hz=6.8278 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26518 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=25 rms=0.00498 peak=0.0125 crest=2.517 f_hz=6.8444 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=17516 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=26 rms=0.00490 peak=0.0123 crest=2.498 f_hz=6.8379 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27760 us
+[TEL] seq=27 rms=0.00479 peak=0.0126 crest=2.624 f_hz=6.8361 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28659 us
+[TEL] seq=28 rms=0.00460 peak=0.0126 crest=2.751 f_hz=6.8450 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27116 us
+[STATS] uptime=300s jitter n=29864 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27116 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=29 rms=0.00501 peak=0.0131 crest=2.614 f_hz=6.8378 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25970 us
+[TEL] seq=30 rms=0.00476 peak=0.0120 crest=2.527 f_hz=6.8394 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28530 us
+[TEL] seq=31 rms=0.00478 peak=0.0118 crest=2.476 f_hz=6.8388 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28449 us
+[TEL] seq=32 rms=0.00494 peak=0.0118 crest=2.391 f_hz=6.8484 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30241 us
+[TEL] seq=33 rms=0.00483 peak=0.0126 crest=2.599 f_hz=6.8435 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27236 us
+[TEL] seq=34 rms=0.00477 peak=0.0125 crest=2.622 f_hz=6.8435 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28461 us
+[STATS] uptime=360s jitter n=35868 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28461 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=180388 | mqtt=1
+[TEL] seq=35 rms=0.00471 peak=0.0123 crest=2.608 f_hz=6.8235 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26653 us
+[TEL] seq=36 rms=0.00465 peak=0.0125 crest=2.687 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28444 us
+[TEL] seq=37 rms=0.00471 peak=0.0119 crest=2.527 f_hz=6.8323 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28254 us
+[TEL] seq=38 rms=0.00487 peak=0.0117 crest=2.403 f_hz=6.8306 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27529 us
+[TEL] seq=39 rms=0.00499 peak=0.0121 crest=2.426 f_hz=6.8392 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29095 us
+[STATS] uptime=420s jitter n=41868 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28459 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=40 rms=0.00501 peak=0.0125 crest=2.486 f_hz=6.8239 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26513 us
+[TEL] seq=41 rms=0.00500 peak=0.0139 crest=2.791 f_hz=6.8282 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28239 us
+[TEL] seq=42 rms=0.00490 peak=0.0123 crest=2.513 f_hz=6.8329 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18375 us
+MQTT connect failed host=broker.emqx.io lastError=-5 returnCode=6
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=43 rms=0.00487 peak=0.0124 crest=2.553 f_hz=6.8468 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=38 infer=27234 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=44 rms=0.00445 peak=0.0110 crest=2.482 f_hz=6.8415 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30559 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=45 rms=0.00492 peak=0.0115 crest=2.343 f_hz=6.8378 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28153 us
+[STATS] uptime=480s jitter n=47872 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27339 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=46 rms=0.00492 peak=0.0110 crest=2.246 f_hz=6.8359 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28225 us
+[TEL] seq=47 rms=0.00494 peak=0.0134 crest=2.719 f_hz=6.8371 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29000 us
+[TEL] seq=48 rms=0.00460 peak=0.0106 crest=2.299 f_hz=6.8440 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26662 us
+[TEL] seq=49 rms=0.00469 peak=0.0120 crest=2.565 f_hz=6.8360 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27717 us
+[TEL] seq=50 rms=0.00462 peak=0.0123 crest=2.662 f_hz=6.8495 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25272 us
+[TEL] seq=51 rms=0.00486 peak=0.0130 crest=2.667 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28357 us
+[STATS] uptime=540s jitter n=53876 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28189 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=52 rms=0.00468 peak=0.0105 crest=2.237 f_hz=6.8336 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26881 us
+[TEL] seq=53 rms=0.00477 peak=0.0128 crest=2.690 f_hz=6.8458 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28131 us
+[TEL] seq=54 rms=0.00469 peak=0.0119 crest=2.536 f_hz=6.8308 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28519 us
+[TEL] seq=55 rms=0.00480 peak=0.0115 crest=2.400 f_hz=6.8372 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28249 us
+[TEL] seq=56 rms=0.00456 peak=0.0121 crest=2.660 f_hz=6.8344 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28544 us
+[TEL] seq=57 rms=0.00509 peak=0.0132 crest=2.602 f_hz=6.8427 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28342 us
+[STATS] uptime=600s jitter n=59880 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30056 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=58 rms=0.00498 peak=0.0116 crest=2.327 f_hz=6.8306 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28526 us
+[TEL] seq=59 rms=0.00449 peak=0.0107 crest=2.393 f_hz=6.8376 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28433 us
+[TEL] seq=60 rms=0.00469 peak=0.0106 crest=2.264 f_hz=6.8397 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28297 us
+[TEL] seq=61 rms=0.00480 peak=0.0120 crest=2.497 f_hz=6.8375 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28939 us
+[TEL] seq=62 rms=0.00478 peak=0.0139 crest=2.906 f_hz=6.8396 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28550 us
+[TEL] seq=63 rms=0.00489 peak=0.0131 crest=2.687 f_hz=6.8446 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28367 us
+[STATS] uptime=660s jitter n=65884 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30219 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=64 rms=0.00502 peak=0.0119 crest=2.366 f_hz=6.8330 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26936 us
+[TEL] seq=65 rms=0.00497 peak=0.0126 crest=2.543 f_hz=6.8569 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27724 us
+[TEL] seq=66 rms=0.00463 peak=0.0118 crest=2.548 f_hz=6.8395 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30198 us
+[TEL] seq=67 rms=0.00485 peak=0.0110 crest=2.263 f_hz=6.8372 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28689 us
+[TEL] seq=68 rms=0.00480 peak=0.0131 crest=2.738 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28422 us
+[TEL] seq=69 rms=0.00475 peak=0.0120 crest=2.530 f_hz=6.8267 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29456 us
+[STATS] uptime=720s jitter n=71888 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=29456 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=70 rms=0.00508 peak=0.0113 crest=2.216 f_hz=6.8279 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=23936 us
+[TEL] seq=71 rms=0.00469 peak=0.0111 crest=2.372 f_hz=6.8474 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28369 us
+[TEL] seq=72 rms=0.00479 peak=0.0130 crest=2.718 f_hz=6.8434 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27803 us
+[TEL] seq=73 rms=0.00476 peak=0.0111 crest=2.341 f_hz=6.8300 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27708 us
+[TEL] seq=74 rms=0.00486 peak=0.0156 crest=3.218 f_hz=6.8370 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27925 us
+[TEL] seq=75 rms=0.00496 peak=0.0156 crest=3.154 f_hz=6.8321 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26813 us
+[STATS] uptime=780s jitter n=77892 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=26813 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=76 rms=0.00495 peak=0.0120 crest=2.431 f_hz=6.8453 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26066 us
+[TEL] seq=77 rms=0.00506 peak=0.0126 crest=2.489 f_hz=6.8489 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27232 us
+[TEL] seq=78 rms=0.00506 peak=0.0127 crest=2.503 f_hz=6.8376 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28470 us
+[TEL] seq=79 rms=0.00480 peak=0.0108 crest=2.240 f_hz=6.8289 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28673 us
+[TEL] seq=80 rms=0.00458 peak=0.0109 crest=2.385 f_hz=6.8532 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26915 us
+[STATS] uptime=840s jitter n=83892 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27599 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=81 rms=0.00454 peak=0.0106 crest=2.340 f_hz=6.8409 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28453 us
+[TEL] seq=82 rms=0.00497 peak=0.0111 crest=2.239 f_hz=6.8342 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28329 us
+[TEL] seq=83 rms=0.00517 peak=0.0146 crest=2.825 f_hz=6.8357 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26057 us
+[TEL] seq=84 rms=0.00482 peak=0.0124 crest=2.572 f_hz=6.8474 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28346 us
+[TEL] seq=85 rms=0.00475 peak=0.0118 crest=2.484 f_hz=6.8318 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27621 us
+[TEL] seq=86 rms=0.00474 peak=0.0110 crest=2.328 f_hz=6.8525 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29075 us
+[STATS] uptime=900s jitter n=89896 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28255 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=87 rms=0.00468 peak=0.0120 crest=2.570 f_hz=6.8446 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26764 us
+[TEL] seq=88 rms=0.00467 peak=0.0118 crest=2.518 f_hz=6.8396 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28424 us
+[TEL] seq=89 rms=0.00493 peak=0.0123 crest=2.495 f_hz=6.8381 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30161 us
+[TEL] seq=90 rms=0.00482 peak=0.0111 crest=2.312 f_hz=6.8469 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28576 us
+[TEL] seq=91 rms=0.00482 peak=0.0116 crest=2.409 f_hz=6.8421 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30190 us
+[TEL] seq=92 rms=0.00488 peak=0.0124 crest=2.548 f_hz=6.8299 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27370 us
+[STATS] uptime=960s jitter n=95900 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28512 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=93 rms=0.00496 peak=0.0131 crest=2.646 f_hz=6.8387 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27032 us
+[TEL] seq=94 rms=0.00469 peak=0.0119 crest=2.541 f_hz=6.8407 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28530 us
+[TEL] seq=95 rms=0.00508 peak=0.0127 crest=2.504 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30131 us
+[TEL] seq=96 rms=0.00498 peak=0.0119 crest=2.394 f_hz=6.8429 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28534 us
+[TEL] seq=97 rms=0.00510 peak=0.0144 crest=2.816 f_hz=6.8348 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27140 us
+[TEL] seq=98 rms=0.00474 peak=0.0105 crest=2.218 f_hz=6.8369 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27588 us
+[STATS] uptime=1020s jitter n=101904 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28408 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=99 rms=0.00478 peak=0.0105 crest=2.195 f_hz=6.8426 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26031 us
+[TEL] seq=100 rms=0.00514 peak=0.0124 crest=2.418 f_hz=6.8393 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27755 us
+[TEL] seq=101 rms=0.00495 peak=0.0133 crest=2.694 f_hz=6.8249 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28858 us
+[TEL] seq=102 rms=0.00498 peak=0.0123 crest=2.470 f_hz=6.8347 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28366 us
+[TEL] seq=103 rms=0.00483 peak=0.0126 crest=2.607 f_hz=6.8353 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28290 us
+[TEL] seq=104 rms=0.00493 peak=0.0115 crest=2.329 f_hz=6.8407 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29933 us
+[STATS] uptime=1080s jitter n=107908 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28453 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=105 rms=0.00489 peak=0.0118 crest=2.406 f_hz=6.8419 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27173 us
+[TEL] seq=106 rms=0.00510 peak=0.0176 crest=3.451 f_hz=6.8437 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28149 us
+[TEL] seq=107 rms=0.00504 peak=0.0161 crest=3.201 f_hz=6.8472 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=22804 us
+[TEL] seq=108 rms=0.00503 peak=0.0119 crest=2.372 f_hz=6.8497 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18205 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=109 rms=0.00473 peak=0.0113 crest=2.398 f_hz=6.8420 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28747 us
+[TEL] seq=110 rms=0.00499 peak=0.0146 crest=2.933 f_hz=6.8487 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18184 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[STATS] uptime=1140s jitter n=113910 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=18184 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=111 rms=0.00523 peak=0.0130 crest=2.489 f_hz=6.8425 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28641 us
+[TEL] seq=112 rms=0.00492 peak=0.0136 crest=2.763 f_hz=6.8315 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27296 us
+[TEL] seq=113 rms=0.00492 peak=0.0110 crest=2.235 f_hz=6.8367 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28519 us
+[TEL] seq=114 rms=0.00486 peak=0.0107 crest=2.194 f_hz=6.8253 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27192 us
+[TEL] seq=115 rms=0.00510 peak=0.0142 crest=2.775 f_hz=6.8414 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29077 us
+[TEL] seq=116 rms=0.00450 peak=0.0114 crest=2.542 f_hz=6.8455 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28307 us
+[STATS] uptime=1200s jitter n=119911 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28307 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=117 rms=0.00481 peak=0.0144 crest=2.988 f_hz=6.8310 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27296 us
+[TEL] seq=118 rms=0.00474 peak=0.0107 crest=2.262 f_hz=6.8413 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28933 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=119 rms=0.00474 peak=0.0116 crest=2.455 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28532 usets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.2.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+[TEL] seq=0 rms=0.00498 peak=0.0142 crest=2.854 f_hz=6.8460 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=30388 us
+WiFi OK ip=10.10.0.2
+[TEL] seq=1 rms=0.00487 peak=0.0116 crest=2.376 f_hz=6.8283 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=100 infer=17406 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=2 rms=0.00493 peak=0.0121 crest=2.449 f_hz=6.8512 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28564 us
+[TEL] seq=3 rms=0.00491 peak=0.0139 crest=2.840 f_hz=6.8319 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28244 us
+[TEL] seq=4 rms=0.00465 peak=0.0112 crest=2.405 f_hz=6.8460 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28396 us
+[STATS] uptime=60s jitter n=5848 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28583 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3356 comm=3192 env=2140 B | heap=182248 | mqtt=1
+[TEL] seq=5 rms=0.00525 peak=0.0148 crest=2.817 f_hz=6.8497 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27075 us
+[STATS] uptime=65s jitter n=6347 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27075 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3356 comm=2508 env=2140 B | heap=181984 | mqtt=1
+[TR] capturing 2 s (auto at 65 s)
+[TR] begin n=486 (us task start) tasks: 0 acq 1 proc 2 comm 3 env
+[TR] 65027380 0 1
+[TR] 65028183 0 0
+[TR] 65031250 2 1
+[TR] 65031663 2 0
+[TR] 65037380 0 1
+[TR] 65038145 0 0
+[TR] 65047381 0 1
+[TR] 65048189 0 0
+[TR] 65057381 0 1
+[TR] 65058141 0 0
+[TR] 65067382 0 1
+[TR] 65068208 0 0
+[TR] 65077383 0 1
+[TR] 65078156 0 0
+[TR] 65081460 2 1
+[TR] 65081855 2 0
+[TR] 65087383 0 1
+[TR] 65088208 0 0
+[TR] 65097384 0 1
+[TR] 65098158 0 0
+[TR] 65107384 0 1
+[TR] 65108213 0 0
+[TR] 65117385 0 1
+[TR] 65118153 0 0
+[TR] 65127385 0 1
+[TR] 65128121 0 0
+[TR] 65131460 2 1
+[TR] 65131856 2 0
+[TR] 65137386 0 1
+[TR] 65138056 0 0
+[TR] 65147386 0 1
+[TR] 65148190 0 0
+[TR] 65157387 0 1
+[TR] 65158112 0 0
+[TR] 65167387 0 1
+[TR] 65168180 0 0
+[TR] 65177388 0 1
+[TR] 65178118 0 0
+[TR] 65181460 2 1
+[TR] 65181855 2 0
+[TR] 65187388 0 1
+[TR] 65188208 0 0
+[TR] 65197389 0 1
+[TR] 65198139 0 0
+[TR] 65207390 0 1
+[TR] 65208207 0 0
+[TR] 65217390 0 1
+[TR] 65218154 0 0
+[TR] 65227391 0 1
+[TR] 65228213 0 0
+[TR] 65231460 2 1
+[TR] 65231855 2 0
+[TR] 65237391 0 1
+[TR] 65238141 0 0
+[TR] 65247392 0 1
+[TR] 65248219 0 0
+[TR] 65257392 0 1
+[TR] 65258145 0 0
+[TR] 65267393 0 1
+[TR] 65268089 0 0
+[TR] 65277393 0 1
+[TR] 65278053 0 0
+[TR] 65281460 2 1
+[TR] 65281855 2 0
+[TR] 65287394 0 1
+[TR] 65288125 0 0
+[TR] 65297394 0 1
+[TR] 65298124 0 0
+[TR] 65307395 0 1
+[TR] 65308179 0 0
+[TR] 65317396 0 1
+[TR] 65318123 0 0
+[TR] 65327396 0 1
+[TR] 65328212 0 0
+[TR] 65331460 2 1
+[TR] 65331855 2 0
+[TR] 65337397 0 1
+[TR] 65338146 0 0
+[TR] 65347397 0 1
+[TR] 65348205 0 0
+[TR] 65357398 0 1
+[TR] 65358146 0 0
+[TR] 65367398 0 1
+[TR] 65368231 0 0
+[TR] 65377399 0 1
+[TR] 65378148 0 0
+[TR] 65381460 2 1
+[TR] 65381855 2 0
+[TR] 65387399 0 1
+[TR] 65388225 0 0
+[TR] 65397400 0 1
+[TR] 65398168 0 0
+[TR] 65407400 0 1
+[TR] 65408225 0 0
+[TR] 65417401 0 1
+[TR] 65418062 0 0
+[TR] 65427401 0 1
+[TR] 65428126 0 0
+[TR] 65431460 2 1
+[TR] 65431855 2 0
+[TR] 65437402 0 1
+[TR] 65438131 0 0
+[TR] 65447403 0 1
+[TR] 65448167 0 0
+[TR] 65457403 0 1
+[TR] 65458143 0 0
+[TR] 65467404 0 1
+[TR] 65468218 0 0
+[TR] 65477404 0 1
+[TR] 65478178 0 0
+[TR] 65481460 2 1
+[TR] 65481855 2 0
+[TR] 65487405 0 1
+[TR] 65488231 0 0
+[TR] 65497405 0 1
+[TR] 65498165 0 0
+[TR] 65507406 0 1
+[TR] 65508236 0 0
+[TR] 65512432 3 1
+[TR] 65517383 0 1
+[TR] 65517579 0 0
+[TR] 65517589 1 1
+[TR] 65518702 3 0
+[TR] 65527407 0 1
+[TR] 65528256 0 0
+[TR] 65528757 1 0
+[TR] 65531460 2 1
+[TR] 65531856 2 0
+[TR] 65537408 0 1
+[TR] 65538181 0 0
+[TR] 65547408 0 1
+[TR] 65548231 0 0
+[TR] 65557409 0 1
+[TR] 65558179 0 0
+[TR] 65567409 0 1
+[TR] 65568143 0 0
+[TR] 65577410 0 1
+[TR] 65578081 0 0
+[TR] 65581460 2 1
+[TR] 65581855 2 0
+[TR] 65587410 0 1
+[TR] 65588213 0 0
+[TR] 65597410 0 1
+[TR] 65598136 0 0
+[TR] 65607410 0 1
+[TR] 65608217 0 0
+[TR] 65617410 0 1
+[TR] 65618170 0 0
+[TR] 65627410 0 1
+[TR] 65628239 0 0
+[TR] 65631460 2 1
+[TR] 65631855 2 0
+[TR] 65637410 0 1
+[TR] 65638167 0 0
+[TR] 65647410 0 1
+[TR] 65648243 0 0
+[TR] 65657409 0 1
+[TR] 65658182 0 0
+[TR] 65667406 0 1
+[TR] 65668259 0 0
+[TR] 65677407 0 1
+[TR] 65678190 0 0
+[TR] 65681460 2 1
+[TR] 65681855 2 0
+[TR] 65687407 0 1
+[TR] 65688268 0 0
+[TR] 65697408 0 1
+[TR] 65698190 0 0
+[TR] 65707408 0 1
+[TR] 65708263 0 0
+[TR] 65717409 0 1
+[TR] 65718103 0 0
+[TR] 65727412 0 1
+[TR] 65728250 0 0
+[TR] 65731460 2 1
+[TR] 65731855 2 0
+[TR] 65737413 0 1
+[TR] 65738189 0 0
+[TR] 65747415 0 1
+[TR] 65748240 0 0
+[TR] 65757416 0 1
+[TR] 65758212 0 0
+[TR] 65767416 0 1
+[TR] 65768130 0 0
+[TR] 65777416 0 1
+[TR] 65778229 0 0
+[TR] 65781460 2 1
+[TR] 65781855 2 0
+[TR] 65787417 0 1
+[TR] 65788279 0 0
+[TR] 65797418 0 1
+[TR] 65798215 0 0
+[TR] 65807419 0 1
+[TR] 65808295 0 0
+[TR] 65817417 0 1
+[TR] 65818216 0 0
+[TR] 65827418 0 1
+[TR] 65828290 0 0
+[TR] 65831460 2 1
+[TR] 65831855 2 0
+[TR] 65837419 0 1
+[TR] 65838216 0 0
+[TR] 65847420 0 1
+[TR] 65848292 0 0
+[TR] 65857427 0 1
+[TR] 65858145 0 0
+[TR] 65867427 0 1
+[TR] 65868210 0 0
+[TR] 65877426 0 1
+[TR] 65878217 0 0
+[TR] 65881460 2 1
+[TR] 65881855 2 0
+[TR] 65887427 0 1
+[TR] 65888267 0 0
+[TR] 65897426 0 1
+[TR] 65898204 0 0
+[TR] 65907427 0 1
+[TR] 65908282 0 0
+[TR] 65917427 0 1
+[TR] 65918238 0 0
+[TR] 65927427 0 1
+[TR] 65928302 0 0
+[TR] 65931460 2 1
+[TR] 65931855 2 0
+[TR] 65937427 0 1
+[TR] 65938238 0 0
+[TR] 65947427 0 1
+[TR] 65948311 0 0
+[TR] 65957427 0 1
+[TR] 65958249 0 0
+[TR] 65967427 0 1
+[TR] 65968286 0 0
+[TR] 65977427 0 1
+[TR] 65978251 0 0
+[TR] 65981460 2 1
+[TR] 65981855 2 0
+[TR] 65987427 0 1
+[TR] 65988301 0 0
+[TR] 65997427 0 1
+[TR] 65998242 0 0
+[TR] 66007427 0 1
+[TR] 66008205 0 0
+[TR] 66017421 0 1
+[TR] 66017996 0 0
+[TR] 66027427 0 1
+[TR] 66028270 0 0
+[TR] 66031460 2 1
+[TR] 66031855 2 0
+[TR] 66037427 0 1
+[TR] 66038202 0 0
+[TR] 66047427 0 1
+[TR] 66048280 0 0
+[TR] 66057427 0 1
+[TR] 66058242 0 0
+[TR] 66067427 0 1
+[TR] 66068303 0 0
+[TR] 66077427 0 1
+[TR] 66078240 0 0
+[TR] 66081460 2 1
+[TR] 66081855 2 0
+[TR] 66087427 0 1
+[TR] 66088303 0 0
+[TR] 66097427 0 1
+[TR] 66098250 0 0
+[TR] 66107427 0 1
+[TR] 66108303 0 0
+[TR] 66117427 0 1
+[TR] 66118239 0 0
+[TR] 66127427 0 1
+[TR] 66128315 0 0
+[TR] 66131460 2 1
+[TR] 66131855 2 0
+[TR] 66137427 0 1
+[TR] 66138244 0 0
+[TR] 66147427 0 1
+[TR] 66148203 0 0
+[TR] 66157427 0 1
+[TR] 66158146 0 0
+[TR] 66167427 0 1
+[TR] 66168279 0 0
+[TR] 66177426 0 1
+[TR] 66178205 0 0
+[TR] 66181460 2 1
+[TR] 66181855 2 0
+[TR] 66187426 0 1
+[TR] 66188265 0 0
+[TR] 66197426 0 1
+[TR] 66198216 0 0
+[TR] 66207426 0 1
+[TR] 66208308 0 0
+[TR] 66217426 0 1
+[TR] 66218236 0 0
+[TR] 66227426 0 1
+[TR] 66228302 0 0
+[TR] 66231460 2 1
+[TR] 66231855 2 0
+[TR] 66237427 0 1
+[TR] 66238235 0 0
+[TR] 66247426 0 1
+[TR] 66248313 0 0
+[TR] 66257428 0 1
+[TR] 66258241 0 0
+[TR] 66267423 0 1
+[TR] 66268157 0 0
+[TR] 66277431 0 1
+[TR] 66278242 0 0
+[TR] 66281460 2 1
+[TR] 66281855 2 0
+[TR] 66287432 0 1
+[TR] 66288315 0 0
+[TR] 66297433 0 1
+[TR] 66298152 0 0
+[TR] 66307434 0 1
+[TR] 66308224 0 0
+[TR] 66317435 0 1
+[TR] 66318226 0 0
+[TR] 66327435 0 1
+[TR] 66328278 0 0
+[TR] 66331460 2 1
+[TR] 66331855 2 0
+[TR] 66337434 0 1
+[TR] 66338228 0 0
+[TR] 66347434 0 1
+[TR] 66348295 0 0
+[TR] 66357433 0 1
+[TR] 66358247 0 0
+[TR] 66367433 0 1
+[TR] 66368292 0 0
+[TR] 66377433 0 1
+[TR] 66378243 0 0
+[TR] 66381460 2 1
+[TR] 66381855 2 0
+[TR] 66387432 0 1
+[TR] 66388320 0 0
+[TR] 66397432 0 1
+[TR] 66398241 0 0
+[TR] 66407431 0 1
+[TR] 66408309 0 0
+[TR] 66417432 0 1
+[TR] 66418258 0 0
+[TR] 66427432 0 1
+[TR] 66428293 0 0
+[TR] 66431460 2 1
+[TR] 66431855 2 0
+[TR] 66437432 0 1
+[TR] 66438253 0 0
+[TR] 66447433 0 1
+[TR] 66448221 0 0
+[TR] 66457433 0 1
+[TR] 66458152 0 0
+[TR] 66467433 0 1
+[TR] 66468286 0 0
+[TR] 66477434 0 1
+[TR] 66478211 0 0
+[TR] 66481460 2 1
+[TR] 66481855 2 0
+[TR] 66487434 0 1
+[TR] 66488293 0 0
+[TR] 66497435 0 1
+[TR] 66498250 0 0
+[TR] 66507435 0 1
+[TR] 66508298 0 0
+[TR] 66517430 0 1
+[TR] 66518106 0 0
+[TR] 66527436 0 1
+[TR] 66528314 0 0
+[TR] 66531460 2 1
+[TR] 66531855 2 0
+[TR] 66537436 0 1
+[TR] 66538262 0 0
+[TR] 66547436 0 1
+[TR] 66548315 0 0
+[TR] 66557436 0 1
+[TR] 66558260 0 0
+[TR] 66567436 0 1
+[TR] 66568313 0 0
+[TR] 66577436 0 1
+[TR] 66578258 0 0
+[TR] 66581460 2 1
+[TR] 66581855 2 0
+[TR] 66587436 0 1
+[TR] 66588224 0 0
+[TR] 66597436 0 1
+[TR] 66598156 0 0
+[TR] 66607436 0 1
+[TR] 66608291 0 0
+[TR] 66617436 0 1
+[TR] 66618214 0 0
+[TR] 66627436 0 1
+[TR] 66628279 0 0
+[TR] 66631460 2 1
+[TR] 66631855 2 0
+[TR] 66637436 0 1
+[TR] 66638225 0 0
+[TR] 66647436 0 1
+[TR] 66648312 0 0
+[TR] 66657436 0 1
+[TR] 66658252 0 0
+[TR] 66667436 0 1
+[TR] 66668308 0 0
+[TR] 66677436 0 1
+[TR] 66678264 0 0
+[TR] 66681460 2 1
+[TR] 66681855 2 0
+[TR] 66687436 0 1
+[TR] 66688325 0 0
+[TR] 66697437 0 1
+[TR] 66698253 0 0
+[TR] 66707437 0 1
+[TR] 66708316 0 0
+[TR] 66717437 0 1
+[TR] 66718253 0 0
+[TR] 66727438 0 1
+[TR] 66728309 0 0
+[TR] 66731460 2 1
+[TR] 66731855 2 0
+[TR] 66737438 0 1
+[TR] 66738159 0 0
+[TR] 66747447 0 1
+[TR] 66748237 0 0
+[TR] 66757447 0 1
+[TR] 66758238 0 0
+[TR] 66767440 0 1
+[TR] 66768168 0 0
+[TR] 66777447 0 1
+[TR] 66778239 0 0
+[TR] 66781460 2 1
+[TR] 66781855 2 0
+[TR] 66787447 0 1
+[TR] 66788327 0 0
+[TR] 66797447 0 1
+[TR] 66798262 0 0
+[TR] 66807447 0 1
+[TR] 66808329 0 0
+[TR] 66817447 0 1
+[TR] 66818262 0 0
+[TR] 66827447 0 1
+[TR] 66828340 0 0
+[TR] 66831460 2 1
+[TR] 66831855 2 0
+[TR] 66837447 0 1
+[TR] 66838265 0 0
+[TR] 66847447 0 1
+[TR] 66848311 0 0
+[TR] 66857447 0 1
+[TR] 66858276 0 0
+[TR] 66867447 0 1
+[TR] 66868319 0 0
+[TR] 66877447 0 1
+[TR] 66878269 0 0
+[TR] 66881460 2 1
+[TR] 66881855 2 0
+[TR] 66887447 0 1
+[TR] 66888236 0 0
+[TR] 66897447 0 1
+[TR] 66898240 0 0
+[TR] 66907447 0 1
+[TR] 66908288 0 0
+[TR] 66917447 0 1
+[TR] 66918226 0 0
+[TR] 66927448 0 1
+[TR] 66928308 0 0
+[TR] 66931460 2 1
+[TR] 66931855 2 0
+[TR] 66937448 0 1
+[TR] 66938262 0 0
+[TR] 66947448 0 1
+[TR] 66948320 0 0
+[TR] 66957478 0 1
+[TR] 66958272 0 0
+[TR] 66967465 0 1
+[TR] 66968318 0 0
+[TR] 66977465 0 1
+[TR] 66978269 0 0
+[TR] 66981460 2 1
+[TR] 66981855 2 0
+[TR] 66987466 0 1
+[TR] 66988327 0 0
+[TR] 66997467 0 1
+[TR] 66998270 0 0
+[TR] 67007467 0 1
+[TR] 67008326 0 0
+[TR] 67017449 0 1
+[TR] 67018143 0 0
+[TR] 67027469 0 1
+[TR] 67028238 0 0
+[TR] end
+[TEL] seq=6 rms=0.00487 peak=0.0124 crest=2.539 f_hz=6.8336 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25781 us
+[TEL] seq=7 rms=0.00462 peak=0.0106 crest=2.297 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28303 us
+[TEL] seq=8 rms=0.00532 peak=0.0116 crest=2.180 f_hz=6.8399 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27347 us
+[TEL] seq=9 rms=0.00491 peak=0.0135 crest=2.751 f_hz=6.8352 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25903 us
+[TEL] seq=10 rms=0.00506 peak=0.0146 crest=2.878 f_hz=6.8488 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28940 us
+[STATS] uptime=120s jitter n=11852 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28235 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=181984 | mqtt=1
+[TEL] seq=11 rms=0.00471 peak=0.0115 crest=2.434 f_hz=6.8269 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26964 us
+[TEL] seq=12 rms=0.00489 peak=0.0124 crest=2.528 f_hz=6.8332 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25932 us
+[TEL] seq=13 rms=0.00502 peak=0.0129 crest=2.577 f_hz=6.8445 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25685 us
+[TEL] seq=14 rms=0.00486 peak=0.0135 crest=2.769 f_hz=6.8354 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28816 us
+[TEL] seq=15 rms=0.00466 peak=0.0142 crest=3.057 f_hz=6.8488 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30297 us
+[TEL] seq=16 rms=0.00475 peak=0.0119 crest=2.502 f_hz=6.8271 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26179 us
+[STATS] uptime=180s jitter n=17856 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30217 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=17 rms=0.00479 peak=0.0107 crest=2.224 f_hz=6.8392 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28360 us
+[TEL] seq=18 rms=0.00513 peak=0.0132 crest=2.583 f_hz=6.8375 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25067 us
+[TEL] seq=19 rms=0.00473 peak=0.0123 crest=2.595 f_hz=6.8519 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28181 us
+[TEL] seq=20 rms=0.00493 peak=0.0120 crest=2.427 f_hz=6.8445 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29985 us
+[TEL] seq=21 rms=0.00489 peak=0.0131 crest=2.672 f_hz=6.8410 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28999 us
+[TEL] seq=22 rms=0.00484 peak=0.0132 crest=2.726 f_hz=6.8393 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30026 us
+[STATS] uptime=240s jitter n=23860 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30285 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=23 rms=0.00485 peak=0.0118 crest=2.427 f_hz=6.8339 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25811 us
+[TEL] seq=24 rms=0.00475 peak=0.0109 crest=2.301 f_hz=6.8278 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26518 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=25 rms=0.00498 peak=0.0125 crest=2.517 f_hz=6.8444 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=17516 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=26 rms=0.00490 peak=0.0123 crest=2.498 f_hz=6.8379 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27760 us
+[TEL] seq=27 rms=0.00479 peak=0.0126 crest=2.624 f_hz=6.8361 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28659 us
+[TEL] seq=28 rms=0.00460 peak=0.0126 crest=2.751 f_hz=6.8450 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27116 us
+[STATS] uptime=300s jitter n=29864 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27116 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=29 rms=0.00501 peak=0.0131 crest=2.614 f_hz=6.8378 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25970 us
+[TEL] seq=30 rms=0.00476 peak=0.0120 crest=2.527 f_hz=6.8394 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28530 us
+[TEL] seq=31 rms=0.00478 peak=0.0118 crest=2.476 f_hz=6.8388 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28449 us
+[TEL] seq=32 rms=0.00494 peak=0.0118 crest=2.391 f_hz=6.8484 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30241 us
+[TEL] seq=33 rms=0.00483 peak=0.0126 crest=2.599 f_hz=6.8435 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27236 us
+[TEL] seq=34 rms=0.00477 peak=0.0125 crest=2.622 f_hz=6.8435 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28461 us
+[STATS] uptime=360s jitter n=35868 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28461 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=180388 | mqtt=1
+[TEL] seq=35 rms=0.00471 peak=0.0123 crest=2.608 f_hz=6.8235 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26653 us
+[TEL] seq=36 rms=0.00465 peak=0.0125 crest=2.687 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28444 us
+[TEL] seq=37 rms=0.00471 peak=0.0119 crest=2.527 f_hz=6.8323 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28254 us
+[TEL] seq=38 rms=0.00487 peak=0.0117 crest=2.403 f_hz=6.8306 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27529 us
+[TEL] seq=39 rms=0.00499 peak=0.0121 crest=2.426 f_hz=6.8392 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29095 us
+[STATS] uptime=420s jitter n=41868 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28459 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182024 | mqtt=1
+[TEL] seq=40 rms=0.00501 peak=0.0125 crest=2.486 f_hz=6.8239 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26513 us
+[TEL] seq=41 rms=0.00500 peak=0.0139 crest=2.791 f_hz=6.8282 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28239 us
+[TEL] seq=42 rms=0.00490 peak=0.0123 crest=2.513 f_hz=6.8329 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18375 us
+MQTT connect failed host=broker.emqx.io lastError=-5 returnCode=6
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=43 rms=0.00487 peak=0.0124 crest=2.553 f_hz=6.8468 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=38 infer=27234 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=44 rms=0.00445 peak=0.0110 crest=2.482 f_hz=6.8415 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30559 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=45 rms=0.00492 peak=0.0115 crest=2.343 f_hz=6.8378 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28153 us
+[STATS] uptime=480s jitter n=47872 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27339 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3288 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=46 rms=0.00492 peak=0.0110 crest=2.246 f_hz=6.8359 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28225 us
+[TEL] seq=47 rms=0.00494 peak=0.0134 crest=2.719 f_hz=6.8371 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29000 us
+[TEL] seq=48 rms=0.00460 peak=0.0106 crest=2.299 f_hz=6.8440 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26662 us
+[TEL] seq=49 rms=0.00469 peak=0.0120 crest=2.565 f_hz=6.8360 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27717 us
+[TEL] seq=50 rms=0.00462 peak=0.0123 crest=2.662 f_hz=6.8495 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25272 us
+[TEL] seq=51 rms=0.00486 peak=0.0130 crest=2.667 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28357 us
+[STATS] uptime=540s jitter n=53876 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28189 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=52 rms=0.00468 peak=0.0105 crest=2.237 f_hz=6.8336 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26881 us
+[TEL] seq=53 rms=0.00477 peak=0.0128 crest=2.690 f_hz=6.8458 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28131 us
+[TEL] seq=54 rms=0.00469 peak=0.0119 crest=2.536 f_hz=6.8308 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28519 us
+[TEL] seq=55 rms=0.00480 peak=0.0115 crest=2.400 f_hz=6.8372 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28249 us
+[TEL] seq=56 rms=0.00456 peak=0.0121 crest=2.660 f_hz=6.8344 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28544 us
+[TEL] seq=57 rms=0.00509 peak=0.0132 crest=2.602 f_hz=6.8427 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28342 us
+[STATS] uptime=600s jitter n=59880 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30056 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=58 rms=0.00498 peak=0.0116 crest=2.327 f_hz=6.8306 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28526 us
+[TEL] seq=59 rms=0.00449 peak=0.0107 crest=2.393 f_hz=6.8376 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28433 us
+[TEL] seq=60 rms=0.00469 peak=0.0106 crest=2.264 f_hz=6.8397 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28297 us
+[TEL] seq=61 rms=0.00480 peak=0.0120 crest=2.497 f_hz=6.8375 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28939 us
+[TEL] seq=62 rms=0.00478 peak=0.0139 crest=2.906 f_hz=6.8396 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28550 us
+[TEL] seq=63 rms=0.00489 peak=0.0131 crest=2.687 f_hz=6.8446 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28367 us
+[STATS] uptime=660s jitter n=65884 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30219 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=64 rms=0.00502 peak=0.0119 crest=2.366 f_hz=6.8330 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26936 us
+[TEL] seq=65 rms=0.00497 peak=0.0126 crest=2.543 f_hz=6.8569 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27724 us
+[TEL] seq=66 rms=0.00463 peak=0.0118 crest=2.548 f_hz=6.8395 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30198 us
+[TEL] seq=67 rms=0.00485 peak=0.0110 crest=2.263 f_hz=6.8372 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28689 us
+[TEL] seq=68 rms=0.00480 peak=0.0131 crest=2.738 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28422 us
+[TEL] seq=69 rms=0.00475 peak=0.0120 crest=2.530 f_hz=6.8267 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29456 us
+[STATS] uptime=720s jitter n=71888 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=29456 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=70 rms=0.00508 peak=0.0113 crest=2.216 f_hz=6.8279 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=23936 us
+[TEL] seq=71 rms=0.00469 peak=0.0111 crest=2.372 f_hz=6.8474 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28369 us
+[TEL] seq=72 rms=0.00479 peak=0.0130 crest=2.718 f_hz=6.8434 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27803 us
+[TEL] seq=73 rms=0.00476 peak=0.0111 crest=2.341 f_hz=6.8300 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27708 us
+[TEL] seq=74 rms=0.00486 peak=0.0156 crest=3.218 f_hz=6.8370 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27925 us
+[TEL] seq=75 rms=0.00496 peak=0.0156 crest=3.154 f_hz=6.8321 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26813 us
+[STATS] uptime=780s jitter n=77892 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=26813 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=76 rms=0.00495 peak=0.0120 crest=2.431 f_hz=6.8453 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26066 us
+[TEL] seq=77 rms=0.00506 peak=0.0126 crest=2.489 f_hz=6.8489 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27232 us
+[TEL] seq=78 rms=0.00506 peak=0.0127 crest=2.503 f_hz=6.8376 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28470 us
+[TEL] seq=79 rms=0.00480 peak=0.0108 crest=2.240 f_hz=6.8289 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28673 us
+[TEL] seq=80 rms=0.00458 peak=0.0109 crest=2.385 f_hz=6.8532 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26915 us
+[STATS] uptime=840s jitter n=83892 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=27599 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=81 rms=0.00454 peak=0.0106 crest=2.340 f_hz=6.8409 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28453 us
+[TEL] seq=82 rms=0.00497 peak=0.0111 crest=2.239 f_hz=6.8342 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28329 us
+[TEL] seq=83 rms=0.00517 peak=0.0146 crest=2.825 f_hz=6.8357 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26057 us
+[TEL] seq=84 rms=0.00482 peak=0.0124 crest=2.572 f_hz=6.8474 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28346 us
+[TEL] seq=85 rms=0.00475 peak=0.0118 crest=2.484 f_hz=6.8318 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27621 us
+[TEL] seq=86 rms=0.00474 peak=0.0110 crest=2.328 f_hz=6.8525 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29075 us
+[STATS] uptime=900s jitter n=89896 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28255 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3256 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=87 rms=0.00468 peak=0.0120 crest=2.570 f_hz=6.8446 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26764 us
+[TEL] seq=88 rms=0.00467 peak=0.0118 crest=2.518 f_hz=6.8396 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28424 us
+[TEL] seq=89 rms=0.00493 peak=0.0123 crest=2.495 f_hz=6.8381 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30161 us
+[TEL] seq=90 rms=0.00482 peak=0.0111 crest=2.312 f_hz=6.8469 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28576 us
+[TEL] seq=91 rms=0.00482 peak=0.0116 crest=2.409 f_hz=6.8421 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30190 us
+[TEL] seq=92 rms=0.00488 peak=0.0124 crest=2.548 f_hz=6.8299 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27370 us
+[STATS] uptime=960s jitter n=95900 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28512 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=93 rms=0.00496 peak=0.0131 crest=2.646 f_hz=6.8387 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27032 us
+[TEL] seq=94 rms=0.00469 peak=0.0119 crest=2.541 f_hz=6.8407 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28530 us
+[TEL] seq=95 rms=0.00508 peak=0.0127 crest=2.504 f_hz=6.8389 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30131 us
+[TEL] seq=96 rms=0.00498 peak=0.0119 crest=2.394 f_hz=6.8429 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28534 us
+[TEL] seq=97 rms=0.00510 peak=0.0144 crest=2.816 f_hz=6.8348 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27140 us
+[TEL] seq=98 rms=0.00474 peak=0.0105 crest=2.218 f_hz=6.8369 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27588 us
+[STATS] uptime=1020s jitter n=101904 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28408 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=99 rms=0.00478 peak=0.0105 crest=2.195 f_hz=6.8426 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26031 us
+[TEL] seq=100 rms=0.00514 peak=0.0124 crest=2.418 f_hz=6.8393 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27755 us
+[TEL] seq=101 rms=0.00495 peak=0.0133 crest=2.694 f_hz=6.8249 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28858 us
+[TEL] seq=102 rms=0.00498 peak=0.0123 crest=2.470 f_hz=6.8347 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28366 us
+[TEL] seq=103 rms=0.00483 peak=0.0126 crest=2.607 f_hz=6.8353 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28290 us
+[TEL] seq=104 rms=0.00493 peak=0.0115 crest=2.329 f_hz=6.8407 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29933 us
+[STATS] uptime=1080s jitter n=107908 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28453 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=105 rms=0.00489 peak=0.0118 crest=2.406 f_hz=6.8419 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27173 us
+[TEL] seq=106 rms=0.00510 peak=0.0176 crest=3.451 f_hz=6.8437 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28149 us
+[TEL] seq=107 rms=0.00504 peak=0.0161 crest=3.201 f_hz=6.8472 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=22804 us
+[TEL] seq=108 rms=0.00503 peak=0.0119 crest=2.372 f_hz=6.8497 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18205 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=109 rms=0.00473 peak=0.0113 crest=2.398 f_hz=6.8420 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28747 us
+[TEL] seq=110 rms=0.00499 peak=0.0146 crest=2.933 f_hz=6.8487 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=18184 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[STATS] uptime=1140s jitter n=113910 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=18184 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=111 rms=0.00523 peak=0.0130 crest=2.489 f_hz=6.8425 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28641 us
+[TEL] seq=112 rms=0.00492 peak=0.0136 crest=2.763 f_hz=6.8315 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27296 us
+[TEL] seq=113 rms=0.00492 peak=0.0110 crest=2.235 f_hz=6.8367 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28519 us
+[TEL] seq=114 rms=0.00486 peak=0.0107 crest=2.194 f_hz=6.8253 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27192 us
+[TEL] seq=115 rms=0.00510 peak=0.0142 crest=2.775 f_hz=6.8414 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29077 us
+[TEL] seq=116 rms=0.00450 peak=0.0114 crest=2.542 f_hz=6.8455 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28307 us
+[STATS] uptime=1200s jitter n=119911 mean=10000.5 min=4236 max=16038 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=28307 max=133384 us | alarm latency=0 us | stack free acq=2968 proc=3224 comm=2508 env=2140 B | heap=182008 | mqtt=1
+[TEL] seq=117 rms=0.00481 peak=0.0144 crest=2.988 f_hz=6.8310 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27296 us
+[TEL] seq=118 rms=0.00474 peak=0.0107 crest=2.262 f_hz=6.8413 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28933 us
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001 status_ok=1 sub_ok=1
+[TEL] seq=119 rms=0.00474 peak=0.0116 crest=2.455 f_hz=6.8405 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28532 us

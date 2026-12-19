@@ -1,15 +1,23 @@
-PASS v1_reproducible (v1 regenerated identical)
-PASS v2_reproducible (v2 + sequences regenerated identical)
+PASS v1_reproducible (v1 regenerated within rtol 1e-09)
+FAIL v2_reproducible: regenerated v2 differs
 PASS schema_v1_v2 (both files match their schema; same 18 columns)
 PASS loader_rejects_corruption (4 corruptions rejected)
 PASS leakage_v1 (splits disjoint, gaps >= 2 d, no extrapolation, inputs clean)
 PASS leakage_v2 (same checks; sequence metadata not an input)
 PASS v2_stratification (min fault rows/type/split = 18; episodes per type: train 12, val 3, test 3)
 PASS v2_decoupling_effective (Danger crack_mm: normal 0.70 vs no-gauge 0.31 mm; benign opening 0.41 mm)
-PASS class_balance (v1: test state0 86 %; v2: test state0 75 %)
-PASS feature_vectors (SUMMARY: 45 PASS, 0 INFO, 0 FAIL)
+PASS class_balance (v1: test state0 86 %; v2: test state0 75 %; v3: test state0 78 %)
+PASS feature_vectors (SUMMARY: 59 PASS, 0 INFO, 0 FAIL)
 PASS test_vectors_extra_stable (39 vectors regenerated identical)
 PASS edge_test_data_h (60 rows match the CSV, test split only, 3 balanced classes, 6 fault types, budget guard works)
 PASS fog_study_runs (Selected on validation:** `median K=12`; committed results up to date)
+PASS v3_reproducible (v3, v3_last, v3_alpha_pos + sequences regenerated identical; committed schema up to date)
+PASS schema_v3 (3 files match the v3 schema; 20 columns = telemetry fields + v2 labels)
+PASS v3_rows_are_telemetries (11038 rows validated by validate_contract.py; 10.24 s spacing; flags follow firmware.ino)
+PASS leakage_v3 (3 files: splits disjoint, gaps >= 2 d, temperature within 0.5 degC of train, inputs clean)
+PASS v3_stratification (min fault rows/type/split = 18; episodes per type: train 12, val 3, test 3; rows per split 34560/8640/8640)
+PASS v3_variants (f_hz error std: last window 0.535 -> 4-spectra average 0.118 Hz; alpha_pos slopes > 0; same design)
+PASS test_vectors_telemetry_stable (14 contract v3 telemetry vectors regenerated identical)
+PASS fog_study_v3_runs (v3: trimmed K=12; v3_last: trimmed K=24; v3_alpha_pos: trimmed K=12; committed results up to date)
 
-13/13 tests passed
+20/21 tests passed; FAILED: ['v2_reproducible']

@@ -9,6 +9,7 @@ Run from the repo root. **Windows:** use Git Bash for `.sh` files, and `.venv\Sc
 | `run_it8_host.sh [0\|1] [float\|double]` | IT-8 desktop: `edge/features_edge.h` vs `features.py`, per vector file (P4). g++ or Docker `gcc:14` | 44 PASS + 1 INFO [M] |
 | `run_edge_logic_host.sh` | Edge logic (`edge_logic.h`) host test + IT-1 on its messages | 33 PASS [M] |
 | `test_fog_engine.py` | Fog decision unit test | 10/10 [M] |
+| `test_fog_model_pipeline.py` | Jalon 3 D3/D8: same features in training and in the Fog (parity with `fog_engine.py`), causality, `fog_dataset` splits, model format, `retrain.py` versioning and refusal. Needs `04_Donnees/dataset_v3.csv` | 18/18 [M-syn] (14 Dec) |
 | `make_env.sh [--force]` | `.env` + broker `passwd` (random, git-ignored) | — |
 | `test_broker_acl.sh` | IT-6 on the Docker broker | 6/6 [M] |
 | `test_e2e_local.sh` | Emulated Edge → broker → Fog → viewer, + IT-1 | 7/7 [M] |

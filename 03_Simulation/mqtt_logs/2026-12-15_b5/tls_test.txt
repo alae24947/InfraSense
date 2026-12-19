@@ -1,0 +1,13 @@
+== 1. plain MQTT on the TLS port (must fail)
+Error: Protocol error
+== 2. TLS + wrong password (must be refused)
+Connection error: Connection Refused: not authorised
+== 3. TLS + good login: viewer21 subscribes, edge21 publishes
+m2i2a/equipe21/building1/status tls-test
+== 4. ACL: viewer21 must NOT be able to write
+Client (null) received CONNACK (0)
+Client null sending PUBLISH (d0, q0, r0, m1, 'm2i2a/equipe21/building1/status', ... (4 bytes))
+Client null sending DISCONNECT
+== 4b. ACL: fog21 listens, viewer21 tries to write (no 'hack' must appear), edge21 writes telemetry (must appear)
+m2i2a/equipe21/building1/telemetry ok-by-edge
+Timed out
