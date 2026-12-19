@@ -7,7 +7,7 @@ ENV="$SRC/.env"; CONF="$SRC/fog/mqtt/config"
 if [ -f "$ENV" ] && [ "${1:-}" != "--force" ]; then echo ".env exists (use --force to regenerate)"; else
   pw() { LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 24; }
   sed -e "s/^EDGE_PASSWORD=.*/EDGE_PASSWORD=$(pw)/" -e "s/^FOG_PASSWORD=.*/FOG_PASSWORD=$(pw)/" \
-      -e "s/^VIEWER_PASSWORD=.*/VIEWER_PASSWORD=$(pw)/" "$SRC/.env.example" > "$ENV"
+      -e "s/^VIEWER_PASSWORD=.*/VIEWER_PASSWORD=$(pw)/" -e "s/^CLOUD_API_KEY=.*/CLOUD_API_KEY=$(pw)/" "$SRC/.env.example" > "$ENV"
   echo "wrote $ENV"
 fi
 set -a; . "$ENV"; set +a
@@ -18,4 +18,5 @@ run sh -c "touch /mosquitto/config/passwd && chmod 0700 /mosquitto/config/passwd
   mosquitto_passwd -b /mosquitto/config/passwd '$EDGE_USER' '$EDGE_PASSWORD' && \
   mosquitto_passwd -b /mosquitto/config/passwd '$FOG_USER' '$FOG_PASSWORD' && \
   mosquitto_passwd -b /mosquitto/config/passwd '$VIEWER_USER' '$VIEWER_PASSWORD'"
+run sh -c "chown mosquitto:mosquitto /mosquitto/config/passwd && chmod 0640 /mosquitto/config/passwd"
 echo "wrote $CONF/passwd ($(wc -l < "$CONF/passwd") users, hashed)"

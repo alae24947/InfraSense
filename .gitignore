@@ -43,17 +43,6 @@ readme_alae_tasks.md
 /Modeles_a_completer_Equipe_Solution_Comparatif_AIoT_M2_I2A.docx
 desktop.ini
 
-<<<<<<< HEAD
-.env
-02_Code_Source/cloud/api/models/*.joblib
-# Kaouther: local environment and broker secrets
-venv/
-.venv/
-.vscode/
-**/passwd
-# Local scratch files
-tmp/
-=======
 # Fog local database
 *.sqlite
 
@@ -64,4 +53,7 @@ tmp/
 
 # Internal team working notes: kept locally, never pushed
 /between_us_readme.md
->>>>>>> origin/main
+
+# TLS keys (B5)
+02_Code_Source/fog/mqtt/config/certs/
+02_Code_Source/cloud/models/
