@@ -75,6 +75,9 @@ def f_from_magnitude(mag, params=None):
     fs, n = p["sampling_rate_hz"], p["window_samples"]
     lo, hi = p["fft_band_hz"]
     freqs = np.fft.rfftfreq(n, 1.0 / fs)
+    # B3/P6: if the DOMINANT peak of the whole spectrum is outside [lo,hi], f_hz is invalid (0).
+    if not (lo <= freqs[int(np.argmax(mag))] <= hi):
+        return 0.0
     band = np.where((freqs >= lo) & (freqs <= hi))[0]
     k = int(band[np.argmax(mag[band])])
     a, b, c = mag[k - 1], mag[k], mag[k + 1]

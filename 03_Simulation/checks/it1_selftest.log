@@ -5,6 +5,7 @@ PASS example status_offline accepted
 PASS example status_online accepted
 PASS example telemetry accepted
 PASS degenerate telemetry accepted
+PASS out-of-band telemetry (f_hz 0, bit7) accepted
 PASS mutant 'telemetry missing f_hz' rejected (<root>: 'f_hz' is a required property)
 PASS mutant 'telemetry extra field' rejected (<root>: Additional properties are not allowed ('pwd' was unexpected))
 PASS mutant 'telemetry wrong schema' rejected (schema: 1 was expected)
@@ -12,6 +13,7 @@ PASS mutant 'telemetry bad bldg' rejected (bldg: 'b1' is not one of ['building1'
 PASS mutant 'telemetry negative rms' rejected (rms_g: -0.1 is less than the minimum of 0)
 PASS mutant 'telemetry crest inconsistent' rejected (crest 3.0 != peak/rms 1.440802)
 PASS mutant 'telemetry f_hz out of band' rejected (f_hz 30.0 outside band [1, 20] (+-0.2))
+PASS mutant 'telemetry f_hz 0 without bit 7' rejected (f_hz 0 requires flag bit 7 (frequency peak outside band))
 PASS mutant 'telemetry degenerate with f_hz' rejected (degenerate window must have crest = 0 and f_hz = 0)
 PASS mutant 'telemetry sim without bit 5' rejected (sim block present iff flag bit 5 (synthetic) is set)
 PASS mutant 'telemetry null t_c without bit 1' rejected (t_c/rh null iff flag bit 1 (DHT22 error))
@@ -27,4 +29,4 @@ PASS mutant 'cmd_model shock_g too low' rejected (params/shock_g: 0.0 is less th
 PASS mutant 'fog_state bad state' rejected (state: 3 is not one of [0, 1, 2])
 PASS topic parsing
 
-SELF-TEST: 28 checks, all PASS
+SELF-TEST: 30 checks, all PASS

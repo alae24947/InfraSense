@@ -110,10 +110,10 @@
       "unit": "Hz",
       "observed_range": [
         0.0,
-        20.0688
+        20.0032
       ],
       "role": "model input (edge feature 4)",
-      "description": "dominant frequency, Hann + log-parabola on bins 3..51; 0 if rms_g < 1e-6; can exceed 20 Hz slightly on spike/noise windows (no clamping, contract)"
+      "description": "dominant frequency, Hann + log-parabola on bins 3..51; 0 if rms_g < 1e-6 or dominant peak outside 1-20 Hz (B3/P6, bit7); can exceed 20 Hz slightly on spike/noise windows before P6 rule (none after)"
     },
     {
       "name": "f_healthy_hz",

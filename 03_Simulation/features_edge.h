@@ -36,6 +36,9 @@
 #ifndef FEAT_USE_DOUBLE
 #define FEAT_USE_DOUBLE 0
 #endif
+#ifndef FEAT_FLAG_PEAK_OOR
+#define FEAT_FLAG_PEAK_OOR (1u << 7)   // [A] dominant peak outside [1,20] Hz: f_hz = 0 (B3/P6)
+#endif
 
 #if FEAT_USE_DOUBLE
 typedef double feat_real_t;
@@ -48,6 +51,7 @@ struct EdgeFeatures {
   float peak_g;
   float crest;
   float f_hz;
+  uint8_t flags;   // FEAT_FLAG_PEAK_OOR when the dominant peak is outside [1,20] Hz
 };
 
 namespace feat_detail {
@@ -107,6 +111,12 @@ inline void fft(feat_real_t* re, feat_real_t* im, const feat_real_t* cosT, const
 // Peak search in [lo, hi] Hz + parabola through the log of the 3 magnitudes around the peak (rule 5).
 inline float peak_f_hz(const double* mag) {
   const double df = FEAT_FS_HZ / FEAT_N;
+  // P6 (B3): if the DOMINANT peak of the whole spectrum is outside [1,20] Hz, the frequency is invalid.
+  int kg = 0;
+  for (int i = 1; i <= FEAT_N / 2; i++) if (mag[i] > mag[kg]) kg = i;
+  const double fg = kg * df;
+  if (fg < FEAT_BAND_LO_HZ || fg > FEAT_BAND_HI_HZ) return 0.0f;
+
   int k_lo = (int)ceil(FEAT_BAND_LO_HZ / df - 1e-9);
   int k_hi = (int)floor(FEAT_BAND_HI_HZ / df + 1e-9);
   if (k_lo < 1) k_lo = 1;
@@ -155,7 +165,7 @@ inline float spectrum_f_hz(const SpectrumAcc& a) {
 inline EdgeFeatures compute_features(const float* x, SpectrumAcc* acc = nullptr) {
   using namespace feat_detail;
   Workspace& w = ws();
-  EdgeFeatures out = {0, 0, 0, 0};
+  EdgeFeatures out = {0, 0, 0, 0, 0};
 
   double mean = 0;
   for (int i = 0; i < FEAT_N; i++) mean += x[i];
@@ -182,5 +192,6 @@ inline EdgeFeatures compute_features(const float* x, SpectrumAcc* acc = nullptr)
     acc->n++;
   }
   out.f_hz = peak_f_hz(w.mag);
+  if (out.f_hz == 0.0f) out.flags |= FEAT_FLAG_PEAK_OOR;
   return out;
 }

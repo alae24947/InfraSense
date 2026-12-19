@@ -8,5 +8,6 @@ PASS Fog model pipeline (D3, D8)
 PASS Fog engine with model (D4)
 PASS Retraining criterion (D8)
 PASS Edge model header (B2)
+PASS Edge replay model vs test_data (D2)
 PASS 03_Simulation in sync with edge
-ALL CHECKS: 10 PASS, 1 FAIL (2026-12-14T22:04:04Z)
+ALL CHECKS: 10 PASS, 0 FAIL (2026-12-18T20:53:00Z)

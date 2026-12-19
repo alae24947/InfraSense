@@ -49,8 +49,11 @@ def telemetry_stream(n, d_from=0.0, d_to=0.0, t_c=20.0, shock_at=(), seed=1, nod
         shock = 0.3 if i in shock_at else 0.0
         x = window(rng, T, d, rng.uniform(0, 2 * np.pi), shock, N_WIN)
         f = F.telemetry_features(x)                          # contract v3: last-window rms/peak/crest, averaged f_hz
-        any_shock = any(F.features(x[j * N:(j + 1) * N])["peak_g"] >= 0.05 for j in range(N_WIN))
-        flags = 32 | (16 if any_shock else 0) | (2 if i in dht_error_at else 0)   # OR over the windows
+        win_f = [F.features(x[j * N:(j + 1) * N]) for j in range(N_WIN)]
+        any_shock = any(w["peak_g"] >= 0.05 for w in win_f)
+        # B3/P6 bit7: OR over windows (f_hz = 0 non-degenerate), or averaged f_hz = 0 non-degenerate
+        peak_oor = (f["f_hz"] == 0.0 and f["crest"] != 0.0) or any(w["crest"] != 0.0 and w["f_hz"] == 0.0 for w in win_f)
+        flags = 32 | (16 if any_shock else 0) | (2 if i in dht_error_at else 0) | (128 if peak_oor else 0)   # OR over the windows
         crest = round(f["crest"], 6)
         yield {"schema": 1, "node": node, "bldg": bldg, "seq": i, "ts_ms": int(time.time() * 1000), "fw": FW,
                "rms_g": float(f"{f['rms_g']:.7g}"), "peak_g": float(f"{f['peak_g']:.7g}"), "crest": crest,
