@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/alert.schema.json",
+  "title": "Alert (topic m2i2a/equipe21/<bldg>/alert, QoS 1, not retained)",
+  "description": "Sent immediately when the Edge raises a local alarm (shock rule or crack jump).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "node", "bldg", "seq", "ts_ms", "type", "value", "threshold", "flags"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "node": {"$ref": "common.schema.json#/$defs/node"},
+    "bldg": {"$ref": "common.schema.json#/$defs/bldg"},
+    "seq": {"$ref": "common.schema.json#/$defs/seq"},
+    "ts_ms": {"$ref": "common.schema.json#/$defs/ts_ms"},
+    "type": {"enum": ["shock", "crack_jump", "test"]},
+    "value": {"type": "number", "description": "peak_g for shock, crack jump in mm for crack_jump"},
+    "threshold": {"type": "number", "minimum": 0},
+    "latency_us": {"type": "integer", "minimum": 0, "description": "window ready -> buzzer on, Edge clock [I]"},
+    "flags": {"$ref": "common.schema.json#/$defs/flags"}
+  }
+}

@@ -1,0 +1,8 @@
+# VS Code Wokwi extension (option D). Build first: pio run -e local   (or -e public)
+[wokwi]
+version = 1
+firmware = '.pio/build/public/firmware.bin'
+elf = '.pio/build/public/firmware.elf'
+# Option D only (private gateway, lets the simulated ESP32 reach host.wokwi.internal = this PC):
+# [net]
+# gateway = 'private'

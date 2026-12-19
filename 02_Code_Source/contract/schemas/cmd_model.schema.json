@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/cmd_model.schema.json",
+  "title": "Model/parameter update (topic m2i2a/equipe21/<bldg>/cmd/model, QoS 1, retained; Fog -> Edge)",
+  "description": "Edge applies it only if it validates AND version is newer than the running one (README P20).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "params"],
+  "properties": {
+    "schema": {"$ref": "common.schema.json#/$defs/schema_version"},
+    "version": {"$ref": "common.schema.json#/$defs/version"},
+    "params": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "shock_g": {"type": "number", "minimum": 0.01, "maximum": 2.0},
+        "crack_jump_mm": {"type": "number", "minimum": 0.05, "maximum": 5.0},
+        "telemetry_every_n_windows": {"type": "integer", "minimum": 1, "maximum": 64}
+      }
+    }
+  }
+}

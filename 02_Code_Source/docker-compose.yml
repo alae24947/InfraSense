@@ -19,7 +19,9 @@ services:
       retries: 10
 
   cloud-api:
-    build: ./cloud/api
+    build:
+      context: .
+      dockerfile: cloud/api/Dockerfile
     restart: unless-stopped
     environment:
       CLOUD_API_KEY: ${CLOUD_API_KEY}

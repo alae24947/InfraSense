@@ -17,6 +17,11 @@ Rules (read from params.json):
               find the largest bin between 1 and 20 Hz, then refine with a
               parabola through the LOG of the 3 magnitudes around the peak
   6. degenerate window (rms_g < min_rms_g): crest = 0 and f_hz = 0
+
+Contract v3 (14 Dec 2026), one TELEMETRY = the n_win windows since the previous telemetry (default 4):
+  telemetry_features(x): rms_g, peak_g, crest of the LAST window (rules above);
+  f_hz = peak + log-parabola (rule 5) on the MEAN of the Hann magnitude spectra of the non-degenerate windows;
+  f_hz = 0 if the last window is degenerate. The firmware does the same (features_edge.h SpectrumAcc).
 """
 import json
 from pathlib import Path
@@ -61,6 +66,14 @@ def features(x, params=None):
     crest = peak / rms
 
     mag = np.abs(np.fft.rfft(x * hann(n)))
+    return dict(rms_g=rms, peak_g=peak, crest=crest, f_hz=f_from_magnitude(mag, p))
+
+
+def f_from_magnitude(mag, params=None):
+    """Rule 5 after the FFT: largest bin in the band, then parabola through the log of the 3 magnitudes."""
+    p = params or load_params()
+    fs, n = p["sampling_rate_hz"], p["window_samples"]
+    lo, hi = p["fft_band_hz"]
     freqs = np.fft.rfftfreq(n, 1.0 / fs)
     band = np.where((freqs >= lo) & (freqs <= hi))[0]
     k = int(band[np.argmax(mag[band])])
@@ -71,9 +84,33 @@ def features(x, params=None):
         a, b, c = np.log(a), np.log(b), np.log(c)
         d = a - 2 * b + c
         delta = 0.5 * (a - c) / d if d != 0 else 0.0
-    f_hz = (k + delta) * fs / n
+    return float((k + delta) * fs / n)
 
-    return dict(rms_g=rms, peak_g=peak, crest=crest, f_hz=float(f_hz))
+
+def magnitude(x, params=None):
+    """Hann magnitude spectrum of one window (mean removed), or None if the window is degenerate."""
+    p = params or load_params()
+    n = p["window_samples"]
+    x = np.asarray(x, dtype=float)[:n]
+    x = x - x.mean()
+    if float(np.sqrt(np.mean(x ** 2))) < p["min_rms_g"]:
+        return None
+    return np.abs(np.fft.rfft(x * hann(n)))
+
+
+def telemetry_features(x, params=None):
+    """Contract v3: x = the n_win consecutive windows of one telemetry, concatenated (n_win * 256 samples)."""
+    p = params or load_params()
+    n = p["window_samples"]
+    x = np.asarray(x, dtype=float)
+    if x.size < n or x.size % n:
+        raise ValueError(f"telemetry needs a multiple of {n} samples, got {x.size}")
+    wins = x.reshape(-1, n)
+    last = features(wins[-1], p)
+    if last["crest"] == 0.0:                                    # degenerate last window: f_hz = 0
+        return last
+    mags = [m for m in (magnitude(w, p) for w in wins) if m is not None]
+    return {**last, "f_hz": f_from_magnitude(np.mean(mags, axis=0), p)}
 
 
 if __name__ == "__main__":

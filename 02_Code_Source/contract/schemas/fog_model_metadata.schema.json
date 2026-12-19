@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://infrasense.team21/contract/fog_model_metadata.schema.json",
+  "title": "Fog structural-state model: metadata.json / fog_vN.json (Jalon 3 D3 + D8)",
+  "description": "Describes one fog_vN.joblib file. The models folder holds fog_vN.joblib + fog_vN.json per version and metadata.json = copy of the latest fog_vN.json. Written by ia/training/retrain.py through fog/anomaly_detection/fog_model_io.py; read by the Cloud API (GET /api/modele/latest) and by the Fog (task D4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "format", "model_version", "version_n", "file", "sha256", "size_bytes", "created_utc", "task",
+               "classes", "features", "feature_builder", "compensation", "estimator", "training_data", "metrics", "libs", "reason"],
+  "properties": {
+    "schema": {"const": 1},
+    "format": {"const": "fog-model-1", "description": "joblib dump of ONE fitted scikit-learn classifier: predict(X) on a float64 array whose columns follow 'features'; classes_ == [0, 1, 2]"},
+    "model_version": {"type": "string", "pattern": "^fog-v[0-9]+$", "description": "fog-vN; the value of fog/state.model_version and of the HTTP version header"},
+    "version_n": {"type": "integer", "minimum": 1},
+    "file": {"type": "string", "pattern": "^fog_v[0-9]+\\.joblib$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "of the .joblib file; the loader refuses a mismatch"},
+    "size_bytes": {"type": "integer", "minimum": 1},
+    "created_utc": {"type": "string", "description": "ISO 8601, UTC"},
+    "task": {"const": "fog_state"},
+    "classes": {"type": "object", "const": {"0": "Normal", "1": "Surveillance", "2": "Danger"}},
+    "features": {"type": "array", "minItems": 1, "uniqueItems": true,
+                 "items": {"enum": ["d_med", "d_mad", "d_slope_ph", "t_c", "crack_med", "crack_slope_ph", "valid_frac"]},
+                 "description": "model input columns, in order (fog_features.FEATURE_NAMES, possibly without the crack_* ones)"},
+    "feature_builder": {
+      "type": "object", "additionalProperties": false,
+      "required": ["module", "version", "k", "l_slope", "gate"],
+      "properties": {
+        "module": {"const": "fog/anomaly_detection/fog_features.py"},
+        "version": {"type": "string", "description": "fog_features.FEATURES_VERSION; the loader refuses another version"},
+        "k": {"type": "integer", "minimum": 1},
+        "l_slope": {"type": "integer", "minimum": 1},
+        "gate": {"enum": ["device", "truth"]}
+      }
+    },
+    "compensation": {
+      "type": "object", "required": ["thresholds", "buildings"],
+      "description": "the temperature compensation the features were computed with (compensation_v*.json format); the Fog must use THIS one with this model",
+      "properties": {
+        "thresholds": {"type": "object", "required": ["d_surveillance", "d_danger"]},
+        "buildings": {"type": "object", "minProperties": 1,
+                      "additionalProperties": {"type": "object", "required": ["a", "b"], "properties": {"a": {"type": "number"}, "b": {"type": "number"}}}}
+      }
+    },
+    "estimator": {
+      "type": "object", "additionalProperties": false, "required": ["class", "params"],
+      "properties": {"class": {"type": "string", "pattern": "^sklearn\\."}, "params": {"type": "object"}}
+    },
+    "training_data": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dataset", "md5", "rows_fit", "split_fit", "ts_first_ms", "ts_last_ms"],
+      "properties": {
+        "dataset": {"type": "string"}, "md5": {"type": "string"},
+        "extra": {"type": ["array"], "items": {"type": "object"}, "description": "extra labelled CSVs appended to train (retraining)"},
+        "rows_fit": {"type": "integer", "minimum": 1}, "split_fit": {"const": "train"},
+        "ts_first_ms": {"type": "integer"}, "ts_last_ms": {"type": "integer"}
+      }
+    },
+    "metrics": {
+      "type": "object", "required": ["val"],
+      "description": "validation only; test is scored once by Maroua's D3 evaluation, never by retrain.py",
+      "properties": {
+        "val": {"type": "object", "required": ["f1_macro", "f1", "h1"]},
+        "val_rule": {"type": "object", "description": "reference rule (median K) on the same rows"},
+        "val_subsets": {"type": "object"}
+      }
+    },
+    "libs": {"type": "object", "required": ["python", "sklearn", "numpy", "joblib"],
+             "description": "versions used to write the file: joblib/pickle files need the same scikit-learn on the Fog"},
+    "reason": {"type": "string", "description": "why this version was trained (first model, drift criterion D8, new data...)"},
+    "previous": {"type": ["string", "null"], "description": "model_version it replaces"}
+  }
+}

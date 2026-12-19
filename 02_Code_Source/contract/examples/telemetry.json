@@ -1,0 +1,1 @@
+{"schema":1,"node":"node1","bldg":"building1","seq":42,"ts_ms":1796457600000,"fw":"edge-0.1.0","rms_g":0.00424,"peak_g":0.006109,"crest":1.440824,"f_hz":6.839337,"t_c":20.0,"rh":55.0,"crack_mm":0.42,"flags":32,"n_win":4,"overflow":0,"sim":{"f_sim_hz":6.84,"d":0.0,"a_rms_g":0.004}}
