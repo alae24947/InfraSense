@@ -1,0 +1,40 @@
+-- emulator: 30 telemetry, damage ramp 0 -> 0.12, shocks at 10 and 22
+[TEL] seq=0 f_hz=6.8312 d=0.0 flags=32
+[TEL] seq=1 f_hz=6.8215 d=0.0041 flags=32
+[TEL] seq=2 f_hz=6.7833 d=0.0083 flags=32
+[TEL] seq=3 f_hz=6.7528 d=0.0124 flags=32
+[TEL] seq=4 f_hz=6.733 d=0.0166 flags=32
+[TEL] seq=5 f_hz=6.6941 d=0.0207 flags=32
+[TEL] seq=6 f_hz=6.6767 d=0.0248 flags=32
+[TEL] seq=7 f_hz=6.6451 d=0.029 flags=32
+[TEL] seq=8 f_hz=6.5972 d=0.0331 flags=32
+[TEL] seq=9 f_hz=6.574 d=0.0372 flags=32
+[ALERT q1] seq=0 ok=1
+[TEL] seq=10 f_hz=0.0 d=0.0414 flags=176
+[TEL] seq=11 f_hz=6.5181 d=0.0455 flags=32
+[TEL] seq=12 f_hz=6.4948 d=0.0497 flags=32
+[TEL] seq=13 f_hz=6.4784 d=0.0538 flags=32
+[TEL] seq=14 f_hz=6.4301 d=0.0579 flags=32
+[TEL] seq=15 f_hz=6.4183 d=0.0621 flags=32
+[TEL] seq=16 f_hz=6.3735 d=0.0662 flags=32
+[TEL] seq=17 f_hz=6.3678 d=0.0703 flags=32
+[TEL] seq=18 f_hz=6.3713 d=0.0745 flags=32
+[TEL] seq=19 f_hz=6.3145 d=0.0786 flags=32
+[TEL] seq=20 f_hz=6.2514 d=0.0828 flags=32
+[TEL] seq=21 f_hz=6.235 d=0.0869 flags=32
+[ALERT q1] seq=1 ok=1
+[TEL] seq=22 f_hz=0.0 d=0.091 flags=176
+[TEL] seq=23 f_hz=6.1728 d=0.0952 flags=32
+[TEL] seq=24 f_hz=6.1435 d=0.0993 flags=32
+[TEL] seq=25 f_hz=6.1381 d=0.1034 flags=32
+[TEL] seq=26 f_hz=6.1092 d=0.1076 flags=32
+[TEL] seq=27 f_hz=6.0703 d=0.1117 flags=32
+[TEL] seq=28 f_hz=6.0393 d=0.1159 flags=32
+[TEL] seq=29 f_hz=6.0195 d=0.12 flags=32
+-- Fog decision (retained fog/state) newer than the start of this run
+{"schema": 1, "bldg": "building1", "ts_ms": 1797794754357, "state": 2, "f_med_hz": 6.1582, "f_comp_hz": 6.1586, "resid_rel": 0.09823, "n_valid": 12, "method": "median_K12", "model_version": null}
+PASS fog/state published during this run
+-- Cloud API answers with the API key
+PASS /api/etat -> 200: []
+-- Dashboard health
+PASS dashboard health ok

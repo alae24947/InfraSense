@@ -137,7 +137,6 @@ class FogEngine:
         out = {"schema": 1, "bldg": bldg, "ts_ms": int(now_ms), "state": state,
                "f_med_hz": round(statistics.median(x[1] for x in w), 4),
                "f_comp_hz": round(statistics.median(x[2] for x in w), 4),
-<<<<<<< HEAD
                "resid_rel": round(d_med, 5), "n_valid": len(w), "method": method,
                "model_version": self.model_version}   # None if no model is loaded
         self.state[bldg] = state
@@ -151,9 +150,3 @@ def check_model_version(eng, models_dir) -> bool:
         return False
     eng.set_model(*fmio.load(models_dir))
     return True
-=======
-               "resid_rel": round(d_med, 5), "n_valid": len(w), "method": method}
-        self.state[bldg] = state
-        self.store and self.store.fog_state(out)
-        return out
->>>>>>> origin/main
