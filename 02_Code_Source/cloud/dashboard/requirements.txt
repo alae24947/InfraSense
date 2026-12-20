@@ -1,5 +1,7 @@
-streamlit>=1.51
-requests
-pandas
+streamlit==1.40.2
+paho-mqtt==2.2.0
+requests>=2.32
+pandas>=2.2
 numpy
 altair
+
