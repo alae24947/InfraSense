@@ -14,11 +14,7 @@
     "f_comp_hz": {"type": ["number", "null"], "description": "temperature-compensated frequency at 20 degC"},
     "resid_rel": {"type": ["number", "null"]},
     "n_valid": {"type": "integer", "minimum": 0},
-<<<<<<< HEAD
     "method": {"type": "string"},
     "model_version": {"type": ["string", "null"], "pattern": "^fog-v[0-9]+$"}
-=======
-    "method": {"type": "string"}
->>>>>>> origin/main
   }
 }
