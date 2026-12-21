@@ -1,0 +1,6 @@
+compteurs: {"mesures": 31, "alertes": 3, "etats": 31, "statuts": 4, "last_received_ms": 1797836123522}
+PASS Cloud stored telemetry from the Fog (mesures > 0): 31
+PASS Cloud stored Fog decisions (etats > 0): 31
+PASS Cloud stored alerts (alertes > 0, 2 shocks sent): 3
+PASS /api/etat?bldg=building1 has the latest Fog state: {"schema": 1, "bldg": "building1", "ts_ms": 1797836123167, "state": 2, "f_med_hz": 6.1582, "f_comp_hz": 6.1586, "resid_rel": 0.09823, "n_valid": 12, "method": "median_K12", "model_version": null, "rec
+CLOUD DATA: 4/4 PASS

@@ -13,33 +13,33 @@ PASS load() returns the same model
 PASS metadata against the contract schema: an unknown feature is refused, nothing written
 PASS load() refuses a modified .joblib (sha256) and another feature version
 PASS no decision before K valid windows
-features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'crack_med', 'crack_slope_ph', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
-validation  model: macro-F1 0.9526  F1 {'normal': 0.9886, 'surveillance': 0.9141, 'danger': 0.955}  H1 0.0213
+features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
+validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
-validation  no_crack_gauge: H1 0.1975  recall of damaged rows 1.0  (n 698)
+validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
 dry run: nothing written
 PASS --dry-run writes nothing
-features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'crack_med', 'crack_slope_ph', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
-validation  model: macro-F1 0.9526  F1 {'normal': 0.9886, 'surveillance': 0.9141, 'danger': 0.955}  H1 0.0213
+features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
+validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
-validation  no_crack_gauge: H1 0.1975  recall of damaged rows 1.0  (n 698)
-written /tmp/infrasense_fogmodel_q1_dftig/retrain/fog_v1.joblib (174 KB) + fog_v1.json + metadata.json [fog-v1, previous None]
-features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'crack_med', 'crack_slope_ph', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
-validation  model: macro-F1 0.9526  F1 {'normal': 0.9886, 'surveillance': 0.9141, 'danger': 0.955}  H1 0.0213
+validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
+written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_fogmodel_ooo6sfi2\retrain\fog_v1.joblib (82 KB) + fog_v1.json + metadata.json [fog-v1, previous None]
+features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
+validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
-validation  no_crack_gauge: H1 0.1975  recall of damaged rows 1.0  (n 698)
-current model fog-v1: validation macro-F1 0.9526 (change -0.0000)
-written /tmp/infrasense_fogmodel_q1_dftig/retrain/fog_v2.joblib (174 KB) + fog_v2.json + metadata.json [fog-v2, previous fog-v1]
+validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
+current model fog-v1: validation macro-F1 0.9532 (change -0.0000)
+written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_fogmodel_ooo6sfi2\retrain\fog_v2.joblib (82 KB) + fog_v2.json + metadata.json [fog-v2, previous fog-v1]
 PASS retrain.py: fog-v1 then fog-v2, same validation F1 (deterministic), no test metrics
-features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'crack_med', 'crack_slope_ph', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
-validation  model: macro-F1 0.9526  F1 {'normal': 0.9886, 'surveillance': 0.9141, 'danger': 0.955}  H1 0.0213
+features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
+validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
-validation  no_crack_gauge: H1 0.1975  recall of damaged rows 1.0  (n 698)
-current model fog-v2: validation macro-F1 0.999 (change -0.0464)
+validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
+current model fog-v2: validation macro-F1 0.999 (change -0.0458)
 PASS retrain.py refuses a validation macro-F1 drop > max_val_f1_drop and writes nothing
 
 18/18 PASS

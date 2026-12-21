@@ -1,4 +1,4 @@
-FAIL data tests (21) (see 03_Simulation/checks/data_tests.log)
+PASS data tests (21)
 PASS IT-1 contract self-test
 PASS IT-8 desktop, clamp off
 PASS IT-8 desktop, clamp on (P5)
@@ -10,4 +10,15 @@ PASS Retraining criterion (D8)
 PASS Edge model header (B2)
 PASS Edge replay model vs test_data (D2)
 PASS 03_Simulation in sync with edge
-ALL CHECKS: 10 PASS, 0 FAIL (2026-12-18T20:53:00Z)
+PASS Cloud API pytest (B4, D6, D7, D9)
+PASS API key refusal (D10)
+PASS Fog outbox store-and-forward (D6)
+PASS Fog -> Cloud chain + model update (D6, D9)
+PASS D10 Docker stack up and healthy
+PASS IT-6 broker auth + ACL
+PASS D10 TLS 8883 refuses no-cert/bad creds
+PASS D10 API key refusal on the container
+PASS D10 E2E emulator->Fog->Cloud (Docker)
+PASS D6 Cloud container holds the Fog data
+PASS D6 Cloud stopped 2 min, nothing lost
+ALL CHECKS: 23 PASS, 0 FAIL (2026-12-21T06:59:51Z)

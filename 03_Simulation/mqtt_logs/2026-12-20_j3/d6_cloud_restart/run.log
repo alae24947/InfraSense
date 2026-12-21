@@ -1,0 +1,16 @@
+[06:55:35] Cloud before: {"mesures":31,"alertes":3,"etats":31,"statuts":4,"last_received_ms":1797836123522}
+[06:55:35] emulator: 240 telemetry, 1 per second, shock at #30
+[06:55:55] STOP cloud for 120 s
+[06:57:59] Fog outbox waiting during the outage: 247
+[06:57:59] START cloud
+[06:59:39] Cloud after:  {"mesures":271,"alertes":4,"etats":271,"statuts":6,"last_received_ms":1797836377877}
+infrasense21-fog  | [CLOUD] sender started -> http://cloud:8000 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno 111] Connection refused), 2 waiting, retry in 1 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno 111] Connection refused), 4 waiting, retry in 2 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -2] Name or service not known), 15 waiting, retry in 4 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -2] Name or service not known), 32 waiting, retry in 8 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -2] Name or service not known), 51 waiting, retry in 16 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -2] Name or service not known), 95 waiting, retry in 30 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -5] No address associated with hostname), 163 waiting, retry in 30 s
+infrasense21-fog  | [CLOUD] unreachable (URLError: [Errno -2] Name or service not known), 231 waiting, retry in 30 s
+infrasense21-fog  | [CLOUD] back online, 50 message(s) sent

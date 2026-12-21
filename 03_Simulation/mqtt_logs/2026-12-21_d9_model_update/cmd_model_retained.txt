@@ -1,0 +1,2 @@
+m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+m2i2a/equipe21/building2/cmd/model {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}

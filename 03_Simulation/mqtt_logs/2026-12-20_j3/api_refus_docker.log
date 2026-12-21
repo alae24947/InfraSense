@@ -1,0 +1,34 @@
+D10 API refusal tests on http://localhost:8000 (16 protected routes)
+PASS /health open without key (healthcheck) -> 200
+PASS GET /api/etat: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/etat?bldg=building1: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/historique: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/mesures: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/alertes: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/compteurs: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/couches: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/modele/latest: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/modele/latest/metadata: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/modele/versions: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/modele/edge: no key / wrong key / empty key -> [401, 401, 401]
+PASS POST /api/mesures: no key / wrong key / empty key -> [401, 401, 401]
+PASS POST /api/alertes: no key / wrong key / empty key -> [401, 401, 401]
+PASS POST /api/etats: no key / wrong key / empty key -> [401, 401, 401]
+PASS POST /api/statuts: no key / wrong key / empty key -> [401, 401, 401]
+PASS POST /api/modele/edge: no key / wrong key / empty key -> [401, 401, 401]
+PASS GET /api/etat: right key -> 200 (accepted by the key check)
+PASS GET /api/etat?bldg=building1: right key -> 200 (accepted by the key check)
+PASS GET /api/historique: right key -> 200 (accepted by the key check)
+PASS GET /api/mesures: right key -> 200 (accepted by the key check)
+PASS GET /api/alertes: right key -> 200 (accepted by the key check)
+PASS GET /api/compteurs: right key -> 200 (accepted by the key check)
+PASS GET /api/couches: right key -> 200 (accepted by the key check)
+PASS GET /api/modele/latest: right key -> 404 (accepted by the key check)
+PASS GET /api/modele/latest/metadata: right key -> 404 (accepted by the key check)
+PASS GET /api/modele/versions: right key -> 200 (accepted by the key check)
+PASS GET /api/modele/edge: right key -> 404 (accepted by the key check)
+PASS POST /api/mesures: right key -> 200 (accepted by the key check)
+PASS POST /api/alertes: right key -> 200 (accepted by the key check)
+PASS POST /api/etats: right key -> 200 (accepted by the key check)
+PASS POST /api/statuts: right key -> 200 (accepted by the key check)
+D10 API REFUSAL: 32/32 PASS
