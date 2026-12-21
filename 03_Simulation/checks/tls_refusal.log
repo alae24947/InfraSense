@@ -1,4 +1,4 @@
-broker localhost:8883, CA = /home/kenzamns/CS/InfraSense/02_Code_Source/fog/mqtt/config/certs/ca.crt
+broker localhost:8883, CA = C:\Users\I-TECH GLOBAL\Documents\InfraSense\02_Code_Source\fog\mqtt\config\certs\ca.crt
 PASS A TLS client without the broker CA is refused: error:SSLCertVerificationError
 PASS B plain (non-TLS) client on 8883 is refused: timeout
 PASS C right CA, wrong password is refused: refused:Not authorized

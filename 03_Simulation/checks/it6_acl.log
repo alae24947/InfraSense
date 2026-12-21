@@ -1,4 +1,4 @@
-IT-6 broker ACL tests 2026-12-06T20:37:08Z (passwords from .env, not shown)
+IT-6 broker ACL tests 2026-12-21T06:54:49Z (passwords from .env, not shown)
 1 anonymous -> Connection error: Connection Refused: not authorised
 Error: The connection was refused
 PASS 1 anonymous refused
@@ -12,6 +12,6 @@ PASS 2 wrong password refused
 PASS 3,4,6 forged messages never delivered
 PASS 3,4,6 broker logged 3 'Denied PUBLISH'
 PASS 5 alert delivered to fog21
-LOG C:/Users/Alae/InfraSense/03_Simulation/mqtt_logs/2026-12-06_acl/sub_local.log: 3 accepted, 0 rejected (0 on cmd/model)
+LOG C:/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/mqtt_logs/2026-12-21_acl/sub_local.log: 1 accepted, 0 rejected (0 on cmd/model)
 PASS 5 IT-1 on sub_local.log: 0 rejected
 IT-6 SUMMARY: 6 PASS, 0 FAIL

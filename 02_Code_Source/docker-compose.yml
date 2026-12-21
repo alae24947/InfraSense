@@ -1,7 +1,8 @@
 # InfraSense Team 21 - Fog/Cloud stack (CdC 7.1). From 02_Code_Source/:
 #   bash scripts/make_env.sh && bash scripts/gen_certs.sh     # once: .env, broker passwd, TLS certs (all git-ignored)
-#   docker compose up -d --build                              # mosquitto + fog + cloud (+ dashboard: profile later)
-#   docker compose ps                                         # expect 3 x healthy / running
+#   docker compose up -d --build                              # mosquitto + cloud + fog + dashboard
+#   docker compose ps                                         # expect 4 x healthy / running
+#   Dashboard: http://localhost:8501   API docs: http://localhost:8000/docs
 name: infrasense21
 services:
   mosquitto:
@@ -21,13 +22,12 @@ services:
       retries: 3
 
   cloud:
-    build: { context: ., dockerfile: cloud/api/Dockerfile }
+    build: { context: ., dockerfile: cloud/Dockerfile }
     container_name: infrasense21-cloud
     env_file: .env
     environment:
-      DB_PATH: /data/cloud.db            # names used by Kaouther's draft API (branch feat/kaouther-emulator); adapt to B4
-      MODEL_DIR: /models
-      MODELS_DIR: /models
+      DB_PATH: /data/cloud.db
+      MODEL_DIR: /models                 # fog_vN.* (retrain.py), metadata.json, edge_cmd.json: served by /api/modele/*
     volumes:
       - cloud-data:/data
       - ./cloud/models:/models           # retrain.py writes fog_vN.* here (host), Cloud serves them
@@ -45,19 +45,27 @@ services:
     environment:
       MQTT_HOST: mosquitto
       MQTT_PORT: "1883"
-      MODELS_DIR: /models
       FOG_DB: /data/fog.sqlite
+      MODELS_DIR: /data/models           # the Fog's OWN model cache: filled from the Cloud API (D9), not a shared folder
+      FOG_MODELS_CACHE: /data/models
+      CLOUD_URL: http://cloud:8000       # D6: outbox -> Cloud API (key CLOUD_API_KEY from .env)
     volumes:
-      - ./.env:/app/.env:ro              # load_env() reads SRC/.env (FOG_USER, FOG_PASSWORD, FOG_K)
-      - fog-data:/data
-      - ./cloud/models:/models:ro        # D4: latest model of MODELS_DIR
+      - ./.env:/app/.env:ro              # load_env() reads SRC/.env (FOG_USER, FOG_PASSWORD, FOG_K, CLOUD_API_KEY)
+      - fog-data:/data                   # fog.sqlite (incl. the outbox) + model cache survive a restart
     depends_on:
-      mosquitto: { condition: service_healthy }   # D6 will add: cloud: { condition: service_healthy }
+      mosquitto: { condition: service_healthy }
+      cloud: { condition: service_healthy }
+    healthcheck:                         # alive = the SQLite file is written to (every message, every decision)
+      test: ["CMD", "python", "-c", "import os,sys; sys.exit(0 if os.path.exists('/data/fog.sqlite') else 1)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
 
-  dashboard:
+  dashboard:                             # D7 (Kenza): Streamlit, live MQTT as viewer21 (read-only ACL) + Cloud API
     build: { context: ., dockerfile: cloud/dashboard/Dockerfile }
     container_name: infrasense21-dashboard
+    env_file: .env
     environment:
       CLOUD_API_URL: http://cloud:8000
       CLOUD_API_KEY: ${CLOUD_API_KEY}
@@ -65,12 +73,16 @@ services:
       MQTT_PORT: "1883"
       VIEWER_USER: ${VIEWER_USER}
       VIEWER_PASSWORD: ${VIEWER_PASSWORD}
-    env_file: .env
     ports: ["8501:8501"]
     depends_on:
       mosquitto: { condition: service_healthy }
+      cloud: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
-
 
 volumes:
   mosquitto-data:

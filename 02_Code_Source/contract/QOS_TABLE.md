@@ -24,14 +24,8 @@ Topic prefix: `m2i2a/equipe21/<bldg>/` (`bldg` = `building1` | `building2`).
 | 6 | 64 | Clock not synced (`ts_ms` = uptime) |
 | 7 | 128 | Dominant frequency peak outside [1,20] Hz (B3/P6); `f_hz=0` when telemetry peak is out of band |
 
-## REST (Kaouther / Cloud, B6 proposal)
+## REST (Cloud API, implemented)
 
-| Endpoint | Method | Body schema / contract | Notes |
-|---|---|---|---|
-| `/api/modele/latest` | GET | Response: `fog_model_metadata.schema.json` (+ serves model file named by `file`) | Fog/Edge update chain reads metadata first; verify `sha256/size_bytes`. |
-| `/api/modele/versions` | GET | Response: array of `fog_model_metadata.schema.json` objects | Version history (D8). |
-| `/api/telemetry` | POST | Body: `telemetry.schema.json` | Optional HTTP ingest mirror; MQTT remains real-time source. |
-| `/api/alerts` | POST | Body: `alert.schema.json` | Alert persistence path. |
-| `/api/status` | POST | Body: `status.schema.json` | Node presence/history. |
+The B6 proposal (`/api/telemetry`, `/api/alerts`, `/api/status`) was replaced by the French route names of B4 (teacher's Annex F.5): `POST /api/mesures`, `/api/alertes`, `/api/etats`, `/api/statuts`, `GET /api/modele/latest`, `/api/modele/latest/metadata`, `/api/modele/versions`, `/api/modele/edge`. Full table, bodies and error codes: `README.md`, section "Cloud REST API". REST is reliable by itself (HTTP answer + Fog outbox retries), so it needs no QoS: the Fog keeps a message until the Cloud answers 2xx.
 
 Validation: `python 02_Code_Source/scripts/validate_contract.py` (self-test) and `--log` mode for captured MQTT logs.

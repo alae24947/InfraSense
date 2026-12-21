@@ -1,0 +1,6 @@
+[08:00:00] BEFORE  Cloud fog model=None  Fog runs=None  Edge params=None  Edge nodes=[('building1', 'offline', None)]
+[08:00:21] Cloud: published Fog model fog-v1 (fog_v1.joblib, sha256 691ed1b31a38...)
+[08:00:21] Cloud: POST /api/modele/edge {"schema": 1, "version": "edge-0.2.1", "params": {"shock_g": 0.06}} -> 200 {'ok': True, 'version': 'edge-0.2.1'}
+[08:00:21] waiting up to 150 s for the Fog (polls every 60 s)...
+[08:02:53] AFTER   Fog runs=None (expected fog-v1) -> not yet; Edge nodes=[('building1', 'offline', None)] (expected model edge-0.2.1 once the ESP32 applied cmd/model)
+[08:02:53] Now save: docker compose logs fog | grep MODEL  and the Wokwi serial lines [CMD] applied ... in C:\Users\I-TECH GLOBAL\Documents\InfraSense\03_Simulation\mqtt_logs\2026-12-21_d9_model_update

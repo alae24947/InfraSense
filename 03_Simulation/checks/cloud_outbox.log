@@ -1,0 +1,11 @@
+PASS 1 outbox: queued once, the same msg_id twice is ignored
+PASS 2 outbox: oldest first
+PASS 3 outbox: failed stays pending with its error, sent leaves the queue
+PASS 4a wrong API key: refused (401) and the message keeps waiting - error=HTTP 401
+PASS 4b right API key: sent, outbox empty
+PASS 5 same X-Message-Id sent again: accepted, stored once - {'received': 2, 'unique': 1, 'duplicates': 1, 'by_route': {'/api/mesures': 0, '/api/alertes': 0, '/api/etats': 1, '/api/statuts': 0}}
+PASS 6a Cloud down: the 30 new messages wait in the outbox - waiting=30
+PASS 6b Cloud back: the 30 waiting messages arrive, once each, nothing lost - {'received': 30, 'unique': 30, 'duplicates': 0, 'by_route': {'/api/mesures': 0, '/api/alertes': 0, '/api/etats': 30, '/api/statuts': 0}}
+PASS 6c order kept: sent in the order they were queued
+PASS 6d the sender logged the outage and the return
+SUMMARY: 10 PASS, 0 FAIL

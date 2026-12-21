@@ -7,3 +7,8 @@ jsonschema==4.26.0     # IT-1 contract validator
 paho-mqtt==2.2.0       # Fog service + MQTT emulator
 scikit-learn==1.9.1  # Gantt 6.2 training (ia/training/train_edge_v2.py), added 6 Dec
 joblib==1.6.0        # model files
+# Jalon 3: Cloud API (B4) + its tests, run by run_all_checks.sh (added 19 Dec)
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+httpx==0.28.1
+pytest==8.4.2

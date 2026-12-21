@@ -1,0 +1,38 @@
+# Offline checks of run_all_checks.sh on every pull request to main (D10 option, CdC: main never breaks).
+# Also fails if a file still holds merge-conflict markers (what broke main after PR #11).
+name: checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: No merge-conflict markers
+        run: |
+          if git grep -nE '^(<<<<<<< |>>>>>>> )' -- . ':!*.github/*'; then echo "conflict markers found"; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: 02_Code_Source/requirements.txt
+      - name: Install
+        run: python -m pip install -r 02_Code_Source/requirements.txt
+      - name: Regenerate the git-ignored v3 datasets
+        working-directory: 02_Code_Source/ia/dataset_generation
+        run: |
+          python generate_v3.py
+          python generate_v3.py --spectra last
+          python generate_v3.py --alpha-pos
+      - name: run_all_checks.sh (offline)
+        run: PYTHON=python bash 02_Code_Source/scripts/run_all_checks.sh
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-logs
+          path: 03_Simulation/checks/

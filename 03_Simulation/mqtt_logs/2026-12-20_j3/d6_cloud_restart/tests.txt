@@ -1,0 +1,8 @@
+D6 Cloud restart test 2026-12-21T06:59:44Z, outage 120 s
+PASS messages waited in the Fog outbox while the Cloud was down (247)
+PASS Fog outbox empty after the restart (0 left)
+PASS telemetry: Cloud +240 = Fog queued 240
+PASS alerts: Cloud +1 = Fog queued 1
+PASS Fog decisions: Cloud +240 = Fog queued 240
+PASS status: Cloud +2 = Fog queued 2
+D6 SUMMARY: 6 PASS, 0 FAIL (logs in /c/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/mqtt_logs/2026-12-20_j3/d6_cloud_restart)

@@ -1,0 +1,5 @@
+infrasense21-fog  | 2026-12-21T06:56:24.904333138Z [MODEL] update check failed (URLError: [Errno -2] Name or service not known), keeping the median rule
+infrasense21-fog  | 2026-12-21T06:57:25.166054570Z [MODEL] update check failed (URLError: [Errno -2] Name or service not known), keeping the median rule
+infrasense21-fog  | 2026-12-21T07:00:27.747945538Z [MODEL] Fog model updated from the Cloud: median rule -> fog-v1 (sha256 ok, 417870 bytes, no restart)
+infrasense21-fog  | 2026-12-21T07:00:27.760963838Z [MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+infrasense21-fog  | 2026-12-21T07:00:27.760998838Z [MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}

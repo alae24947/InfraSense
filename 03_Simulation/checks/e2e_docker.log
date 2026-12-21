@@ -32,9 +32,9 @@
 [TEL] seq=28 f_hz=6.0393 d=0.1159 flags=32
 [TEL] seq=29 f_hz=6.0195 d=0.12 flags=32
 -- Fog decision (retained fog/state) newer than the start of this run
-{"schema": 1, "bldg": "building1", "ts_ms": 1797794754357, "state": 2, "f_med_hz": 6.1582, "f_comp_hz": 6.1586, "resid_rel": 0.09823, "n_valid": 12, "method": "median_K12", "model_version": null}
+{"schema": 1, "bldg": "building1", "ts_ms": 1797836123167, "state": 2, "f_med_hz": 6.1582, "f_comp_hz": 6.1586, "resid_rel": 0.09823, "n_valid": 12, "method": "median_K12", "model_version": null}
 PASS fog/state published during this run
 -- Cloud API answers with the API key
-PASS /api/etat -> 200: []
+PASS /api/etat -> 200: [{"id":32,"bldg":"building1","payload":{"schema":1,"node":"node1","bldg":"building1","seq":29,"ts_ms":1797836123162,"fw":"edge-0.2.0","rms_g":0.004604981,"peak_g":0.01042289,"crest":2.263395,"f_hz":6.
 -- Dashboard health
 PASS dashboard health ok
