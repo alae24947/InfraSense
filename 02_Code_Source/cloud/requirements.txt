@@ -1,2 +1,4 @@
-fastapi
-uvicorn[standard]
+# Cloud API image (pinned). Tests also need cloud/api/requirements.txt (httpx, pytest).
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+jsonschema==4.26.0     # contract validation of the POST bodies (scripts/validate_contract.py)

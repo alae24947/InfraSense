@@ -3,7 +3,7 @@ Standard library only. NOT the Cloud: it only counts what it receives, like the 
 
   python 02_Code_Source/scripts/fake_cloud_api.py --port 8000 --api-key test-key
 
-  POST /api/mesures, /api/alertes, /api/statuts   JSON body; needs the API key header; answers 201
+  POST /api/mesures, /api/alertes, /api/etats, /api/statuts   JSON body; needs the API key header; answers 201
   GET  /count                                     {"received": n, "unique": n, "duplicates": n, "by_route": {...}}
 
 Same rules as the contract proposal for the real API (contract/README.md, "Fog -> Cloud REST"):
@@ -16,7 +16,7 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-ROUTES = ("/api/mesures", "/api/alertes", "/api/statuts")
+ROUTES = ("/api/mesures", "/api/alertes", "/api/etats", "/api/statuts")
 
 
 class FakeCloud:

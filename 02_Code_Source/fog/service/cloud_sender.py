@@ -3,17 +3,20 @@ retrying while the Cloud is unreachable. Nothing is lost: a message leaves the o
 
 Standard library only (urllib), so the Fog image needs no new package.
 
-Settings (all from .env or the environment, so a change in the Cloud API is a setting, not a code change):
-  CLOUD_URL            base URL of the Cloud API, e.g. http://cloud:8000 (empty = the Fog does not send)
-  CLOUD_API_KEY        the API key
-  CLOUD_API_HEADER     header that carries the key (default X-API-Key)
-  CLOUD_ROUTE_STATE    route for Fog decisions (default /api/mesures)
-  CLOUD_ROUTE_ALERT    route for Edge alerts (default /api/alertes)
-  CLOUD_ROUTE_STATUS   route for Edge online/offline (default empty = not sent)
-  CLOUD_TIMEOUT_S      timeout of one request (default 5)
+Settings (from .env or the environment, so a change in the Cloud API is a setting, not a code change):
+  CLOUD_URL              base URL of the Cloud API, e.g. http://cloud:8000 (empty = the Fog does not send)
+  CLOUD_API_KEY          the API key
+  CLOUD_API_HEADER       header that carries the key (default X-API-Key)
+  CLOUD_ROUTE_TELEMETRY  route for Edge telemetry   (default /api/mesures)
+  CLOUD_ROUTE_ALERT      route for Edge alerts      (default /api/alertes)
+  CLOUD_ROUTE_STATE      route for Fog decisions    (default /api/etats)
+  CLOUD_ROUTE_STATUS     route for Edge online/offline (default /api/statuts)
+  CLOUD_TIMEOUT_S        timeout of one request (default 5)
+A route set to "-" switches that kind off (messages of that kind are marked done without being sent).
 
 Every request also carries the header X-Message-Id = the message's msg_id. The Cloud stores a msg_id only once,
 so a message sent twice (the answer was lost after the Cloud had saved it) does not create two rows.
+Retry: 1, 2, 4, 8, 16, 30, 30 ... s while the Cloud is unreachable; the order of the outbox is kept.
 """
 import json
 import threading
@@ -23,6 +26,7 @@ import urllib.request
 
 BACKOFF_START_S = 1.0
 BACKOFF_MAX_S = 30.0
+DEFAULT_ROUTES = {"telemetry": "/api/mesures", "alert": "/api/alertes", "state": "/api/etats", "status": "/api/statuts"}
 
 
 class CloudSender:
@@ -32,11 +36,12 @@ class CloudSender:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.api_header = api_header
-        self.routes = routes or {"state": "/api/mesures", "alert": "/api/alertes"}
+        self.routes = routes or dict(DEFAULT_ROUTES)
         self.timeout_s = timeout_s
         self.log = log
         self.batch = batch
         self.backoff_s = BACKOFF_START_S
+        self.down = False                    # True from the first failure until the next success (for the logs)
         self.stats = {"sent": 0, "failed_tries": 0, "skipped_no_route": 0}
         self._stop = threading.Event()
         self._wake = threading.Event()
@@ -48,10 +53,11 @@ class CloudSender:
         url = env.get("CLOUD_URL", "").strip()
         if not url:
             return None
-        routes = {"state": env.get("CLOUD_ROUTE_STATE", "/api/mesures"),
-                  "alert": env.get("CLOUD_ROUTE_ALERT", "/api/alertes")}
-        if env.get("CLOUD_ROUTE_STATUS", "").strip():
-            routes["status"] = env["CLOUD_ROUTE_STATUS"].strip()
+        routes = {}
+        for kind, default in DEFAULT_ROUTES.items():
+            r = env.get(f"CLOUD_ROUTE_{kind.upper()}", default).strip()
+            if r and r != "-":
+                routes[kind] = r
         return cls(store, url, api_key=env.get("CLOUD_API_KEY", ""),
                    api_header=env.get("CLOUD_API_HEADER", "X-API-Key"), routes=routes,
                    timeout_s=float(env.get("CLOUD_TIMEOUT_S", 5)), **kw)
@@ -102,14 +108,16 @@ class CloudSender:
         while not self._stop.is_set():
             sent, err = self.run_once()
             if err:
+                self.down = True
                 self.log(f"[CLOUD] unreachable ({err}), {self.store.count('outbox', 'sent = 0')} waiting, "
                          f"retry in {self.backoff_s:.0f} s")
                 self._stop.wait(self.backoff_s)
                 self.backoff_s = min(self.backoff_s * 2, BACKOFF_MAX_S)   # 1, 2, 4, 8, 16, 30, 30 ...
                 continue
             if sent:
-                if self.backoff_s > BACKOFF_START_S:
+                if self.down:
                     self.log(f"[CLOUD] back online, {sent} message(s) sent")
+                    self.down = False
                 self.backoff_s = BACKOFF_START_S
                 continue                                   # maybe more than one batch was waiting
             self._wake.wait(1.0)                           # idle: wait for a new message (or 1 s)

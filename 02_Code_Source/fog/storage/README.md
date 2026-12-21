@@ -16,8 +16,14 @@ The Fog service is in `../service/fog_service.py`:
 ```bash
 python 02_Code_Source/fog/service/fog_service.py --host localhost --local          # Docker broker, fog21 from .env
 python 02_Code_Source/fog/service/fog_service.py --host broker.emqx.io --read-only # option A: listen only (P21)
-python 02_Code_Source/fog/service/fog_service.py --local --cloud-url http://localhost:8000   # + send to the Cloud API
+python 02_Code_Source/fog/service/fog_service.py --local --cloud-url http://localhost:8000   # + Cloud API (D6) + model update (D9)
 ```
+
+What goes in the outbox (D6): every **accepted** telemetry, alert and status (validated, not a QoS 1 duplicate) and every Fog decision, sent to `POST /api/mesures`, `/api/alertes`, `/api/statuts`, `/api/etats` with `X-Message-Id`. Model update (D9): `../service/model_updater.py`.
+
+Tests:
+- `python 02_Code_Source/scripts/test_fog_cloud_chain.py`: the REAL Cloud API + the Fog code, Cloud stopped mid-stream, nothing lost or doubled, model update and tampered model (10 checks);
+- `bash 02_Code_Source/scripts/test_cloud_restart.sh`: the Docker stack, Cloud container stopped 2 minutes (D6 "fini quand").
 
 Test of the Fog → Cloud link without the real Cloud (10 checks, including a Cloud outage):
 ```bash
