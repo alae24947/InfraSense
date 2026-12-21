@@ -76,9 +76,10 @@ def v1_reproducible():
 @test
 def v2_reproducible():
     run(["generate_v2.py", "--out", str(TMP / "v2.csv")], GEN)
-    assert norm_md5(TMP / "v2.csv") == norm_md5(DATA / "dataset_v2.csv"), "regenerated v2 differs"
+    how = same_csv(TMP / "v2.csv", DATA / "dataset_v2.csv", rtol=1e-9)    # same policy as v1 (float round-off, README P9)
+    assert how, "regenerated v2 differs from 04_Donnees/dataset_v2.csv (beyond float round-off)"
     assert norm_md5(TMP / "v2_sequences.csv") == norm_md5(DATA / "dataset_v2_sequences.csv"), "regenerated v2 sequences differ"
-    return "(v2 + sequences regenerated identical)"
+    return f"(v2 regenerated {how}; sequences identical)"
 
 
 @test

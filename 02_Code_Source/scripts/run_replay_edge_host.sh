@@ -3,12 +3,17 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 OUT="$ROOT/03_Simulation/checks"; mkdir -p "$OUT"
-BIN="/tmp/opencode/replay_edge_host"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT          # local binary: an existing, private temp folder
+BIN="$TMP/replay_edge_host"
 CXX="${CXX:-g++}"
 if ! command -v "$CXX" >/dev/null 2>&1; then
   if command -v docker >/dev/null 2>&1; then
-    docker run --rm -v "$ROOT":/w -w /w gcc:14 g++ -std=c++17 -Wall -Wextra -Werror -O2 -I02_Code_Source/edge 02_Code_Source/scripts/replay_edge_host.cpp -o /tmp/replay_edge_host
-    docker run --rm -v "$ROOT":/w -w /w gcc:14 /tmp/replay_edge_host | tee "$OUT/replay_edge.log"; exit ${PIPESTATUS[0]}
+    # Git Bash: Windows host path for the volume, and no MSYS rewriting of /w and /tmp (same as run_model_edge_host.sh).
+    # Compile and run in ONE container: a binary written in a --rm container's /tmp is gone with that container.
+    H="$ROOT"; command -v cygpath >/dev/null 2>&1 && H="$(cygpath -w "$ROOT")"
+    MSYS_NO_PATHCONV=1 docker run --rm -v "$H:/w" -w /w gcc:14 sh -c \
+      "g++ -std=c++17 -Wall -Wextra -Werror -O2 -I02_Code_Source/edge 02_Code_Source/scripts/replay_edge_host.cpp -o /tmp/r && /tmp/r" \
+      | tee "$OUT/replay_edge.log"; exit ${PIPESTATUS[0]}
   fi
   echo "g++ not found" >&2; exit 2
 fi
