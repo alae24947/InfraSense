@@ -43,6 +43,7 @@ class FogEngine:
         self.state = {}
         self.stats = defaultdict(int)
         self.model = self.model_meta = self.features = None
+        self.on_accepted = None      # D6: callback(kind, bldg, msg) for each accepted Edge message (Cloud outbox)
         if model is not None:
             self.set_model(model, model_meta)
 
@@ -94,12 +95,14 @@ class FogEngine:
         self.stats[kind] += 1
         if kind == "status":
             self.store and self.store.status(bldg, msg)
+            self.on_accepted and self.on_accepted(kind, bldg, msg)
             return None
         key = (bldg, msg["node"], kind)
         if key in self.last_seq and msg["seq"] == self.last_seq[key]:
             self.stats["duplicate"] += 1                       # QoS 1 redelivery: store once
             return None
         self.last_seq[key] = msg["seq"]
+        self.on_accepted and self.on_accepted(kind, bldg, msg)
         if kind == "alert":
             self.store and self.store.alert(bldg, msg)
             return None
@@ -137,23 +140,18 @@ class FogEngine:
         out = {"schema": 1, "bldg": bldg, "ts_ms": int(now_ms), "state": state,
                "f_med_hz": round(statistics.median(x[1] for x in w), 4),
                "f_comp_hz": round(statistics.median(x[2] for x in w), 4),
-<<<<<<< HEAD
                "resid_rel": round(d_med, 5), "n_valid": len(w), "method": method,
                "model_version": self.model_version}   # None if no model is loaded
         self.state[bldg] = state
         self.store and self.store.fog_state(out)
         return out
-    
+
+
 def check_model_version(eng, models_dir) -> bool:
-    """Return True if the latest model version differs from the loaded one."""
+    """Hot reload (D4, Kaouther): if metadata.json of models_dir names another version than the loaded one, load it
+    (sha256 and feature version checked by fmio.load) and return True; else False. Called every 60 s by the service."""
     latest = fmio.latest_metadata(models_dir)   # reads metadata.json
     if latest is None or eng.model_version == latest["model_version"]:
         return False
     eng.set_model(*fmio.load(models_dir))
     return True
-=======
-               "resid_rel": round(d_med, 5), "n_valid": len(w), "method": method}
-        self.state[bldg] = state
-        self.store and self.store.fog_state(out)
-        return out
->>>>>>> origin/main

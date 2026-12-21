@@ -81,19 +81,6 @@ def crack_at_rail(mm):
     return raw <= C.CRACK_RAIL_ADC or raw >= C.ADC_MAX - C.CRACK_RAIL_ADC
 
 
-<<<<<<< HEAD
-def device_flags(fault_type, crack_mm, peak_max_g):
-    """Telemetry flags = OR over its windows (contract v3): peak_max_g = largest window peak_g of the telemetry."""
-    fl = C.FLAG_MPU_ERR if fault_type == "dropout" else 0
-    if crack_at_rail(crack_mm): fl |= C.FLAG_CRACK_ERR
-    if not fl & C.FLAG_MPU_ERR and peak_max_g >= C.SHOCK_G_RULE: fl |= C.FLAG_SHOCK
-    return fl
-
-
-# ---------------------------------------------------------------- dataset
-def build(seed, feat, spectra=C.SPECTRA_DEFAULT, alpha_pos=False):
-    """Returns (rows, sequences, peak_max): peak_max = largest window peak of each telemetry (flag check only)."""
-=======
 def device_flags(fault_type, crack_mm, peak_max_g, peak_oor=False):
     """Telemetry flags = OR over its windows (contract v3): peak_max_g = largest window peak_g of the telemetry.
     peak_oor: B3/P6 bit7, f_hz = 0 on a non-degenerate window/telemetry (dominant peak outside [1,20] Hz)."""
@@ -120,7 +107,6 @@ def peak_oor_of_telemetry(feat, x, W, NW, f_hz, last_crest):
 def build(seed, feat, spectra=C.SPECTRA_DEFAULT, alpha_pos=False):
     """Returns (rows, sequences, peak_max, peak_oor): peak_max = largest window peak of each telemetry (flag
     check only), peak_oor = bit7 flag source (B3/P6)."""
->>>>>>> origin/main
     buildings = C.ALPHA_POS_BUILDINGS if alpha_pos else C.BUILDINGS
     rng = np.random.default_rng(seed)                 # signals
     rng_design = np.random.default_rng([seed, 1])     # schedule, variants, fault pools, episode placement
@@ -129,11 +115,7 @@ def build(seed, feat, spectra=C.SPECTRA_DEFAULT, alpha_pos=False):
     pools = G2.fault_pools(rng_design, plan)
     lo, hi = C.CRACK_RANGE_MM
     W, NW = C.WINDOW, C.TELEMETRY_EVERY_N_WINDOWS
-<<<<<<< HEAD
-    rows, seqs, peak_max, sid = [], [], [], 0
-=======
     rows, seqs, peak_max, peak_oor, sid = [], [], [], [], 0
->>>>>>> origin/main
     for bname, items in plan.items():
         b = buildings[bname]
         for it in items:
@@ -191,19 +173,12 @@ def build(seed, feat, spectra=C.SPECTRA_DEFAULT, alpha_pos=False):
                 f_hz = SF.telemetry_features(x)["f_hz"] if spectra == "avg4" else f["f_hz"]   # v3: mean spectrum
                 pk_max = max(float(np.max(np.abs(w - w.mean()))) for w in x.reshape(NW, W))
                 peak_max.append(pk_max)
-<<<<<<< HEAD
-                crack_mm = round(max(crack, 0.0), 3)
-                rows.append(dict(seq_id=sid, bldg=bname, seq=seq, ts_ms=START_MS + rel_ms, t_c=round(T, 2), rh=rh,
-                                 crack_mm=crack_mm, rms_g=f["rms_g"], peak_g=f["peak_g"], crest=f["crest"],
-                                 f_hz=round(f_hz, 4), flags=device_flags(ft or "none", crack_mm, pk_max),
-=======
                 oor = peak_oor_of_telemetry(feat, x, W, NW, f_hz, f["crest"])
                 peak_oor.append(oor)
                 crack_mm = round(max(crack, 0.0), 3)
                 rows.append(dict(seq_id=sid, bldg=bname, seq=seq, ts_ms=START_MS + rel_ms, t_c=round(T, 2), rh=rh,
                                  crack_mm=crack_mm, rms_g=f["rms_g"], peak_g=f["peak_g"], crest=f["crest"],
                                  f_hz=round(f_hz, 4), flags=device_flags(ft or "none", crack_mm, pk_max, oor),
->>>>>>> origin/main
                                  f_healthy_hz=round(fh, 4), regime=reg,
                                  fault_type=ft or "none", fault_sensor=C.FAULT_TYPES[ft][0] if ft else "none",
                                  shock_label=int(shock), state_label=2 if d_true >= C.D_DANGER else 1 if d_true >= C.D_SURVEILLANCE else 0,
@@ -213,11 +188,7 @@ def build(seed, feat, spectra=C.SPECTRA_DEFAULT, alpha_pos=False):
                              ts_end_ms=START_MS + (seq0 + n - 1) * C.ROW_MS,
                              fault_episodes=";".join(f"{k}@{s}-{e}" for k, s, e in eps)))
     assert all(len(p) == 0 for p in pools.values()), "fault pool not fully used"
-<<<<<<< HEAD
-    return pd.DataFrame(rows)[C.COLUMNS], pd.DataFrame(seqs)[SEQ_COLUMNS], np.array(peak_max)
-=======
     return pd.DataFrame(rows)[C.COLUMNS], pd.DataFrame(seqs)[SEQ_COLUMNS], np.array(peak_max), np.array(peak_oor)
->>>>>>> origin/main
 
 
 # ---------------------------------------------------------------- checks
@@ -229,11 +200,7 @@ def to_telemetry(r, node="node1", fw="edge-0.1.0"):
     return m
 
 
-<<<<<<< HEAD
-def run_checks_v3(df, sq, peak_max):
-=======
 def run_checks_v3(df, sq, peak_max, peak_oor):
->>>>>>> origin/main
     err = []
     if list(df.columns) != C.CONTRACT_COLUMNS: err.append(f"columns {list(df.columns)} != {C.CONTRACT_COLUMNS}")
     if (df.groupby("seq_id").split.nunique() > 1).any(): err.append("a seq_id appears in two splits")
@@ -272,15 +239,9 @@ def run_checks_v3(df, sq, peak_max, peak_oor):
     if ((df.fault_type == "none") != (df.fault_sensor == "none")).any(): err.append("fault_type inconsistent with fault_sensor")
     exp = np.where(df.d_true >= C.D_DANGER, 2, np.where(df.d_true >= C.D_SURVEILLANCE, 1, 0))
     if (df.state_label.to_numpy() != exp).any(): err.append("state_label inconsistent with d_true")
-<<<<<<< HEAD
-    recomputed = [device_flags(ft, c, p) for ft, c, p in zip(df.fault_type, df.crack_mm, peak_max)]
-    if (df["flags"].to_numpy() != np.array(recomputed)).any(): err.append("flags differ from the firmware rules")
-    if (df["flags"] & ~(C.FLAG_MPU_ERR | C.FLAG_CRACK_ERR | C.FLAG_SHOCK)).any(): err.append("unexpected flag bit")
-=======
     recomputed = [device_flags(ft, c, p, o) for ft, c, p, o in zip(df.fault_type, df.crack_mm, peak_max, peak_oor)]
     if (df["flags"].to_numpy() != np.array(recomputed)).any(): err.append("flags differ from the firmware rules")
     if (df["flags"] & ~(C.FLAG_MPU_ERR | C.FLAG_CRACK_ERR | C.FLAG_SHOCK | C.FLAG_PEAK_OOR)).any(): err.append("unexpected flag bit")
->>>>>>> origin/main
     deg = df.rms_g < G1.PARAMS["min_rms"]
     if (df.crest[deg] != 0).any() or (df.f_hz[deg] != 0).any(): err.append("degenerate window without crest = f_hz = 0")
     # every row must be a valid contract telemetry message: all flagged/fault/shock rows + every 10th row
@@ -310,13 +271,8 @@ COLUMN_DOC = {
     "rms_g": ("float", "g", "model input (edge feature 1)", "rms of the mean-removed LAST window of the telemetry"),
     "peak_g": ("float", "g", "model input (edge feature 2)", "max |x| of the mean-removed last window"),
     "crest": ("float", "1", "model input (edge feature 3)", "peak_g / rms_g; 0 if rms_g < 1e-6"),
-<<<<<<< HEAD
-    "f_hz": ("float", "Hz", "model input (edge feature 4)", "dominant frequency, Hann + log-parabola on bins 3..51 of the MEAN magnitude spectrum of the 4 windows (contract v3); 0 if the last window has rms_g < 1e-6. dataset_v3_last.csv: last window only (contract v2)"),
-    "flags": ("int", None, "gate (device field, not a default input)", "telemetry flags as the firmware sets them, OR over the 4 windows: bit0 MPU error (dropout), bit2 crack gauge at a rail, bit4 a window with peak_g >= 0.05 g without MPU error"),
-=======
     "f_hz": ("float", "Hz", "model input (edge feature 4)", "dominant frequency, Hann + log-parabola on bins 3..51 of the MEAN magnitude spectrum of the 4 windows (contract v3); 0 if the last window has rms_g < 1e-6 or if the dominant peak of the spectrum is outside 1-20 Hz (flag bit7, B3/P6). dataset_v3_last.csv: last window only (contract v2)"),
     "flags": ("int", None, "gate (device field, not a default input)", "telemetry flags as the firmware sets them, OR over the 4 windows: bit0 MPU error (dropout), bit2 crack gauge at a rail, bit4 a window with peak_g >= 0.05 g without MPU error, bit7 frequency peak outside [1,20] Hz in a window (f_hz = 0 if the telemetry peak is out of band)"),
->>>>>>> origin/main
     "f_healthy_hz": ("float", "Hz", "forbidden input (answer key)", "noise-free healthy frequency at t_c; evaluation only"),
     "regime": ("str", None, "label (sequence type)", "scenario of the whole sequence, not a row label; variants are in dataset_v3_sequences.csv"),
     "fault_type": ("str", None, "label", "injected sensor fault in this telemetry; none outside fault episodes"),
@@ -381,13 +337,8 @@ if __name__ == "__main__":
     check_contract()
     feat = G1.get_features(a.features, np.random.default_rng(a.seed + 1))
     check_telemetry_parity(np.random.default_rng(a.seed + 2))
-<<<<<<< HEAD
-    df, sq, peak_max = build(a.seed, feat, a.spectra, a.alpha_pos)
-    run_checks_v3(df, sq, peak_max); G2.run_checks_v2(df, sq); G2.summary(df, sq)
-=======
     df, sq, peak_max, peak_oor = build(a.seed, feat, a.spectra, a.alpha_pos)
     run_checks_v3(df, sq, peak_max, peak_oor); G2.run_checks_v2(df, sq); G2.summary(df, sq)
->>>>>>> origin/main
     out = Path(a.out) if a.out else OUT_DIR / out_name(a.spectra, a.alpha_pos)
     seq_out = out.with_name(out.stem + "_sequences.csv")
     out.parent.mkdir(parents=True, exist_ok=True)

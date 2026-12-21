@@ -66,10 +66,7 @@ try:
     pick = df[df.split != "train"].groupby(["split", "regime"]).seq_id.first().tolist()
     n_cmp = n_diff = n_warm_ok = n_warm = 0
     methods, schema_errs = set(), []
-<<<<<<< HEAD
     state_msgs = []
-=======
->>>>>>> origin/main
     for sid in pick:
         eng = fe.FogEngine.from_file(COMP_FILE, model=model, model_meta=meta)
         rows = df[df.seq_id == sid].sort_values("ts_ms").to_dict("records")
@@ -78,10 +75,7 @@ try:
             out = eng.handle(f"m2i2a/equipe21/{r['bldg']}/telemetry", json.dumps(msg(r)), r["ts_ms"])
             if out is None:
                 continue
-<<<<<<< HEAD
             state_msgs.append(out)
-=======
->>>>>>> origin/main
             schema_errs += vc.validate("fog_state", out)
             methods.add(out["method"].split(":")[0])
             if bool(t.ready[i]):
@@ -91,11 +85,8 @@ try:
             else:
                 n_warm += 1
                 n_warm_ok += int(out["method"].endswith("(model warm-up)"))
-<<<<<<< HEAD
     check(all(o.get("model_version") == meta["model_version"] for o in state_msgs),
           f"every fog/state message carries model_version {meta['model_version']}")
-=======
->>>>>>> origin/main
     check(n_cmp > 1000 and n_diff == 0,
           f"engine = offline model on {n_cmp} ready telemetries of {len(pick)} val/test sequences ({n_diff} differences)")
     check(n_warm > 0 and n_warm_ok == n_warm, f"warm-up: the rule decides on the {n_warm} telemetries before K valid windows")
@@ -118,7 +109,6 @@ try:
     empty = TMP / "empty"; empty.mkdir()
     check(fe.FogEngine.with_latest_model(COMP_FILE, models_dir=empty).model_version is None,
           "no metadata.json in MODELS_DIR -> the engine keeps the rule")
-<<<<<<< HEAD
     # 7. check_model_version: loads on version change, no-op otherwise
     eng2 = fe.FogEngine.from_file(COMP_FILE)          # rule only, model_version None
     check(eng2.model_version is None, "engine without a model has model_version None")
@@ -128,8 +118,6 @@ try:
     ok2 = fe.check_model_version(eng2, TMP / "models")
     check(ok2 is False, "check_model_version does nothing when the version is unchanged")
 
-=======
->>>>>>> origin/main
 finally:
     shutil.rmtree(TMP, ignore_errors=True)
 
