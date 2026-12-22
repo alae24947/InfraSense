@@ -3,14 +3,19 @@
 Two ways to decide the structural state, per building:
   - rule (default, and the fallback): d_hat = 1 - f_hz / f_exp(T) per valid window, median of the last K valid windows,
     state 2 if >= d_danger, 1 if >= d_surveillance, else 0 (ia/evaluation/fog_aggregation_study.py, DD-4);
-  - model (Jalon 3 task D4, Maroua): the state model chosen on validation in D3 (ia/training/select_fog_model.py,
+  - model (Jalon 3 task D4): the state model chosen on validation in D3 (ia/training/select_fog_model.py,
     published by retrain.py in MODELS_DIR). Its features come from fog_features.HistoryFeatures, built with the
     model's OWN compensation, K and L (metadata.json), so the Fog computes exactly what the model was trained on.
     Until K valid windows exist (warm-up, label_rule 4.6) the rule decides; method says which one decided:
     "model:fog-vN" or "median_K12 (model warm-up)".
 K = 12 telemetries (2 min at 10.24 s) is confirmed on dataset v3 (one row = one telemetry): select_fog_model.py
 compared K = 6, 12, 24 on validation (D4 recalibration, results_fog_state_v3_val.md).
-Hot reload of a new model version without restart: set_model() is the entry point (Kaouther, D4).
+Hot reload of a new model version without restart: set_model() is the entry point (D4).
+
+Start-up warm-up (team decision, 21 Dec): no decision is published for a building until it has K valid windows
+(K = 12, about 2 min). Before, the median of 1, 2 ... windows decided, so one bad window at start-up could raise
+Danger. Meanwhile handle() returns None (the previous retained fog/state stays on the broker) and warming(bldg)
+gives the progress. Shock alerts do not depend on this: the Edge sends them at once on <bldg>/alert.
 
 Valid window (label_rule.md section 3, is_flagged): no MPU error, no DHT error (T needed for compensation),
 no overflow, no shock, f_hz > 0. Every message is validated against the contract first (validate_contract.py).
@@ -25,7 +30,7 @@ SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_contract as vc  # noqa: E402
-import fog_model_io as fmio     # noqa: E402  model format fog-model-1 (Alae, D3/D8)
+import fog_model_io as fmio     # noqa: E402  model format fog-model-1 (D3/D8)
 
 FLAG_MPU, FLAG_DHT, FLAG_CRACK, FLAG_OVF, FLAG_SHOCK = 1, 2, 4, 8, 16
 INVALID_MASK = FLAG_MPU | FLAG_DHT | FLAG_OVF | FLAG_SHOCK
@@ -72,6 +77,11 @@ class FogEngine:
     @property
     def model_version(self):
         return self.model_meta["model_version"] if self.model is not None else None
+
+    def warming(self, bldg):
+        """(valid windows so far, K) while a building is warming up, else None."""
+        n = len(self.win[bldg]) if bldg in self.win else 0
+        return (n, self.k) if n < self.k else None
 
     def f_exp(self, bldg, t_c):
         c = self.comp[bldg]
@@ -125,7 +135,8 @@ class FogEngine:
         self.store and self.store.telemetry(bldg, m, valid, d_hat)
         feats = self.features.update(dict(m, bldg=bldg)) if self.model is not None else None
         w = self.win[bldg]
-        if not w:
+        if len(w) < self.k:                                    # warm-up: not enough valid windows to decide
+            self.stats["warming_up"] += 1
             return None
         d_med = statistics.median(x[0] for x in w)
         state = 2 if d_med >= self.d2 else 1 if d_med >= self.d1 else 0
@@ -148,7 +159,7 @@ class FogEngine:
 
 
 def check_model_version(eng, models_dir) -> bool:
-    """Hot reload (D4, Kaouther): if metadata.json of models_dir names another version than the loaded one, load it
+    """Hot reload (D4): if metadata.json of models_dir names another version than the loaded one, load it
     (sha256 and feature version checked by fmio.load) and return True; else False. Called every 60 s by the service."""
     latest = fmio.latest_metadata(models_dir)   # reads metadata.json
     if latest is None or eng.model_version == latest["model_version"]:

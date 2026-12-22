@@ -17,6 +17,9 @@ A route set to "-" switches that kind off (messages of that kind are marked done
 Every request also carries the header X-Message-Id = the message's msg_id. The Cloud stores a msg_id only once,
 so a message sent twice (the answer was lost after the Cloud had saved it) does not create two rows.
 Retry: 1, 2, 4, 8, 16, 30, 30 ... s while the Cloud is unreachable; the order of the outbox is kept.
+A message the Cloud refuses for its content (HTTP 400, 413, 422) can never succeed: it is marked refused (sent = 2,
+kept in the Fog SQLite with the error) and the queue goes on, so one bad message cannot block all the others.
+A wrong key (401/403) or a wrong route (404) is a setting to fix: those messages keep waiting.
 """
 import json
 import threading
@@ -26,6 +29,7 @@ import urllib.request
 
 BACKOFF_START_S = 1.0
 BACKOFF_MAX_S = 30.0
+REFUSED = {f"HTTP {c}" for c in (400, 413, 422)}   # content refused by the Cloud: retrying cannot help
 DEFAULT_ROUTES = {"telemetry": "/api/mesures", "alert": "/api/alertes", "state": "/api/etats", "status": "/api/statuts"}
 
 
@@ -42,7 +46,7 @@ class CloudSender:
         self.batch = batch
         self.backoff_s = BACKOFF_START_S
         self.down = False                    # True from the first failure until the next success (for the logs)
-        self.stats = {"sent": 0, "failed_tries": 0, "skipped_no_route": 0}
+        self.stats = {"sent": 0, "failed_tries": 0, "skipped_no_route": 0, "refused": 0}
         self._stop = threading.Event()
         self._wake = threading.Event()
         self._thread = None
@@ -95,6 +99,11 @@ class CloudSender:
                 self.stats["skipped_no_route"] += 1
                 continue
             err = self.post(kind, msg_id, payload)
+            if err in REFUSED:
+                self.store.outbox_mark_refused(row_id, err)  # kept in the Fog SQLite, not retried
+                self.stats["refused"] += 1
+                self.log(f"[CLOUD] {msg_id} refused by the Cloud ({err}): kept in the Fog SQLite, queue goes on")
+                continue
             if err:
                 self.store.outbox_mark_failed(row_id, err)
                 self.stats["failed_tries"] += 1

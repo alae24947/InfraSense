@@ -9,7 +9,10 @@ With a Cloud (CLOUD_URL set):
   2. GET /api/modele/edge (the Edge parameters, a cmd/model body). If its version was not published yet and it is a
      valid cmd_model message: publish it on m2i2a/equipe21/<bldg>/cmd/model, QoS 1, retained, for every building.
      The Edge applies it only if it is valid and newer than the running version (P20) and reports it in status.model.
-Without a Cloud: hot reload from the local MODELS_DIR (fog_engine.check_model_version, D4 Kaouther).
+  3. on_edge_online(bldg): when an Edge status "online" arrives, the current parameters are published again for that
+     building. Needed because a broker may not keep retained messages (broker.emqx.io, checked 21 Dec 2026): an ESP32
+     that connects later would never receive them. Harmless: the Edge ignores a version that is not newer (P20).
+Without a Cloud: hot reload from the local MODELS_DIR (fog_engine.check_model_version, D4).
 A failure (Cloud down, bad file) is logged and changes nothing: the Fog keeps the model it has.
 Standard library only (urllib).
 """
@@ -44,6 +47,7 @@ class ModelUpdater:
         self.poll_s, self.timeout_s, self.log = poll_s, timeout_s, log
         self.next_poll = 0.0                    # first poll at once
         self.edge_published = None              # version of the last cmd/model we published
+        self.edge_payload = None                # its payload, re-sent to an Edge that comes online
         self.stats = {"polls": 0, "model_updates": 0, "cmd_published": 0, "errors": 0}
 
     # ---- HTTP ---------------------------------------------------------------------------------------------------
@@ -130,6 +134,20 @@ class ModelUpdater:
         for b in self.buildings:
             self.publish(f"{PREFIX}/{b}/cmd/model", payload)
             self.log(f"[MODEL] published {PREFIX}/{b}/cmd/model (QoS 1, retained) {payload}")
-        self.edge_published = cmd["version"]
+        self.edge_published, self.edge_payload = cmd["version"], payload
         self.stats["cmd_published"] += 1
         return cmd["version"]
+
+    def on_edge_online(self, bldg, edge_model=None):
+        """An Edge node of bldg came online: send it the current parameters again (brokers without retain),
+        unless its status already reports that version (status.model)."""
+        if self.publish is None or self.edge_payload is None or edge_model == self.edge_published:
+            return False
+        try:
+            self.publish(f"{PREFIX}/{bldg}/cmd/model", self.edge_payload)
+        except OSError as e:
+            self.log(f"[MODEL] re-send to {bldg} failed ({e}); next poll or next online status retries")
+            return False
+        self.log(f"[MODEL] {bldg} Edge online: re-sent {PREFIX}/{bldg}/cmd/model {self.edge_payload}")
+        self.stats["cmd_resent"] = self.stats.get("cmd_resent", 0) + 1
+        return True
