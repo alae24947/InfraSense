@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# D6 "fini quand": Cloud stopped 2 minutes then restarted, NO message lost (Sabrina: Fog outbox, Kaouther: API dedup).
+# D6 "fini quand": Cloud stopped 2 minutes then restarted, NO message lost (Fog outbox, API dedup).
 # Real chain in Docker: edge_emulator.py (edge21) -> Mosquitto -> Fog container (outbox) -> Cloud container (SQLite).
 #   1. the emulator streams telemetry for ~4 min (+ 1 shock alert);
 #   2. 20 s in, the cloud container is stopped for OUTAGE_S (default 120 s), then started again;
@@ -9,7 +9,7 @@
 #   bash 02_Code_Source/scripts/test_cloud_restart.sh [OUT_DIR] [OUTAGE_S]     Exit 0 = all PASS.
 set -uo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$(cd "$SRC/.." && pwd)"
-OUT="${1:-$ROOT/03_Simulation/mqtt_logs/$(date +%F)_d6_cloud_restart}"; OUTAGE_S="${2:-120}"; mkdir -p "$OUT"
+OUT="${1:-$ROOT/03_Simulation/mqtt_logs/d6_cloud_restart_latest}"; OUTAGE_S="${2:-120}"; mkdir -p "$OUT"
 PY="${PYTHON:-$ROOT/.venv/Scripts/python}"; [ -x "$PY" ] || PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python
 cd "$SRC"
 set -a; . ./.env; set +a
@@ -23,7 +23,7 @@ log() { echo "[$(date -u +%T)] $*" | tee -a "$OUT/run.log"; }
 docker compose up -d mosquitto cloud fog >/dev/null 2>&1
 wait_health || { log "cloud not healthy"; exit 1; }
 sleep 3
-T0=$(( $(date +%s) * 1000 ))
+T0=$(($(date +%s) * 1000)); SINCE=$(date -u +%Y-%m-%dT%H:%M:%SZ)   # container logs of this test only
 BEFORE=$(api /api/compteurs); log "Cloud before: $BEFORE"
 
 N=240
@@ -53,8 +53,8 @@ r "alerts: Cloud +$(d alertes) = Fog queued $FOG_alert" "[ '$(d alertes)' = '$FO
 r "Fog decisions: Cloud +$(d etats) = Fog queued $FOG_state" "[ '$(d etats)' = '$FOG_state' ] && [ '$FOG_state' -gt 0 ]"
 r "status: Cloud +$(d statuts) = Fog queued $FOG_status" "[ '$(d statuts)' = '$FOG_status' ]"
 } | tee "$OUT/tests.txt"
-docker compose logs --no-color fog > "$OUT/fog.log" 2>&1
-docker compose logs --no-color cloud > "$OUT/cloud.log" 2>&1
+docker compose logs --no-color --since "$SINCE" fog > "$OUT/fog.log" 2>&1
+docker compose logs --no-color --since "$SINCE" cloud > "$OUT/cloud.log" 2>&1
 grep -E "\[CLOUD\]" "$OUT/fog.log" | head -20 >> "$OUT/run.log"
 P=$(grep -c '^PASS' "$OUT/tests.txt"); F=$(grep -c '^FAIL' "$OUT/tests.txt")
 echo "D6 SUMMARY: $P PASS, $F FAIL (logs in $OUT)" | tee -a "$OUT/tests.txt"

@@ -1,4 +1,4 @@
-"""Test of the Fog engine with a trained state model (Jalon 3 task D4, Maroua). No network. Exit 0 = all PASS.
+"""Test of the Fog engine with a trained state model (Jalon 3 task D4). No network. Exit 0 = all PASS.
 Usage: python 02_Code_Source/scripts/test_fog_engine_model.py    (needs 04_Donnees/dataset_v3.csv: generate_v3.py)
 
 1. A small model of the selected kind (fog_model_config.json, fewer iterations) is published with retrain.py into a
@@ -6,7 +6,9 @@ Usage: python 02_Code_Source/scripts/test_fog_engine_model.py    (needs 04_Donne
 2. Same decisions in training and in the Fog: dataset v3 sequences (one per regime, validation and test) replayed as
    JSON telemetry through the engine give, row by row, the SAME state as the model applied to the offline feature
    table of fog_dataset.py (the table used for selection and for the test score).
-3. Before K valid windows the rule decides and method says "model warm-up"; after, method = "model:fog-vN".
+3. Before K valid windows no decision is published (start-up warm-up, team decision 21 Dec); after, method =
+   "model:fog-vN". After a model swap the rule window is already full: the rule decides ("model warm-up") until the
+   new model has its own history (point 5).
 4. Every fog/state message validates against the contract (no schema change: method is a free string).
 5. set_model(None, None) goes back to the rule; set_model(model, meta) restarts the warm-up.
 6. Without any published model, with_latest_model falls back to the rule.
@@ -64,7 +66,7 @@ try:
     fb = meta["feature_builder"]
     tab = fd.build("v3", meta["compensation"], k=fb["k"], l_slope=fb["l_slope"], gate=fb["gate"], df=df)
     pick = df[df.split != "train"].groupby(["split", "regime"]).seq_id.first().tolist()
-    n_cmp = n_diff = n_warm_ok = n_warm = 0
+    n_cmp = n_diff = n_warm_ok = n_warm = n_none = 0
     methods, schema_errs = set(), []
     state_msgs = []
     for sid in pick:
@@ -74,6 +76,7 @@ try:
         for i, r in enumerate(rows):
             out = eng.handle(f"m2i2a/equipe21/{r['bldg']}/telemetry", json.dumps(msg(r)), r["ts_ms"])
             if out is None:
+                n_none += int(not bool(t.ready[i]))         # start-up warm-up: nothing published yet
                 continue
             state_msgs.append(out)
             schema_errs += vc.validate("fog_state", out)
@@ -89,8 +92,8 @@ try:
           f"every fog/state message carries model_version {meta['model_version']}")
     check(n_cmp > 1000 and n_diff == 0,
           f"engine = offline model on {n_cmp} ready telemetries of {len(pick)} val/test sequences ({n_diff} differences)")
-    check(n_warm > 0 and n_warm_ok == n_warm, f"warm-up: the rule decides on the {n_warm} telemetries before K valid windows")
-    check(not schema_errs and methods == {"model", "median_K12 (model warm-up)"},
+    check(n_none > 0 and n_warm == 0, f"start-up warm-up: no decision on the {n_none} telemetries before K valid windows")
+    check(not schema_errs and methods == {"model"},
           f"every fog/state message valid against the contract; methods {sorted(methods)}")
 
     # 5. switching models

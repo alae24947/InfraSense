@@ -25,6 +25,7 @@ class FakeCloud:
         self.lock = threading.Lock()
         self.received, self.duplicates = 0, 0
         self.ids = set()
+        self.refuse_ids = set()                       # msg_ids answered 422 (test of a refused message)
         self.by_route = {r: 0 for r in ROUTES}
         self.server = None
 
@@ -62,6 +63,8 @@ class FakeCloud:
                 except json.JSONDecodeError:
                     return self._answer(400, {"error": "not JSON"})
                 msg_id = self.headers.get("X-Message-Id", "")
+                if msg_id in fake.refuse_ids:             # test hook: content refused, like the real API's 422
+                    return self._answer(422, {"error": "invalid message"})
                 with fake.lock:
                     fake.received += 1
                     if msg_id and msg_id in fake.ids:

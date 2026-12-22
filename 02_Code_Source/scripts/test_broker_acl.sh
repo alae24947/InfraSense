@@ -4,7 +4,7 @@
 # Exit 0 = all 6 tests pass. Saves broker.log, sub_local.log, tests.txt as evidence.
 set -uo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$(cd "$SRC/.." && pwd)"
-OUT="${1:-$ROOT/03_Simulation/mqtt_logs/$(date +%F)_acl}"; mkdir -p "$OUT"
+OUT="${1:-$ROOT/03_Simulation/mqtt_logs/it6_acl_latest}"; mkdir -p "$OUT"
 set -a; . "$SRC/.env"; set +a
 C=infrasense21-mosquitto; T=m2i2a/equipe21/building1
 PY="${PYTHON:-$ROOT/.venv/Scripts/python}"; [ -x "$PY" ] || PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python3

@@ -1,4 +1,4 @@
-"""Tests of the Fog model pipeline (Jalon 3 D3 preparation + D8 retraining, Alae). No network. Exit 0 = all PASS.
+"""Tests of the Fog model pipeline (Jalon 3 D3 preparation + D8 retraining). No network. Exit 0 = all PASS.
 Usage: python 02_Code_Source/scripts/test_fog_model_pipeline.py      (needs 04_Donnees/dataset_v3.csv: generate_v3.py)
 
 1. Same function in training and in the Fog: dataset v3 rows replayed as JSON telemetry through fog_engine.FogEngine
@@ -48,7 +48,7 @@ df = dio.load("v3")
 
 # 1. live Fog vs shared features, on one sequence of each regime per split (val + test)
 pick = df[df.split != "train"].groupby(["split", "regime"]).seq_id.first().tolist()
-n_cmp = n_bad = 0
+n_cmp = n_bad = n_warm = 0
 for sid in pick:
     rows = df[df.seq_id == sid].sort_values("ts_ms").to_dict("records")
     eng = fe.FogEngine(COMP, k=ff.DEFAULT_K)
@@ -59,11 +59,14 @@ for sid in pick:
         f = hf.update(m)
         if out is None and f is None:
             continue
+        if out is None and f is not None and f["n_valid"] < eng.k:   # start-up warm-up (21 Dec): Fog silent, by design
+            n_warm += 1
+            continue
         n_cmp += 1
         if out is None or f is None or abs(out["resid_rel"] - round(f["d_med"], 5)) > 1e-9 \
                 or out["state"] != ff.rule_state(f["d_med"], ff.Compensation(COMP)) or out["n_valid"] != f["n_valid"]:
             n_bad += 1
-check(n_cmp > 1000 and n_bad == 0, f"fog_engine (live Fog) and fog_features agree on median, state and n_valid ({n_cmp} telemetries, {len(pick)} sequences, {n_bad} differences)")
+check(n_cmp > 1000 and n_bad == 0 and n_warm > 0, f"fog_engine (live Fog) and fog_features agree on median, state and n_valid ({n_cmp} telemetries, {len(pick)} sequences, {n_bad} differences; {n_warm} start-up telemetries with fewer than K valid windows: no decision, by design)")
 
 # 2. gate parity on every flag byte
 base = {"f_hz": 6.8, "t_c": 20.0}

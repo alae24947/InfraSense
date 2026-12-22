@@ -57,7 +57,7 @@
     },
     "metrics": {
       "type": "object", "required": ["val"],
-      "description": "validation only; test is scored once by Maroua's D3 evaluation, never by retrain.py",
+      "description": "validation only; test is scored once by the modelling role's D3 evaluation, never by retrain.py",
       "properties": {
         "val": {"type": "object", "required": ["f1_macro", "f1", "h1"]},
         "val_rule": {"type": "object", "description": "reference rule (median K) on the same rows"},

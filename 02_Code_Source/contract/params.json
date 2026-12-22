@@ -29,5 +29,5 @@
     "sampling_rate_hz": 50
   },
   "hann_definition": "w[i] = 0.5*(1-cos(2*pi*i/(N-1))), i=0..N-1 (symmetric); applied ONLY to the FFT input, not to rms/peak/crest",
-  "change_log": "v2: Hann + log-parabolic replace rectangular + parabolic after simulation test (max error 0.096 Hz -> 0.006 Hz) | v3 (14 Dec 2026, Alae, decision recorded in 04_Donnees/dataset_documentation/decisions.md): telemetry f_hz from the mean of the n_win magnitude spectra (proposal 4); flags = OR over the telemetry's windows. f_hz error std 0.638 -> 0.128 Hz on dataset v3 [I]"
+  "change_log": "v2: Hann + log-parabolic replace rectangular + parabolic after simulation test (max error 0.096 Hz -> 0.006 Hz) | v3 (14 Dec 2026, decision recorded in 04_Donnees/dataset_documentation/decisions.md): telemetry f_hz from the mean of the n_win magnitude spectra (proposal 4); flags = OR over the telemetry's windows. f_hz error std 0.638 -> 0.128 Hz on dataset v3 [I]"
 }

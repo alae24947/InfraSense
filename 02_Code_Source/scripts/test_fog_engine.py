@@ -58,6 +58,33 @@ check(st.count("reject") == 3 and e.stats["rejected"] == 3, "3 invalid messages 
 # 5 every decision validates against fog_state schema
 e, st, outs = run(telemetry_stream(30, 0.0, 0.1, seed=6))
 errs = [x for o in outs for x in vc.validate("fog_state", o)]
-check(not errs and len(outs) == 30, f"{len(outs)} fog/state messages valid against the contract")
+check(not errs and len(outs) == 30 - 11, f"{len(outs)} fog/state messages valid against the contract (30 telemetries, first decision at the 12th)")
+# 6 start-up warm-up (team decision 21 Dec): no decision before K = 12 valid windows; one bad window at start-up
+#   (f 25 % low, d_hat ~ 0.25) used to publish Danger at once; now the median of 12 windows sees through it
+stream = list(telemetry_stream(20, 0.0, 0.0, seed=7))
+stream[0] = dict(stream[0], f_hz=round(stream[0]["f_hz"] * 0.75, 4))
+e = FogEngine.from_file(COMP, k=12)
+got = [e.handle(T + "telemetry", json.dumps(m), 0) for m in stream]
+first = next(i for i, o in enumerate(got) if o)
+check(first == 11 and e.stats["warming_up"] == 11 and all(o["state"] == 0 for o in got if o),
+      f"warm-up: no decision before 12 valid windows (first at msg {first}); one bad start-up window raises no Danger")
+# 7 Jalon 3 option B alerts: the Edge alarm is rule OR model, the alert says which ("trigger"). The Fog accepts and
+#   stores rule / model / both and an alert of an older firmware (no trigger); it rejects a trigger on a non-shock
+#   alert and a rule trigger below the threshold (contract alert.schema.json + validate_contract.semantic).
+st = Store(":memory:"); e = FogEngine.from_file(COMP, store=st)
+base = {"schema": 1, "node": "node1", "bldg": "building1", "ts_ms": 1797975519860, "type": "shock", "threshold": 0.06,
+        "latency_us": 30286, "flags": 52}
+good_alerts = [dict(base, seq=0, value=0.04126859, trigger="model"), dict(base, seq=1, value=0.2504195, trigger="rule"),
+               dict(base, seq=2, value=0.16, trigger="both"), dict(base, seq=3, value=0.16)]
+bad_alerts = [dict(base, seq=4, type="test", value=0, threshold=0, trigger="model"),
+              dict(base, seq=5, value=0.04, trigger="rule")]
+for a in good_alerts + bad_alerts:
+    e.handle(T + "alert", json.dumps(a), 0)
+stored = [json.loads(r[0])["trigger"] if "trigger" in json.loads(r[0]) else None
+          for r in st.db.execute("SELECT raw FROM alert ORDER BY id")]
+check(e.stats["alert"] == 4 and stored == ["model", "rule", "both", None],
+      f"option B alerts accepted and stored with their trigger: {stored}")
+check(e.stats["rejected"] == 2 and st.count("reject") == 2,
+      "trigger on a test alert and rule trigger below the threshold rejected")
 print(f"\nFOG ENGINE: {sum(res)}/{len(res)} PASS")
 sys.exit(0 if all(res) else 1)

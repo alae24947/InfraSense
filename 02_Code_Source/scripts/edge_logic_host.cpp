@@ -117,9 +117,42 @@ int main(int argc, char** argv) {
   std::fprintf(log, "%salert %s\n", T, buf);
   build_alert(buf, sizeof buf, NODE_ID, BLDG, 2, 1796457615000ULL, "test", 0, 0, 0, FLAG_SYNTHETIC);
   std::fprintf(log, "%salert %s\n", T, buf);
+  check(std::strstr(buf, "trigger") == nullptr, "alert built without trigger has no trigger field (crack_jump, test, older shock)");
+  // option B alerts: rule+model above the threshold, model only below it (both must pass IT-1 --strict)
+  n = build_alert(buf, sizeof buf, NODE_ID, BLDG, 3, 1796457616000ULL, "shock", fs.peak_g, SHOCK_G_DEFAULT, 905,
+                  FLAG_SYNTHETIC | FLAG_SHOCK, shock_trigger_name(SHOCK_TRIG_BOTH));
+  std::fprintf(log, "%salert %s\n", T, buf);
+  check(n > 0 && std::strstr(buf, ",\"trigger\":\"both\"}") != nullptr, "shock alert carries trigger \"both\"", buf);
+  n = build_alert(buf, sizeof buf, NODE_ID, BLDG, 4, 1796457617000ULL, "shock", 0.0436302f, SHOCK_G_DEFAULT, 870,
+                  FLAG_SYNTHETIC | FLAG_SHOCK, shock_trigger_name(SHOCK_TRIG_MODEL));
+  std::fprintf(log, "%salert %s\n", T, buf);
+  check(n > 0 && std::strstr(buf, ",\"trigger\":\"model\"}") != nullptr, "model-only shock alert below the rule threshold", buf);
+  check(build_alert(buf, 60, NODE_ID, BLDG, 5, 1796457613500ULL, "shock", 0.1f, 0.05f, 1, 0, "model") == -1,
+        "too-small buffer for an alert with trigger is detected");
   build_status(buf, sizeof buf, NODE_ID, true, FW_VERSION, FW_VERSION, 1796457600000ULL); std::fprintf(log, "%sstatus %s\n", T, buf);
   build_status(buf, sizeof buf, NODE_ID, false, "", "", 0); std::fprintf(log, "%sstatus %s\n", T, buf);
   check(build_telemetry(buf, 40, m) == -1, "too-small buffer is detected (no truncated JSON sent)");
+
+  // 4b. option B alarm decision (edge_logic.h shock_decision): rule OR model, nothing on an invalid window
+  {
+    int bad = 0;
+    for (int ok = 0; ok < 2; ok++) for (int r = 0; r < 2; r++) for (int mp = 0; mp < 2; mp++) {
+      const uint8_t t = shock_decision(ok, r, mp);
+      const uint8_t want = !ok ? SHOCK_TRIG_NONE : (uint8_t)((r ? SHOCK_TRIG_RULE : 0) | (mp ? SHOCK_TRIG_MODEL : 0));
+      if (t != want) bad++;
+    }
+    check(bad == 0, "shock_decision truth table: alarm = rule OR model on a valid window, none on an invalid one");
+    check(shock_decision(true, false, 1) == SHOCK_TRIG_MODEL && shock_decision(true, true, 0) == SHOCK_TRIG_RULE &&
+          shock_decision(true, false, 0) == SHOCK_TRIG_NONE && shock_decision(false, true, 1) == SHOCK_TRIG_NONE,
+          "model alone raises the alarm; rule alone raises it; MPU error blocks both");
+    check(shock_decision(true, false, -1) == SHOCK_TRIG_NONE && shock_decision(true, false, 2) == SHOCK_TRIG_NONE,
+          "only model output 1 counts as a shock (no other value)");
+    check(!std::strcmp(shock_trigger_name(SHOCK_TRIG_RULE), "rule") && !std::strcmp(shock_trigger_name(SHOCK_TRIG_MODEL), "model") &&
+          !std::strcmp(shock_trigger_name(SHOCK_TRIG_BOTH), "both") && shock_trigger_name(SHOCK_TRIG_NONE) == nullptr,
+          "trigger names match alert.schema.json");
+    const float good[4] = {0.01f, 0.05f, 5.0f, 6.84f}, nanx[4] = {0.01f, NAN, 5.0f, 6.84f}, infx[4] = {0.01f, 0.05f, INFINITY, 6.84f};
+    check(features_finite(good) && !features_finite(nanx) && !features_finite(infx), "non-finite feature -> invalid window");
+  }
 
   // 5. cmd/model parser
   ModelParams cur{SHOCK_G_DEFAULT, CRACK_JUMP_MM_DEFAULT, TELEMETRY_EVERY_N_WINDOWS}, out = cur;

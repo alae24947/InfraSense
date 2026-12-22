@@ -1,4 +1,4 @@
-"""D10 (Sabrina): refusal tests of the Cloud API key (CdC 4.3 "authentification et contrôle d'accès").
+"""D10 : refusal tests of the Cloud API key (CdC 4.3 "authentification et contrôle d'accès").
 For EVERY protected route: no X-API-Key -> 401, wrong key -> 401, empty key -> 401, right key -> not 401.
 /health stays open (Docker healthcheck). Exit 0 = all PASS.
 
