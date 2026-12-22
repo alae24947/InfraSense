@@ -91,6 +91,24 @@ inline bool shock_rule(float peak_g, float shock_g) {
   return p >= s;
 }
 
+// Shock alarm of one window, Jalon 3 option B: rule OR compressed forest (edge_model_predict() == 1).
+// Chosen on validation (ia/training/results_edge_decision_v2.md): highest recall (0.992 vs 0.734 for the rule alone);
+// AND would lose every shock the rule misses. The rule stays because cmd/model tunes it (shock_g) and it does not
+// depend on what the forest learned from synthetic data. Cost: OR keeps the rule's false alarms (sensor-fault windows).
+// No decision on an invalid window (MPU6050 I2C error, or a non-finite feature): both detectors are skipped.
+constexpr uint8_t SHOCK_TRIG_NONE = 0, SHOCK_TRIG_RULE = 1, SHOCK_TRIG_MODEL = 2, SHOCK_TRIG_BOTH = 3;
+inline bool features_finite(const float x[4]) {
+  for (int i = 0; i < 4; i++) if (!isfinite(x[i])) return false;
+  return true;
+}
+inline uint8_t shock_decision(bool window_ok, bool rule_fired, int model_pred) {
+  if (!window_ok) return SHOCK_TRIG_NONE;
+  return (uint8_t)((rule_fired ? SHOCK_TRIG_RULE : 0) | (model_pred == 1 ? SHOCK_TRIG_MODEL : 0));
+}
+inline const char* shock_trigger_name(uint8_t t) {   // alert field "trigger" (contract alert.schema.json)
+  return t == SHOCK_TRIG_BOTH ? "both" : t == SHOCK_TRIG_MODEL ? "model" : t == SHOCK_TRIG_RULE ? "rule" : nullptr;
+}
+
 // Crack jump between two consecutive VALID readings (a reading at the rails is a sensor fault, not a crack).
 inline bool crack_jump_rule(float prev_mm, bool prev_ok, float now_mm, bool now_ok, float jump_mm, float* delta) {
   *delta = now_mm - prev_mm;
@@ -135,13 +153,16 @@ inline int build_telemetry(char* out, size_t n, const TelemetryIn& m) {
   return (k2 < 0 || (size_t)(k + k2) >= n) ? -1 : k + k2;
 }
 
+// trigger: "rule" | "model" | "both" for a shock alert (which detector fired), nullptr = field omitted (other types).
 inline int build_alert(char* out, size_t n, const char* node, const char* bldg, uint32_t seq, uint64_t ts_ms,
-                       const char* type, float value, float threshold, uint32_t latency_us, uint8_t flags) {
+                       const char* type, float value, float threshold, uint32_t latency_us, uint8_t flags,
+                       const char* trigger = nullptr) {
   int k = snprintf(out, n,
       "{\"schema\":1,\"node\":\"%s\",\"bldg\":\"%s\",\"seq\":%lu,\"ts_ms\":%llu,\"type\":\"%s\","
-      "\"value\":%.7g,\"threshold\":%.7g,\"latency_us\":%lu,\"flags\":%u}",
+      "\"value\":%.7g,\"threshold\":%.7g,\"latency_us\":%lu,\"flags\":%u%s%s%s}",
       node, bldg, (unsigned long)seq, (unsigned long long)ts_ms, type, (double)value, (double)threshold,
-      (unsigned long)latency_us, (unsigned)flags);
+      (unsigned long)latency_us, (unsigned)flags,
+      trigger ? ",\"trigger\":\"" : "", trigger ? trigger : "", trigger ? "\"" : "");
   return (k < 0 || (size_t)k >= n) ? -1 : k;
 }
 
