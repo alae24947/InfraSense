@@ -21,7 +21,6 @@ build/
 02_Code_Source/scripts/it8_host.out
 
 # Personal notes
-readme_alae_tasks.md
 
 # Regenerable dataset v2 CSVs (python 02_Code_Source/ia/dataset_generation/generate_v2.py).
 # dataset_v2_schema.json IS committed: 8 tests and make_test_data_h.py need it (P10).

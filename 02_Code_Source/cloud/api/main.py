@@ -1,6 +1,6 @@
 """InfraSense Cloud API (FastAPI + SQLite). Endpoint names follow the teacher's Annex F.5.
 
-B4 (Kaouther): /health, POST /api/mesures, POST /api/alertes, GET /api/etat, GET /api/modele/latest, API key.
+B4 : /health, POST /api/mesures, POST /api/alertes, GET /api/etat, GET /api/modele/latest, API key.
 D6 (Fog -> Cloud): POST /api/etats and /api/statuts, X-Message-Id dedup, GET /api/compteurs (no-loss test).
 D7 (dashboard):    GET /api/historique, /api/mesures, /api/alertes, /api/couches.
 D9 (model update): GET /api/modele/latest/metadata, /api/modele/versions, GET + POST /api/modele/edge.
@@ -163,6 +163,7 @@ def couches():
     try:
         c = db.counts(conn)
         per_b = db.latest_per_building(conn)
+        known = {b["bldg"]: db.last_edge_versions(conn, b["bldg"]) for b in per_b}   # survive an 'offline' status
     finally:
         conn.close()
     now = db.now_ms()
@@ -173,8 +174,9 @@ def couches():
     for b in per_b:
         st, tel = b["statut"], b["payload"]
         edges.append({"bldg": b["bldg"], "node": (st or {}).get("node") or (tel or {}).get("node"),
-                      "status": (st or {}).get("state", "unknown"), "fw": (st or {}).get("fw"),
-                      "model": (st or {}).get("model"),
+                      "status": (st or {}).get("state", "unknown"),
+                      "fw": (st or {}).get("fw") or known[b["bldg"]]["fw"],          # last known while offline
+                      "model": (st or {}).get("model") or known[b["bldg"]]["model"],
                       "last_message_ms": tel.get("ts_ms") if tel else None})
     fog_model = next((b["etat"].get("model_version") for b in per_b if b["etat"]), None)
     return {"now_ms": now,

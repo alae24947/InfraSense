@@ -1,4 +1,4 @@
-"""Cloud API tests (B4 Kaouther, extended D6/D7/D9/D10). Run from the repo root:
+"""Cloud API tests (B4 extended D6/D7/D9/D10). Run from the repo root:
     python -m pytest 02_Code_Source/cloud/api/tests -q
 Bodies are the contract examples (contract/examples), so the API is tested on real contract messages.
 """
@@ -146,3 +146,12 @@ def test_modele_edge_publish_newer_only():
     bad = {"schema": 1, "version": "edge-0.3.0", "params": {"wifi_pass": "x"}}
     assert client.post("/api/modele/edge", json=bad, headers=K).status_code == 422        # unknown param
     assert client.post("/api/modele/edge", json=cmd).status_code == 401
+
+
+def test_alerte_option_b_trigger_kept():
+    """Jalon 3 option B: a model-only shock alert (below the rule threshold) is stored with its trigger, as sent."""
+    a = ex("alert_model")
+    assert client.post("/api/alertes", json=a, headers=K).json() == {"ok": True, "duplicate": False}
+    got = [x for x in client.get("/api/alertes?bldg=building1", headers=K).json() if x["seq"] == a["seq"]]
+    assert len(got) == 1 and got[0]["trigger"] == "model" and got[0]["value"] < got[0]["threshold"]
+    assert client.get("/api/alertes", headers=K).json()[0]["trigger"] in ("model", "both")

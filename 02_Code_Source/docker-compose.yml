@@ -62,7 +62,7 @@ services:
       retries: 10
     restart: unless-stopped
 
-  dashboard:                             # D7 (Kenza): Streamlit, live MQTT as viewer21 (read-only ACL) + Cloud API
+  dashboard:                             # D7 : Streamlit, live MQTT as viewer21 (read-only ACL) + Cloud API
     build: { context: ., dockerfile: cloud/dashboard/Dockerfile }
     container_name: infrasense21-dashboard
     env_file: .env

@@ -1,4 +1,4 @@
-# Cloud API image (B4 Kaouther, fixed in D6). Build context = 02_Code_Source (see docker-compose.yml).
+# Cloud API image (B4 fixed in D6). Build context = 02_Code_Source (see docker-compose.yml).
 # Layout inside the image mirrors the repo, so main.py finds database/ and the contract validator:
 #   /app/cloud/api/main.py  /app/cloud/database/db.py  /app/contract/  /app/scripts/validate_contract.py
 FROM python:3.13-slim
