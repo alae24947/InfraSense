@@ -1,7 +1,7 @@
 {
   "dataset": "dataset_v1.csv",
   "generator": "02_Code_Source/ia/dataset_generation/generate_v1.py (seed 2027)",
-  "status": "FROZEN (v2 is the evaluation dataset, DD-7). Column order = Sabrina's 17 contract columns + d_true. Value vocabularies kept (decision DD-2 by Alae, data owner; not yet confirmed by Sabrina). Crack gauge 0-12 mm is v0 heritage [A]; v2 uses 0-5 mm provisional (DD-3).",
+  "status": "FROZEN (v2 is the evaluation dataset, DD-7). Column order = the project lead's 17 contract columns + d_true. Value vocabularies kept (decision DD-2 by data owner; not yet confirmed by). Crack gauge 0-12 mm is v0 heritage [A]; v2 uses 0-5 mm provisional (DD-3).",
   "row": "one raw 256-sample window (2.56 s at 100 Hz), features from the shared features.py; one row every 10 min inside a sequence",
   "observed_ranges": "measured on dataset_v1.csv seed 2027 (synthetic), not physical limits",
   "columns": [

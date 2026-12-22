@@ -1,12 +1,12 @@
 # Label rule and evaluation protocol (ALA-6), v1.1
 
-**Status:** proposal by Alae (data owner), 4 Dec 2026. **Maroua's written approval is pending.** Until she approves, this is the reference used by the generators, the shared loader and the documentation, not an agreed team rule.
+**Status:** proposal by the data role (data owner), 4 Dec 2026. **the modelling role's written approval is pending.** Until she approves, this is the reference used by the generators, the shared loader and the documentation, not an agreed team rule.
 **Applies to:** `dataset_v2.csv` (evaluation dataset, DD-7) and `dataset_v1.csv` (frozen); same columns and labels.
 **Implemented in:**
 - the generators (`generate_v1.py`, `generate_v2.py`), which stop if `state_label` does not follow section 2;
 - the shared loader `02_Code_Source/ia/data_preprocessing/dataset_io.py`, which validates files, adds the section 3 flags and selects inputs by name.
 
-**Maroua's training and evaluation code is not in the repo yet**, so compatibility with it cannot be tested. Sections 3 and 4 are written to be implemented through `dataset_io`.
+**the modelling role's training and evaluation code is not in the repo yet**, so compatibility with it cannot be tested. Sections 3 and 4 are written to be implemented through `dataset_io`.
 
 Tags: **[A]** assumption, **[C]** contract value, **[M]** / **[M-syn]** measured by a script on (synthetic) data.
 
@@ -50,7 +50,7 @@ Neither value is sourced. If they are tuned, that happens on validation only, th
 | `is_flagged` | `is_fault or shock_label == 1` | Windows the Fog must not use for the structural decision |
 | `is_damaged` | `state_label > 0` | Binary structural alarm |
 
-Shocks are flagged as well as faults. In a shock window `rms_g` and `peak_g` are dominated by the event, so the Fog should not mix it into a structural estimate. Maroua's pipeline also treats shocks as flagged (reported).
+Shocks are flagged as well as faults. In a shock window `rms_g` and `peak_g` are dominated by the event, so the Fog should not mix it into a structural estimate. The modelling role's pipeline also treats shocks as flagged (reported).
 
 ## 4. Evaluation protocol
 
@@ -94,6 +94,6 @@ Shocks are flagged as well as faults. In a shock window `rms_g` and `peak_g` are
 
 | Who | What | Status |
 |---|---|---|
-| Alae | Proposal, implementation, automatic checks | Done, 4 Dec 2026 |
-| Maroua | Written OK on sections 2 to 4, or requested changes | **Pending** |
-| Sabrina | Informed (labels are not contract fields) | Pending |
+| The data role | Proposal, implementation, automatic checks | Done, 4 Dec 2026 |
+| The modelling role | Written OK on sections 2 to 4, or requested changes | **Pending** |
+| The project lead | Informed (labels are not contract fields) | Pending |

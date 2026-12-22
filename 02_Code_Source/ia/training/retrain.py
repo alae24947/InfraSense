@@ -1,4 +1,4 @@
-"""Re-train and version the Fog structural-state model (Jalon 3 task D8, Alae's part).
+"""Re-train and version the Fog structural-state model (Jalon 3 task D8, part).
 
     python 02_Code_Source/ia/training/retrain.py --reason "first model"                      # -> fog_v1
     python 02_Code_Source/ia/training/retrain.py --extra-csv new.csv --reason "D8: drift ..."  # -> fog_v(N+1)
@@ -9,14 +9,14 @@ What it does, always the same way:
      in the v3 columns (for example a newly generated scenario), appended to the TRAIN split only, so validation
      stays fixed and versions remain comparable. Unlabelled Cloud data cannot be used to fit a supervised model.
   2. Fits the temperature compensation on train, builds the features with fog/anomaly_detection/fog_features.py
-     (the code the Fog runs), fits the estimator of fog_model_config.json (chosen by Maroua on validation, D3).
+     (the code the Fog runs), fits the estimator of fog_model_config.json (chosen by on validation, D3).
   3. Scores on VALIDATION only: macro-F1, F1 per class, H1, the reference rule on the same rows, and the
      label_rule.md 4.8 subsets (benign_crack H1, no_crack_gauge recall). Test is never touched here.
   4. Refuses to publish if validation macro-F1 drops by more than max_val_f1_drop versus the current model
      (same dataset only), unless --force.
   5. Writes models/fog_vN.joblib + fog_vN.json + metadata.json (fog_model_io.py, contract fog_model_metadata.schema.json)
      in --models-dir, the folder served by GET /api/modele/latest.
-The retraining CRITERION (when to call this script) is Maroua's part of D8.
+The retraining CRITERION (when to call this script) is the modelling role's part of D8.
 """
 import argparse
 import hashlib

@@ -177,7 +177,7 @@ def main():
         f"| Size of `model_edge.h` (C source text) | {size_b} bytes = **{size_b / 1024:.1f} KB** [M] |",
         f"| Parity C (compiled on PC, `g++ {' '.join(CXXFLAGS)}`) vs scikit-learn, validation | "
         f"**{same}/{len(va)}** identical predictions [M] |",
-        "| Flash / RAM on the ESP32 | *pending*: `pio run -e public` before/after the model (task D1, Kenza) |",
+        "| Flash / RAM on the ESP32 | *pending*: `pio run -e public` before/after the model (task D1) |",
         "| Inference time on the ESP32 | *pending*: `micros()` around `edge_model_predict()` in Wokwi (D1) [I] |",
         "",
         "The source text size is an upper bound of what the model adds to the firmware: comments and formatting "

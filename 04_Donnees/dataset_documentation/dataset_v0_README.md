@@ -1,6 +1,6 @@
 # dataset_v0.csv (frozen, not for final evaluation)
 
-**Status:** frozen. Kept only because Maroua's first pipeline used it (hand-off H4). **v1 (`../dataset_v1.csv`) is the only dataset used for evaluation** (decision D7).
+**Status:** frozen. Kept only because the modelling role's first pipeline used it (hand-off H4). **v1 (`../dataset_v1.csv`) is the only dataset used for evaluation** (decision D7).
 
 ## Content [M]
 - 960 rows, 15 columns, 24 sequences (train 16, val 4, test 4; 640 / 160 / 160 rows).

@@ -1,6 +1,6 @@
 # Z24 note (ALA-2): what the Z24 benchmark supports, and what it does not
 
-**Author:** Alae (Data role). **Sources accessed:** 4 December 2026.
+**Author:** data role. **Sources accessed:** 4 December 2026.
 **Bottom line.** **Z24 is a post-tensioned concrete box-girder bridge, not a masonry building.** It supports one part of the method, temperature compensation of natural frequencies, and nothing else. Its data cannot be redistributed, so it is **not** in this repo or in the final ZIP. It only sources the temperature assumptions of our generator.
 
 Tags: **[S]** sourced (citation given) · **[A]** assumption · **[M-syn]** measured on our synthetic data.

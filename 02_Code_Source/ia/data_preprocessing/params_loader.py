@@ -7,7 +7,7 @@ from pathlib import Path
 
 # 02_Code_Source/ia/data_preprocessing/params_loader.py -> parents[2] = 02_Code_Source
 PARAMS_FILE = Path(__file__).resolve().parents[2] / "contract" / "params.json"
-FEATURE_ORDER = ["rms_g", "peak_g", "crest", "f_hz"]          # fixed by Sabrina: firmware, generator, training
+FEATURE_ORDER = ["rms_g", "peak_g", "crest", "f_hz"]          # fixed by the project lead: firmware, generator, training
 
 
 def _find(d, names, label, default=None):
