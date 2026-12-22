@@ -1,0 +1,24 @@
+[FOG] decision: median rule K=12
+[CLOUD] sender started -> http://localhost:8000 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=C:/Users/I-TECH GLOBAL/AppData/Local/Temp/claude/s/370391083944/scratchpad/d9pub/fog_public.sqlite read_only=False cloud=http://localhost:8000
+[MODEL] Fog model updated from the Cloud: median rule -> fog-v1 (sha256 ok, 417870 bytes, no restart)
+[MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+[MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1996}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.1","ts_ms":2364}
+[FOG] building1 state=0 (Normal) CHANGED d_med=0.0194 f_med=6.6972 n_valid=1 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0195 f_med=6.696 n_valid=2 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0194 f_med=6.6972 n_valid=3 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0194 f_med=6.6972 n_valid=3 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0094 f_med=6.7654 n_valid=4 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0194 f_med=6.6972 n_valid=5 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=0.0094 f_med=6.7654 n_valid=6 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0006 f_med=6.8336 n_valid=7 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0010 f_med=6.8362 n_valid=8 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0006 f_med=6.8336 n_valid=9 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0010 f_med=6.8362 n_valid=10 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[CLOUD] stop: {'sent': 25, 'failed_tries': 0, 'skipped_no_route': 0}, still waiting in outbox: 0
+[MODEL] stop: {'polls': 10, 'model_updates': 1, 'cmd_published': 1, 'errors': 0, 'cmd_resent': 1}
+[FOG] stop: {'model_loads': 1, 'status': 3, 'telemetry': 11, 'flagged': 1}

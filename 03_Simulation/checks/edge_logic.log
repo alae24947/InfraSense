@@ -15,7 +15,16 @@ PASS crack +0.05 mm -> no alert
      telemetry 291 B: {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":1796457600000,"fw":"edge-0.2.0","rms_g":0.00493623,"peak_g":0.01162199,"crest":2.354426,"f_hz":6.8376,"t_c":21.50,"rh":54.0,"crack_mm":0.488,"flags":32,"n_win":4,"overflow":0,"sim":{"f_sim_hz":6.8297,"d":0.0000,"a_rms_g":0.0040}}
 PASS telemetry fits the MQTT buffer 
 PASS telemetry with DHT error (nulls) + crack rail + no clock 
+PASS alert built without trigger has no trigger field (crack_jump, test, older shock) 
+PASS shock alert carries trigger "both" {"schema":1,"node":"node1","bldg":"building1","seq":3,"ts_ms":1796457616000,"type":"shock","value":0.1607464,"threshold":0.05,"latency_us":905,"flags":48,"trigger":"both"}
+PASS model-only shock alert below the rule threshold {"schema":1,"node":"node1","bldg":"building1","seq":4,"ts_ms":1796457617000,"type":"shock","value":0.0436302,"threshold":0.05,"latency_us":870,"flags":48,"trigger":"model"}
+PASS too-small buffer for an alert with trigger is detected 
 PASS too-small buffer is detected (no truncated JSON sent) 
+PASS shock_decision truth table: alarm = rule OR model on a valid window, none on an invalid one 
+PASS model alone raises the alarm; rule alone raises it; MPU error blocks both 
+PASS only model output 1 counts as a shock (no other value) 
+PASS trigger names match alert.schema.json 
+PASS non-finite feature -> invalid window 
 PASS cmd/model accept: README Step 1a downlink (ok)
 PASS cmd/model accept: params applied (ok)
 PASS cmd/model accept: any key order + spaces (ok)
@@ -35,4 +44,4 @@ PASS accepted params update only the given keys
 
 EDGE LOGIC: all PASS (0 FAIL)
 
-LOG C:/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/checks/edge_messages.log: 10 accepted, 0 rejected (0 on cmd/model)
+LOG C:/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/checks/edge_messages.log: 12 accepted, 0 rejected (0 on cmd/model)

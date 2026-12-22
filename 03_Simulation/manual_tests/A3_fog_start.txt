@@ -1,0 +1,4 @@
+infrasense21-fog  | [FOG] decision: model fog-v1
+infrasense21-fog  | [CLOUD] sender started -> http://cloud:8000 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
+infrasense21-fog  | [FOG] connected mosquitto:1883 rc=Success K=12 db=/data/fog.sqlite read_only=False cloud=http://cloud:8000
+infrasense21-fog  | [FOG] building1 warming up: 1/12 valid windows, no decision yet

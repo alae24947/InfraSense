@@ -1,0 +1,14 @@
+[16:17:20] Cloud before: {"mesures":1961,"alertes":26,"etats":1879,"statuts":128,"last_received_ms":1797956231196}
+[16:17:20] emulator: 240 telemetry, 1 per second, shock at #30
+[16:17:40] STOP cloud for 120 s
+[16:19:43] Fog outbox waiting during the outage: 246
+[16:19:43] START cloud
+[16:21:23] Cloud after:  {"mesures":2201,"alertes":27,"etats":2119,"statuts":130,"last_received_ms":1797956481502}
+D6 Cloud restart test 2026-12-22T16:21:26Z, outage 120 s
+PASS messages waited in the Fog outbox while the Cloud was down (246)
+PASS Fog outbox empty after the restart (0 left)
+PASS telemetry: Cloud +240 = Fog queued 240
+PASS alerts: Cloud +1 = Fog queued 1
+PASS Fog decisions: Cloud +240 = Fog queued 240
+PASS status: Cloud +2 = Fog queued 2
+D6 SUMMARY: 6 PASS, 0 FAIL (logs in /c/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/mqtt_logs/2026-12-22_manual/d6_cloud_restart)

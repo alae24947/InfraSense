@@ -1,0 +1,24 @@
+f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=28942 us model=0 [M]
+[STATS] uptime=120s jitter n=11838 mean=10000.6 min=1995 max=18111 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30938 max=127475 us | alarm latency=0 us | stack free acq=2980 proc=3332 comm=2536 env=2156 B | heap=187556 | mqtt=1
+[TEL] seq=11 rms=0.00462 peak=0.0105 crest=2.278 f_hz=6.8286 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=27979 us model=0 [M]
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001-3E81 status_ok=1 sub_ok=1
+[TEL] seq=12 rms=0.00481 peak=0.0121 crest=2.505 f_hz=6.8429 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=29008 us model=0 [M]
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001-3E81 status_ok=1 sub_ok=1
+[RX] m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[CMD] applied edge-0.2.2 shock_g=0.060 crack_jump_mm=0.20 n_win=4
+[CMD] status re-published model=edge-0.2.2 ok=1
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001-3E81 status_ok=1 sub_ok=1
+[RX] m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[CMD] applied edge-0.2.3 shock_g=0.060 crack_jump_mm=0.20 n_win=4
+[RX] m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[CMD] rejected: version not newer
+[CMD] status re-published model=edge-0.2.3 ok=1
+[TEL] seq=13 rms=0.00498 peak=0.0131 crest=2.626 f_hz=6.8374 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=26770 us model=0 [M]
+[TEL] seq=14 rms=0.00497 peak=0.0117 crest=2.363 f_hz=6.8440 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=24234 us model=0 [M]
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001-3E81 status_ok=1 sub_ok=1
+[RX] m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[CMD] rejected: version not newer
+[TEL] seq=15 rms=0.00498 peak=0.0114 crest=2.290 f_hz=6.8348 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=38 infer=28474 us model=0 [M]
+[TEL] seq=16 rms=0.00494 peak=0.0099 crest=2.009 f_hz=6.8360 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=25427 us model=0 [M]
+[STATS] uptime=180s jitter n=17841 mean=10000.6 min=1995 max=18111 us | missed_ticks=0 overflow=0 msg_dropped=0 | infer last=30645 max=127475 us | alarm latency=0 us | stack free acq=2980 proc=3332 comm=2476 env=2156 B | heap=187580 | mqtt=1
+[TEL] seq=17 rms=0.00496 peak=0.0134 crest=2.706 f_hz=6.8298 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=36 infer=30306 us model=0 [M]

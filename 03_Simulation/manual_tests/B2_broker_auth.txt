@@ -1,0 +1,6 @@
+Connection error: Connection Refused: not authorised
+Error: The connection was refused
+no password: exit 5
+Connection error: Connection Refused: not authorised
+Error: The connection was refused
+wrong password: exit 5

@@ -1,0 +1,78 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.2.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+[MODEL] edge-rf8d6-v2 inference: 67669 us for 1000 calls, 67.67 us per call [I]
+[REPLAY] begin n=60 model=edge-rf8d6-v2
+[REPLAY] i=0 seq=105 class=2 shock=0 fault=2 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+[REPLAY] i=1 seq=105 class=2 shock=0 fault=1 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=2 seq=105 class=2 shock=0 fault=6 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=3 seq=105 class=2 shock=0 fault=6 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=4 seq=114 class=2 shock=0 fault=2 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=5 seq=114 class=2 shock=0 fault=1 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=6 seq=122 class=2 shock=0 fault=4 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=7 seq=122 class=2 shock=0 fault=4 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=8 seq=122 class=2 shock=0 fault=5 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=9 seq=122 class=2 shock=0 fault=5 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=10 seq=122 class=2 shock=0 fault=3 pred=0 expect=0 MATCH rule=1 alarm=rule [M]
+[REPLAY] i=11 seq=122 class=2 shock=0 fault=3 pred=0 expect=0 MATCH rule=1 alarm=rule [M]
+[REPLAY] i=12 seq=229 class=2 shock=0 fault=5 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=13 seq=229 class=2 shock=0 fault=3 pred=0 expect=0 MATCH rule=1 alarm=rule [M]
+[REPLAY] i=14 seq=229 class=2 shock=0 fault=2 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=15 seq=235 class=2 shock=0 fault=5 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=16 seq=235 class=2 shock=0 fault=1 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=17 seq=235 class=2 shock=0 fault=6 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=18 seq=235 class=2 shock=0 fault=6 pred=1 expect=0 KNOWN-FP rule=0 alarm=model [M]
+[REPLAY] i=19 seq=236 class=2 shock=0 fault=4 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=20 seq=106 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=21 seq=106 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=22 seq=108 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=23 seq=109 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=24 seq=110 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=25 seq=111 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=26 seq=117 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=27 seq=117 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=28 seq=121 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=29 seq=124 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=30 seq=229 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=31 seq=230 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=32 seq=230 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=33 seq=231 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=34 seq=232 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=35 seq=234 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=36 seq=235 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+WiFi OK ip=10.13.37.2
+[REPLAY] i=37 seq=240 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=38 seq=240 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=39 seq=248 class=0 shock=0 fault=0 pred=0 expect=0 MATCH rule=0 alarm=none [M]
+[REPLAY] i=40 seq=113 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=41 seq=113 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=42 seq=118 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=43 seq=118 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=44 seq=118 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=45 seq=118 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=0 alarm=model [M]
+[REPLAY] i=46 seq=123 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=47 seq=123 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=48 seq=123 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=49 seq=123 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=50 seq=232 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=51 seq=232 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=52 seq=232 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=53 seq=237 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=54 seq=237 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=55 seq=237 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=56 seq=237 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=57 seq=237 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=58 seq=242 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] i=59 seq=244 class=1 shock=1 fault=0 pred=1 expect=1 MATCH rule=1 alarm=both [M]
+[REPLAY] end model match=59 known_fp=1 mismatch=0 n=60 | alarm rule OR model tp=20 fp=4 fn=0 [M]

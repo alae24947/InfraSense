@@ -1,0 +1,45 @@
+infrasense21-fog  | [FOG] m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "online", "fw": "edge-0.2.0", "model": "edge-0.2.0", "ts_ms": 1797947946196}
+infrasense21-fog  | [MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06}}
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1148 f_med=6.045 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1148 f_med=6.0473 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1148 f_med=6.0473 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1148 f_med=6.0473 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1144 f_med=6.0489 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0631 f_med=6.3994 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) CHANGED d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=0.0141 f_med=6.7331 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) CHANGED d_med=0.0186 f_med=6.7017 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0208 f_med=6.6852 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0231 f_med=6.6701 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0231 f_med=6.6701 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] m2i2a/equipe21/building1/alert {"schema": 1, "node": "node1", "bldg": "building1", "seq": 0, "ts_ms": 1797947961835, "type": "shock", "value": 0.1620017, "threshold": 0.05, "latency_us": 0, "flags": 176}
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0272 f_med=6.6431 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0319 f_med=6.6097 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0358 f_med=6.583 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0380 f_med=6.5694 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0409 f_med=6.5503 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0449 f_med=6.5216 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0486 f_med=6.4963 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0523 f_med=6.4718 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=1 (Surveillance) d_med=0.0545 f_med=6.4577 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) CHANGED d_med=0.0570 f_med=6.4419 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0607 f_med=6.415 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0642 f_med=6.3892 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0668 f_med=6.3713 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0694 f_med=6.3543 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0694 f_med=6.3543 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] m2i2a/equipe21/building1/alert {"schema": 1, "node": "node1", "bldg": "building1", "seq": 1, "ts_ms": 1797947976933, "type": "shock", "value": 0.1610554, "threshold": 0.05, "latency_us": 0, "flags": 176}
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0742 f_med=6.323 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0781 f_med=6.2966 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0811 f_med=6.2759 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0842 f_med=6.2559 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0865 f_med=6.2394 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0911 f_med=6.2073 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0948 f_med=6.182 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.0989 f_med=6.1532 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=2 (Danger) d_med=0.1037 f_med=6.1211 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "offline"}

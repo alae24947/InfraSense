@@ -1,0 +1,69 @@
+2026-12-22T22:25:38: New connection from ::1:55162 on port 1883.
+2026-12-22T22:25:38: New client connected from ::1:55162 as auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (p4, c1, k60, u'fog21').
+2026-12-22T22:25:38: No will message specified.
+2026-12-22T22:25:38: Sending CONNACK to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (0, 0)
+2026-12-22T22:25:38: Received SUBSCRIBE from auto-2181C721-8BA4-D378-FE2E-A051CCA07954
+2026-12-22T22:25:38: 	m2i2a/equipe21/# (QoS 0)
+2026-12-22T22:25:38: auto-2181C721-8BA4-D378-FE2E-A051CCA07954 0 m2i2a/equipe21/#
+2026-12-22T22:25:38: Sending SUBACK to auto-2181C721-8BA4-D378-FE2E-A051CCA07954
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building1/status', ... (50 bytes))
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building1/fog/state', ... (200 bytes))
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building1/cmd/model', ... (61 bytes))
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building2/cmd/model', ... (61 bytes))
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building2/status', ... (50 bytes))
+2026-12-22T22:25:38: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r1, m0, 'm2i2a/equipe21/building2/fog/state', ... (202 bytes))
+2026-12-22T22:25:40: New connection from ::1:39106 on port 1883.
+2026-12-22T22:25:40: Sending CONNACK to auto-71EC33D7-613B-0955-A274-0D9B5E332170 (0, 5)
+2026-12-22T22:25:40: Client auto-71EC33D7-613B-0955-A274-0D9B5E332170 [::1:39106] disconnected: not authorised.
+2026-12-22T22:25:41: New connection from ::1:39112 on port 1883.
+2026-12-22T22:25:41: Sending CONNACK to auto-B86D1D7D-BE17-49C8-2C84-284DCDAD6E10 (0, 5)
+2026-12-22T22:25:41: Client auto-B86D1D7D-BE17-49C8-2C84-284DCDAD6E10 [::1:39112] disconnected: not authorised.
+2026-12-22T22:25:41: New connection from ::1:39116 on port 1883.
+2026-12-22T22:25:41: New client connected from ::1:39116 as auto-9E07561E-2E3E-661A-A0EA-5E279DC06FAD (p4, c1, k60, u'edge21').
+2026-12-22T22:25:41: No will message specified.
+2026-12-22T22:25:41: Sending CONNACK to auto-9E07561E-2E3E-661A-A0EA-5E279DC06FAD (0, 0)
+2026-12-22T22:25:41: Denied PUBLISH from auto-9E07561E-2E3E-661A-A0EA-5E279DC06FAD (d0, q0, r0, m0, 'm2i2a/equipe21/building1/fog/state', ... (13 bytes))
+2026-12-22T22:25:41: Received DISCONNECT from auto-9E07561E-2E3E-661A-A0EA-5E279DC06FAD
+2026-12-22T22:25:41: Client auto-9E07561E-2E3E-661A-A0EA-5E279DC06FAD [::1:39116] disconnected.
+2026-12-22T22:25:42: New connection from ::1:39118 on port 1883.
+2026-12-22T22:25:42: New client connected from ::1:39118 as auto-F5AA44BC-FCF9-93F5-BFDD-F2E14BDB4591 (p4, c1, k60, u'edge21').
+2026-12-22T22:25:42: No will message specified.
+2026-12-22T22:25:42: Sending CONNACK to auto-F5AA44BC-FCF9-93F5-BFDD-F2E14BDB4591 (0, 0)
+2026-12-22T22:25:42: Denied PUBLISH from auto-F5AA44BC-FCF9-93F5-BFDD-F2E14BDB4591 (d0, q0, r0, m0, 'm2i2a/equipe21/building1/cmd/model', ... (8 bytes))
+2026-12-22T22:25:42: Received DISCONNECT from auto-F5AA44BC-FCF9-93F5-BFDD-F2E14BDB4591
+2026-12-22T22:25:42: Client auto-F5AA44BC-FCF9-93F5-BFDD-F2E14BDB4591 [::1:39118] disconnected.
+2026-12-22T22:25:42: New connection from ::1:39130 on port 1883.
+2026-12-22T22:25:42: New client connected from ::1:39130 as auto-6703DF15-33FA-6E96-61C0-A6398FFAFE09 (p4, c1, k60, u'edge21').
+2026-12-22T22:25:42: No will message specified.
+2026-12-22T22:25:42: Sending CONNACK to auto-6703DF15-33FA-6E96-61C0-A6398FFAFE09 (0, 0)
+2026-12-22T22:25:42: Received PUBLISH from auto-6703DF15-33FA-6E96-61C0-A6398FFAFE09 (d0, q1, r0, m1, 'm2i2a/equipe21/building1/alert', ... (169 bytes))
+2026-12-22T22:25:42: Sending PUBLISH to equipe21-fog-1 (d0, q1, r0, m277, 'm2i2a/equipe21/building1/alert', ... (169 bytes))
+2026-12-22T22:25:42: Sending PUBLISH to equipe21-dash-1 (d0, q1, r0, m7, 'm2i2a/equipe21/building1/alert', ... (169 bytes))
+2026-12-22T22:25:42: Sending PUBLISH to auto-2181C721-8BA4-D378-FE2E-A051CCA07954 (d0, q0, r0, m0, 'm2i2a/equipe21/building1/alert', ... (169 bytes))
+2026-12-22T22:25:42: Sending PUBACK to auto-6703DF15-33FA-6E96-61C0-A6398FFAFE09 (m1, rc0)
+2026-12-22T22:25:42: Client auto-6703DF15-33FA-6E96-61C0-A6398FFAFE09 [::1:39130] disconnected: connection closed by client.
+2026-12-22T22:25:42: Received PUBACK from equipe21-dash-1 (Mid: 7, RC:0)
+2026-12-22T22:25:42: Received PUBACK from equipe21-fog-1 (Mid: 277, RC:0)
+2026-12-22T22:25:43: New connection from ::1:39136 on port 1883.
+2026-12-22T22:25:43: New client connected from ::1:39136 as auto-F488F062-97F7-7574-3868-B2BB33D7EF93 (p4, c1, k60, u'viewer21').
+2026-12-22T22:25:43: No will message specified.
+2026-12-22T22:25:43: Sending CONNACK to auto-F488F062-97F7-7574-3868-B2BB33D7EF93 (0, 0)
+2026-12-22T22:25:43: Received SUBSCRIBE from auto-F488F062-97F7-7574-3868-B2BB33D7EF93
+2026-12-22T22:25:43: 	m2i2a/equipe21/building1/cmd/model (QoS 0)
+2026-12-22T22:25:43: auto-F488F062-97F7-7574-3868-B2BB33D7EF93 0 m2i2a/equipe21/building1/cmd/model
+2026-12-22T22:25:43: Sending SUBACK to auto-F488F062-97F7-7574-3868-B2BB33D7EF93
+2026-12-22T22:25:43: Sending PUBLISH to auto-F488F062-97F7-7574-3868-B2BB33D7EF93 (d0, q0, r1, m0, 'm2i2a/equipe21/building1/cmd/model', ... (61 bytes))
+2026-12-22T22:25:43: Received DISCONNECT from auto-F488F062-97F7-7574-3868-B2BB33D7EF93
+2026-12-22T22:25:43: Client auto-F488F062-97F7-7574-3868-B2BB33D7EF93 [::1:39136] disconnected.
+2026-12-22T22:25:43: New connection from ::1:39146 on port 1883.
+2026-12-22T22:25:43: New client connected from ::1:39146 as auto-52F70D1B-720B-204C-76BF-4C5B7DB0FA87 (p4, c1, k60, u'viewer21').
+2026-12-22T22:25:43: No will message specified.
+2026-12-22T22:25:43: Sending CONNACK to auto-52F70D1B-720B-204C-76BF-4C5B7DB0FA87 (0, 0)
+2026-12-22T22:25:43: Denied PUBLISH from auto-52F70D1B-720B-204C-76BF-4C5B7DB0FA87 (d0, q0, r0, m0, 'm2i2a/equipe21/building1/cmd/model', ... (11 bytes))
+2026-12-22T22:25:43: Received DISCONNECT from auto-52F70D1B-720B-204C-76BF-4C5B7DB0FA87
+2026-12-22T22:25:43: Client auto-52F70D1B-720B-204C-76BF-4C5B7DB0FA87 [::1:39146] disconnected.
+2026-12-22T22:25:45: New connection from ::1:39160 on port 1883.
+2026-12-22T22:25:45: Sending CONNACK to auto-88318207-D313-1BF6-AD36-489A371607F2 (0, 5)
+2026-12-22T22:25:45: Client auto-88318207-D313-1BF6-AD36-489A371607F2 [::1:39160] disconnected: not authorised.
+2026-12-22T22:25:50: Received DISCONNECT from auto-2181C721-8BA4-D378-FE2E-A051CCA07954
+2026-12-22T22:25:50: Client auto-2181C721-8BA4-D378-FE2E-A051CCA07954 [::1:55162] disconnected.

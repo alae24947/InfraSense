@@ -1,0 +1,94 @@
+=== data tests (21)
+
+21/21 tests passed
+=== IT-1 contract self-test
+
+SELF-TEST: 30 checks, all PASS
+=== IT-8 desktop, clamp off
+SUMMARY: 14 PASS, 0 INFO, 0 FAIL
+IT-8 desktop (clamp0_float): PASS (0 FAIL)
+=== IT-8 desktop, clamp on (P5)
+SUMMARY: 14 PASS, 0 INFO, 0 FAIL
+IT-8 desktop (clamp1_float): PASS (0 FAIL)
+=== Edge logic host test + IT-1
+
+LOG C:/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/checks/edge_messages.log: 10 accepted, 0 rejected (0 on cmd/model)
+=== Fog engine unit test
+
+FOG ENGINE: 11/11 PASS
+=== Fog model pipeline (D3, D8)
+
+18/18 PASS
+=== Fog engine with model (D4)
+
+FOG ENGINE + MODEL: 10/10 PASS
+=== Retraining criterion (D8)
+
+RETRAIN CRITERION: 5/5 PASS
+=== Edge model header (B2)
+PASS trained model: typical shock -> shock
+MODEL_EDGE HOST: 7 PASS, 0 FAIL
+=== Edge replay model vs test_data (D2)
+[REPLAY] i=59 seq=244 class=1 shock=1 fault=0 pred=1 expect=1 PASS [M]
+[REPLAY] end pass=60 known_fp=1 fail=0 n=60 [M]
+=== 03_Simulation in sync with edge
+03_Simulation in sync with edge/
+=== Cloud API pytest (B4, D6, D7, D9)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 passed, 1 warning in 1.13s
+=== API key refusal (D10)
+PASS POST /api/statuts: right key -> 200 (accepted by the key check)
+D10 API REFUSAL: 32/32 PASS
+=== Fog outbox store-and-forward (D6)
+PASS 6d the sender logged the outage and the return
+SUMMARY: 11 PASS, 0 FAIL
+=== Fog -> Cloud chain + model update (D6, D9)
+
+FOG -> CLOUD CHAIN (D6, D9): 11/11 PASS
+=== D10 Docker stack up and healthy
+infrasense21-mosquitto   eclipse-mosquitto:2                                                       "/docker-entrypoint.…"   mosquitto   2 days ago       Up 34 hours (healthy)     0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp
+OK: stack healthy
+=== IT-6 broker auth + ACL
+PASS 5 IT-1 on sub_local.log: 0 rejected
+IT-6 SUMMARY: 6 PASS, 0 FAIL
+=== D10 TLS 8883 refuses no-cert/bad creds
+PASS D right CA + right credentials connects (control): connected
+TLS REFUSAL: 4/4 PASS
+=== D10 API key refusal on the container
+PASS POST /api/statuts: right key -> 200 (accepted by the key check)
+D10 API REFUSAL: 32/32 PASS
+=== D10 E2E emulator->Fog->Cloud (Docker)
+-- Dashboard health
+PASS dashboard health ok
+=== D6 Cloud container holds the Fog data
+PASS /api/etat?bldg=building1 has the latest Fog state: {"schema": 1, "bldg": "building1", "ts_ms": 1797956230846, "state": 2, "f_med_hz": 6.1582, "f_comp_hz": 6.1586, "resid_rel": 0.09823, "n_valid": 12, "method": "model:fog-v1", "model_version": "fog-v1"
+CLOUD DATA: 4/4 PASS
+=== D6 Cloud stopped 2 min, nothing lost
+PASS status: Cloud +2 = Fog queued 2
+D6 SUMMARY: 6 PASS, 0 FAIL (logs in /c/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/mqtt_logs/2026-12-22_manual/d6_cloud_restart)
+docker compose logs saved: /c/Users/I-TECH GLOBAL/Documents/InfraSense/03_Simulation/mqtt_logs/2026-12-22_manual/docker_compose.log
+
+PASS data tests (21)
+PASS IT-1 contract self-test
+PASS IT-8 desktop, clamp off
+PASS IT-8 desktop, clamp on (P5)
+PASS Edge logic host test + IT-1
+PASS Fog engine unit test
+PASS Fog model pipeline (D3, D8)
+PASS Fog engine with model (D4)
+PASS Retraining criterion (D8)
+PASS Edge model header (B2)
+PASS Edge replay model vs test_data (D2)
+PASS 03_Simulation in sync with edge
+PASS Cloud API pytest (B4, D6, D7, D9)
+PASS API key refusal (D10)
+PASS Fog outbox store-and-forward (D6)
+PASS Fog -> Cloud chain + model update (D6, D9)
+PASS D10 Docker stack up and healthy
+PASS IT-6 broker auth + ACL
+PASS D10 TLS 8883 refuses no-cert/bad creds
+PASS D10 API key refusal on the container
+PASS D10 E2E emulator->Fog->Cloud (Docker)
+PASS D6 Cloud container holds the Fog data
+PASS D6 Cloud stopped 2 min, nothing lost
+ALL CHECKS: 23 PASS, 0 FAIL (2026-12-22T16:21:30Z)

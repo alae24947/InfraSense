@@ -1,0 +1,5 @@
+{"ok":true,"version":"edge-0.2.2"}
+same version again: 409
+bad version text: 422
+infrasense21-fog  | [MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+infrasense21-fog  | [MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
