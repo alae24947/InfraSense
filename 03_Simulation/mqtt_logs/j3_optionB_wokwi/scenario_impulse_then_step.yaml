@@ -1,0 +1,26 @@
+name: 'Option B: impulse under the rule threshold, then a large step'
+version: 1
+author: 'InfraSense team 21'
+steps:
+  - wait-serial: 'MQTT connected'
+  - delay: 5000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.045
+  - delay: 30ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0
+  - delay: 9000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.3
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0
+  - delay: 12000ms

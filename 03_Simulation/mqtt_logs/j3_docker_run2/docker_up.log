@@ -1,0 +1,174 @@
+ Image infrasense21-dashboard Building 
+ Image infrasense21-cloud Building 
+ Image infrasense21-fog Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.62kB 0.1s done
+#1 DONE 0.1s
+
+#2 [fog internal] load build definition from Dockerfile
+#2 transferring dockerfile: 660B 0.1s done
+#2 DONE 0.1s
+
+#3 [cloud internal] load build definition from Dockerfile
+#3 transferring dockerfile: 803B 0.1s done
+#3 DONE 0.1s
+
+#4 [dashboard internal] load build definition from Dockerfile
+#4 transferring dockerfile: 415B 0.0s done
+#4 DONE 0.1s
+
+#5 [fog internal] load metadata for docker.io/library/python:3.13-slim
+#5 DONE 0.2s
+
+#6 [cloud internal] load .dockerignore
+#6 transferring context: 110B 0.0s done
+#6 DONE 0.1s
+
+#7 [dashboard 1/5] FROM docker.io/library/python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
+#7 resolve docker.io/library/python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
+#7 resolve docker.io/library/python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534 0.1s done
+#7 DONE 0.1s
+
+#8 [dashboard internal] load build context
+#8 transferring context: 8.97kB 0.1s done
+#8 DONE 0.1s
+
+#9 [cloud internal] load build context
+#9 transferring context: 59.44kB 0.1s done
+#9 DONE 0.1s
+
+#10 [fog internal] load build context
+#10 transferring context: 417.58kB 0.1s done
+#10 DONE 0.1s
+
+#11 [dashboard 3/5] COPY cloud/dashboard/requirements.txt .
+#11 CACHED
+
+#12 [dashboard 4/5] RUN pip install -r requirements.txt
+#12 CACHED
+
+#13 [dashboard 5/5] COPY cloud/dashboard/app.py .
+#13 CACHED
+
+#14 [cloud 4/8] RUN pip install -r cloud/requirements.txt
+#14 CACHED
+
+#15 [cloud 7/8] COPY cloud/api/main.py ./cloud/api/main.py
+#15 CACHED
+
+#16 [cloud 3/8] COPY cloud/requirements.txt cloud/requirements.txt
+#16 CACHED
+
+#17 [cloud 5/8] COPY contract ./contract
+#17 CACHED
+
+#18 [cloud 6/8] COPY scripts/validate_contract.py ./scripts/validate_contract.py
+#18 CACHED
+
+#19 [cloud 8/8] COPY cloud/database/db.py ./cloud/database/db.py
+#19 CACHED
+
+#20 [fog 4/8] RUN pip install -r requirements.txt
+#20 CACHED
+
+#21 [fog 3/8] COPY requirements.txt .
+#21 CACHED
+
+#22 [fog 2/5] WORKDIR /app
+#22 CACHED
+
+#23 [fog 5/8] COPY contract ./contract
+#23 CACHED
+
+#24 [cloud] exporting to image
+#24 exporting layers 0.0s done
+#24 exporting manifest sha256:eac10f65ff53c183ab690269378d6378cc2b7439b75536ab3a673f1fe97e18c3 0.0s done
+#24 exporting config sha256:996160b2493e67b1bcb086801b5d1dfd7574e99ea65ce138c658200fd27a9040 0.0s done
+#24 exporting attestation manifest sha256:cb0cc742f7c579e693dd33d43bde576b36601b661af0a70f6a984637b82ea3db
+#24 ...
+
+#25 [fog 6/8] COPY scripts ./scripts
+#25 DONE 0.2s
+
+#24 [cloud] exporting to image
+#24 exporting attestation manifest sha256:cb0cc742f7c579e693dd33d43bde576b36601b661af0a70f6a984637b82ea3db 0.2s done
+#24 exporting manifest list sha256:96a8bdd8211cc5e6c8738e0bbfaf5864aa84863e70a8ebdde35aae523d50dafb 0.1s done
+#24 naming to docker.io/library/infrasense21-cloud:latest
+#24 naming to docker.io/library/infrasense21-cloud:latest 0.0s done
+#24 unpacking to docker.io/library/infrasense21-cloud:latest 0.0s done
+#24 DONE 0.6s
+
+#26 [dashboard] exporting to image
+#26 exporting layers 0.0s done
+#26 exporting manifest sha256:0c420e419cc7bf6bad0e202848157585b5f3dc3c51f1f7a87299a41a0a4f1f18 0.0s done
+#26 exporting config sha256:4e9b7e8854b02aa7cd3ef141cb297237e933ee81a0787ff33ce56488900d36ee 0.0s done
+#26 exporting attestation manifest sha256:27dcf394e22a740a76458902d4df8c82ec76a58ddd0c4e3c73efbc4022e71ff4 0.1s done
+#26 exporting manifest list sha256:1318946d09491d85c06e35f11fbe567939b7a39ad3b17baabd39c9bc0b21c811 0.1s done
+#26 naming to docker.io/library/infrasense21-dashboard:latest 0.0s done
+#26 unpacking to docker.io/library/infrasense21-dashboard:latest 0.0s done
+#26 DONE 0.6s
+
+#27 [fog 7/8] COPY fog ./fog
+#27 DONE 0.4s
+
+#28 [fog 8/8] COPY ia/data_preprocessing ./ia/data_preprocessing
+#28 DONE 0.5s
+
+#29 [fog] exporting to image
+#29 ...
+
+#30 [dashboard] resolving provenance for metadata file
+#30 DONE 0.0s
+
+#31 [cloud] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#29 [fog] exporting to image
+#29 exporting layers 0.7s done
+#29 exporting manifest sha256:8a6452ee98fa290ec6084bcd3ba91e6343220426ad2a28e3c8ca836c14cbe9c6 0.0s done
+#29 exporting config sha256:353a52edb76136c3e04c3ca3f370f991a69791abb8dc4fe2327d59c190e165d8 0.0s done
+#29 exporting attestation manifest sha256:f91a185d525832d48ff60e6bfe11eee351d42b6c5b4d5a69bc246e7c4e7c6134
+#29 exporting attestation manifest sha256:f91a185d525832d48ff60e6bfe11eee351d42b6c5b4d5a69bc246e7c4e7c6134 0.1s done
+#29 exporting manifest list sha256:568e0701d5ca3c4d15472bdf4dd81b0a99fdf506476f6d2d0064262fce0e6dd8 0.0s done
+#29 naming to docker.io/library/infrasense21-fog:latest done
+#29 unpacking to docker.io/library/infrasense21-fog:latest
+#29 unpacking to docker.io/library/infrasense21-fog:latest 0.3s done
+#29 DONE 1.3s
+
+#32 [fog] resolving provenance for metadata file
+#32 DONE 0.0s
+ Image infrasense21-cloud Built 
+ Image infrasense21-dashboard Built 
+ Image infrasense21-fog Built 
+ Container infrasense21-dashboard Running 
+ Container infrasense21-mosquitto Running 
+ Container infrasense21-cloud Running 
+ Container infrasense21-fog Recreate 
+ Container infrasense21-fog Recreated 
+ Container infrasense21-cloud Waiting 
+ Container infrasense21-mosquitto Waiting 
+ Container infrasense21-mosquitto Healthy 
+ Container infrasense21-cloud Healthy 
+ Container infrasense21-fog Starting 
+ Container infrasense21-fog Started 
+check 1
+  mosquitto: healthy
+  cloud: healthy
+  fog: starting
+  dashboard: healthy
+check 2
+  mosquitto: healthy
+  cloud: healthy
+  fog: healthy
+  dashboard: healthy
+recheck after 6 s (crash-loop guard)
+  mosquitto: healthy
+  cloud: healthy
+  fog: healthy
+  dashboard: healthy
+NAME                     IMAGE                                                                     COMMAND                  SERVICE     CREATED             STATUS                    PORTS
+infrasense21-cloud       sha256:ec9fbbf1029b29d63a60ab5e958ea2492a2931d199fb0251249dd9328d60baf1   "uvicorn main:app --…"   cloud       About an hour ago   Up 13 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+infrasense21-dashboard   sha256:e8f3511f434023b0bdb27c887548edbb41d183801b4614461f315f564555e7b4   "streamlit run app.p…"   dashboard   26 minutes ago      Up 26 minutes (healthy)   0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+infrasense21-fog         infrasense21-fog                                                          "python fog/service/…"   fog         38 seconds ago      Up 33 seconds (healthy)   
+infrasense21-mosquitto   eclipse-mosquitto:2                                                       "/docker-entrypoint.…"   mosquitto   32 hours ago        Up 17 hours (healthy)     0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp
+OK: stack healthy

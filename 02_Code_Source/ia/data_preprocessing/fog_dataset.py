@@ -1,5 +1,5 @@
-"""Data loader and splits for the Fog structural-state model (Jalon 3 task D3, preparation part, Alae).
-Maroua's part (training, selection on validation, one test score) starts from here:
+"""Data loader and splits for the Fog structural-state model (Jalon 3 task D3, preparation part).
+The modelling role's part (training, selection on validation, one test score) starts from here:
 
     import fog_dataset as fd
     tab = fd.build("v3")                              # one row per telemetry: features + labels + subsets

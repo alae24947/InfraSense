@@ -1,4 +1,4 @@
-"""Task D3 (Jalon 3), Maroua's share: the ONE evaluation of the Fog state model on the TEST split (dataset v3).
+"""Task D3 (Jalon 3), the modelling role's share: the ONE evaluation of the Fog state model on the TEST split (dataset v3).
 
     python 02_Code_Source/ia/training/evaluate_fog_model_test.py --dry-run   # same pipeline on VALIDATION, writes nothing
     python 02_Code_Source/ia/training/evaluate_fog_model_test.py             # final test evaluation (once)
@@ -33,7 +33,7 @@ def main():
     if not a.dry_run and OUT.exists():
         sys.exit(f"{OUT.name} exists: the test split was already used once. Not running again.")
     cfg = json.loads(S.CONFIG.read_text(encoding="utf-8"))
-    if "Selected by Maroua" not in cfg.get("status", ""):
+    if "Selected on validation" not in cfg.get("status", ""):
         sys.exit("fog_model_config.json is still the placeholder: run select_fog_model.py first")
 
     df = dio.add_flags(dio.load("v3"))

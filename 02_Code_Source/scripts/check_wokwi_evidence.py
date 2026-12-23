@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SIM = ROOT / "03_Simulation"
 S = ROOT / "02_Code_Source" / "scripts"
-PUB = SIM / "mqtt_logs" / "2026-12-06_task2"   # Wokwi on broker.emqx.io, 6 Dec 2026 (Test A)
+PUB = SIM / "mqtt_logs" / "j2_wokwi_task2"   # Wokwi on broker.emqx.io, 6 Dec 2026 (Test A)
 
 # file -> list of (label, regex that must appear in the file)
 EXPECT = {

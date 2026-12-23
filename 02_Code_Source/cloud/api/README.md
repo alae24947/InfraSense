@@ -1,4 +1,4 @@
-# Cloud: API (B4 Kaouther, D6/D7/D9 Sabrina)
+# Cloud: API (B4 D6/D7/D9)
 
 FastAPI service, SQLite storage (`../database/db.py`). Routes, bodies and error codes: `../../contract/README.md`, section "Cloud REST API".
 

@@ -101,8 +101,10 @@ def main():
     if a.local:
         c.username_pw_set(env["FOG_USER"], env["FOG_PASSWORD"])
 
-    def publish_retained(topic, payload):
-        c.publish(topic, payload, qos=1, retain=True)
+    def publish_retained(topic, payload):   # raises if not sent: the updater then retries at its next poll
+        rc = c.publish(topic, payload, qos=1, retain=True).rc
+        if rc != mqtt.MQTT_ERR_SUCCESS:
+            raise OSError(f"MQTT publish {topic} failed rc={rc}")
 
     # D9: model update (Cloud -> Fog -> Edge); without a Cloud, hot reload from the local models folder (D4)
     updater = None if a.rule_only else ModelUpdater(
@@ -121,6 +123,17 @@ def main():
         out = eng.handle(msg.topic, msg.payload, time.time() * 1000)
         if msg.topic.endswith(("/alert", "/status")):
             log(f"[FOG] {msg.topic} {msg.payload.decode('utf-8', 'replace')}")
+        if updater and msg.topic.endswith("/status") and b'"online"' in msg.payload:   # D9: brokers without retain
+            try:
+                edge_model = json.loads(msg.payload).get("model")
+            except ValueError:
+                edge_model = None
+            updater.on_edge_online(msg.topic.split("/")[-2], edge_model)
+        if out is None and msg.topic.endswith("/telemetry"):
+            b = msg.topic.split("/")[-2]
+            w = eng.warming(b) if b in eng.comp else None
+            if w:
+                log(f"[FOG] {b} warming up: {w[0]}/{w[1]} valid windows, no decision yet")
         if out:
             b = out["bldg"]
             change = last_state.get(b) != out["state"]
@@ -140,7 +153,7 @@ def main():
     delay, next_try = 1.0, 0.0           # manual loop() never reconnects by itself: retry with backoff 1 -> 30 s
     try:
         while not a.max_seconds or time.time() - t0 < a.max_seconds:
-            if updater and updater.due():
+            if updater and updater.due() and c.is_connected():   # D9: cmd/model published before CONNACK is lost
                 updater.poll()           # same thread as the MQTT callbacks: the engine is never used concurrently
             rc = c.loop(timeout=0.5)
             if rc == mqtt.MQTT_ERR_SUCCESS:

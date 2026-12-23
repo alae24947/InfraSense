@@ -1,0 +1,1 @@
+{"schema":1,"node":"node1","bldg":"building1","seq":4,"ts_ms":1796457622580,"type":"shock","value":0.0436302,"threshold":0.05,"latency_us":870,"flags":48,"trigger":"model"}

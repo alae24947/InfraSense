@@ -2,13 +2,13 @@
 
 | File | Role |
 |---|---|
-| `fog_engine.py` | Decision per building: the **trained state model** of `MODELS_DIR` when one is published (Jalon 3 D4, `with_latest_model`, `set_model` for the hot reload), else the median rule below. With a model, features come from `fog_features.py` with the model's own compensation, K and L; before K valid windows the rule decides (`method` = `median_K12 (model warm-up)`, then `model:fog-vN`) |
+| `fog_engine.py` | Decision per building: the **trained state model** of `MODELS_DIR` when one is published (Jalon 3 D4, `with_latest_model`, `set_model` for the hot reload), else the median rule below. With a model, features come from `fog_features.py` with the model's own compensation, K and L; at start-up **no decision is published before K = 12 valid windows** (about 2 min; team decision of 21 Dec, so one bad window cannot raise Danger), then `model:fog-vN`; after a model swap the rule decides until the new model has its history (`median_K12 (model warm-up)`) |
 | `fog_features.py` | **Jalon 3 D3:** history features of the Fog model (`d_med, d_mad, d_slope_ph, t_c, crack_med, crack_slope_ph, valid_frac`), standard library only. The **same code** builds the training data (`ia/data_preprocessing/fog_dataset.py`); on 1 800 v3 telemetries its median and state equal `fog_engine.py`'s exactly [M-syn] |
 | `fog_model_io.py` | **Jalon 3 D3/D8:** model file format `fog-model-1` (`save`, `load` with sha256 + feature-version checks, `feature_builder`, `predict_state`). Format: `contract/README.md` |
 
 Test: `python 02_Code_Source/scripts/test_fog_model_pipeline.py` → **18/18 PASS** [M-syn].
 
-**Model in the engine (D4, Maroua):** `python 02_Code_Source/scripts/test_fog_engine_model.py` → **6/6 PASS**: a model published with `retrain.py` is loaded like the service does, and dataset v3 sequences replayed as JSON telemetry give **the same state as the offline evaluation** on every ready telemetry (0 differences on about 1 700), warm-up with the rule, every `fog/state` valid against the contract (`method` is a free string: no schema change), model switch and fallback to the rule. The service (`fog/service/fog_service.py`) loads the latest model at start (`--rule-only` to keep the rule) and now uses `compensation_v3.json`. Reload without restart and `model_version` in `fog/state`: Kaouther (D4), through `FogEngine.set_model()`.
+**Model in the engine (D4):** `python 02_Code_Source/scripts/test_fog_engine_model.py` → **6/6 PASS**: a model published with `retrain.py` is loaded like the service does, and dataset v3 sequences replayed as JSON telemetry give **the same state as the offline evaluation** on every ready telemetry (0 differences on about 1 700), no decision before K valid windows, every `fog/state` valid against the contract (`method` is a free string: no schema change), model switch and fallback to the rule. The service (`fog/service/fog_service.py`) loads the latest model at start (`--rule-only` to keep the rule) and now uses `compensation_v3.json`. Reload without restart and `model_version` in `fog/state`: the API role (D4), through `FogEngine.set_model()`.
 
 The method is that of `ia/evaluation/fog_aggregation_study.py`, selected on validation (decision D4):
 
@@ -21,7 +21,7 @@ The method is that of `ia/evaluation/fog_aggregation_study.py`, selected on vali
 5. **Output.** One `fog/state` message (QoS 1, retained) per telemetry.
 6. **Duplicates.** QoS 1 redeliveries with the same `seq` are stored once.
 
-Unit test: `python 02_Code_Source/scripts/test_fog_engine.py` → **10/10 PASS** [M, synthetic].
+Unit test: `python 02_Code_Source/scripts/test_fog_engine.py` → **11/11 PASS** [M, synthetic] (incl. the start-up warm-up: one bad first window raises no Danger).
 
 | Case | Result |
 |---|---|

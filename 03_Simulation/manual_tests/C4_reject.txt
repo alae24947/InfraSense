@@ -1,0 +1,1 @@
+[('m2i2a/equipe21/building1/telemetry', "<root>: 'node' is a required property")]

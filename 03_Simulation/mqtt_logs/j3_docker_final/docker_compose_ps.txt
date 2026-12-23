@@ -1,0 +1,5 @@
+NAME                     IMAGE                                                                     COMMAND                  SERVICE     CREATED          STATUS                        PORTS
+infrasense21-cloud       sha256:732a9a3199f7f0bfca8b5f535e2d23ee6672ff9e32642fcae90458f2159523c8   "uvicorn main:app --…"   cloud       31 minutes ago   Up About a minute (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+infrasense21-dashboard   sha256:db195cc6328bb6c0b43abbc6cff3edee96b135a2603dfd1b32e8c488d5ec1209   "streamlit run app.p…"   dashboard   16 minutes ago   Up 16 minutes (healthy)       0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+infrasense21-fog         sha256:6a95a1820f8759c0bdadfeed74f998e2c070b6a90ea4c07f54cff814fd570ee0   "python fog/service/…"   fog         30 minutes ago   Up 30 minutes (healthy)       
+infrasense21-mosquitto   eclipse-mosquitto:2                                                       "/docker-entrypoint.…"   mosquitto   2 days ago       Up 40 hours (healthy)         0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp, 0.0.0.0:8883->8883/tcp, [::]:8883->8883/tcp

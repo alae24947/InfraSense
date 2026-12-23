@@ -1,0 +1,12 @@
+[FOG] connected localhost:18831 rc=Success K=12 db=C:/Users/<user>/AppData/Local/Temp/claude/s/232071892888/scratchpad/reconn2/fog.sqlite read_only=True
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797260989396}
+[FOG] building1 state=0 (Normal) CHANGED d_med=-0.0008 f_med=6.8315 n_valid=1
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connection lost (The client is not currently connected.), reconnecting (next wait 2 s)
+[FOG] connection lost (The client is not currently connected.), reconnecting (next wait 1 s)
+[FOG] connected localhost:18831 rc=Success K=12 db=C:/Users/<user>/AppData/Local/Temp/claude/s/232071892888/scratchpad/reconn2/fog.sqlite read_only=True
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797260989396}
+[FOG] building1 state=0 (Normal) d_med=-0.0003 f_med=6.8284 n_valid=2
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] reconnect failed: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée
+[FOG] stop: {'status': 2, 'telemetry': 2}

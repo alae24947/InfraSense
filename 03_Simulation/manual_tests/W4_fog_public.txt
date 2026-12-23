@@ -1,0 +1,161 @@
+[FOG] decision: model fog-v1
+[CLOUD] sender started -> http://localhost:8000 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797951997535}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952007368}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952007968}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952009234}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 1/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952018634}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 2/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952030027}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 3/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952032729}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 4/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952049523}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 5/12 valid windows, no decision yet
+[FOG] building1 warming up: 6/12 valid windows, no decision yet
+[FOG] building1 warming up: 7/12 valid windows, no decision yet
+[FOG] building1 warming up: 8/12 valid windows, no decision yet
+[FOG] building1 warming up: 9/12 valid windows, no decision yet
+[FOG] building1 warming up: 10/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952107655}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] building1 warming up: 11/12 valid windows, no decision yet
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1797952115256}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.2","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.2","ts_ms":1797952115507}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.2","ts_ms":1797952122552}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952122872}
+[FOG] building1 state=0 (Normal) CHANGED d_med=-0.0020 f_med=6.8428 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0020 f_med=6.843 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952139764}
+[FOG] building1 state=0 (Normal) d_med=-0.0020 f_med=6.843 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0020 f_med=6.843 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0016 f_med=6.8401 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0011 f_med=6.8367 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952182561}
+[FOG] building1 state=0 (Normal) d_med=-0.0011 f_med=6.8367 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0011 f_med=6.8367 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952198332}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8385 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952208892}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797952216887}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":14861}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":15297}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797954030772}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (RemoteDisconnected: Remote end closed connection without response), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":1986}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":2044}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":2228}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":2044}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":2195}
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":4068,"type":"shock","value":0.1935801,"threshold":0.06,"latency_us":122472,"flags":244,"trigger":"rule"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] connection lost (The connection was lost.), reconnecting (next wait 1 s)
+[FOG] connected broker.emqx.io:1883 rc=Success K=12 db=../fog_public_manual.sqlite read_only=False cloud=http://localhost:8000
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":1797975316974,"type":"shock","value":0.1930819,"threshold":0.06,"latency_us":28634,"flags":180,"trigger":"rule"}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":2041}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":2226}
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":1797975519860,"type":"shock","value":0.04126859,"threshold":0.06,"latency_us":30286,"flags":52,"trigger":"model"}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":1,"ts_ms":1797975527538,"type":"shock","value":0.2504195,"threshold":0.06,"latency_us":27831,"flags":180,"trigger":"rule"}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[MODEL] update check failed (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), keeping fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.0","ts_ms":3883}
+[MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":4170}
+[FOG] building1 state=0 (Normal) d_med=-0.0011 f_med=6.8373 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":16794}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8382 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0011 f_med=6.8373 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797979776261}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8381 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":0,"ts_ms":1797979782880,"type":"shock","value":0.2175489,"threshold":0.06,"latency_us":31673,"flags":180,"trigger":"rule"}
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8381 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0013 f_med=6.8381 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0014 f_med=6.8393 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0014 f_med=6.8393 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":1,"ts_ms":1797979826402,"type":"shock","value":0.1855834,"threshold":0.06,"latency_us":30910,"flags":180,"trigger":"both"}
+[FOG] building1 state=0 (Normal) d_med=-0.0014 f_med=6.8393 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0017 f_med=6.8408 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0014 f_med=6.8393 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0017 f_med=6.8408 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0016 f_med=6.8407 n_valid=12 model=fog-v1
+[FOG] building1 state=0 (Normal) d_med=-0.0022 f_med=6.8443 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797979883347}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797979885212}
+[FOG] building1 state=0 (Normal) d_med=-0.0022 f_med=6.8443 n_valid=12 model=fog-v1
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"online","fw":"edge-0.2.0","model":"edge-0.2.3","ts_ms":1797979895496}
+[FOG] m2i2a/equipe21/building1/status {"schema":1,"node":"node1","state":"offline"}
+[MODEL] update check failed (TimeoutError: timed out), keeping fog-v1

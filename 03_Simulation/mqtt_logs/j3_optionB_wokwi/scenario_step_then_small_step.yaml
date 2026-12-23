@@ -1,0 +1,27 @@
+name: 'Option B shocks on the public firmware'
+version: 1
+author: 'InfraSense team 21'
+steps:
+  - wait-serial: 'MQTT connected'
+  - delay: 5000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.3
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0
+  - wait-serial: '[SHOCK] win='
+  - delay: 8000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.04
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0
+  - delay: 12000ms

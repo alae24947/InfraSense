@@ -9,12 +9,12 @@ Simulation only (Wokwi). Version `edge-0.1.0`, Jalon 2 prototype.
 | `firmware.ino` | FreeRTOS tasks, sensors, MQTT, alarm (Arduino core 2.x or 3.x) |
 | `config.h` | Pins, topics, build mode, local rules [A], injection constants [A]. Contract values [C] mirror `../contract/params.json` (D1) |
 | `features_edge.h` | The 4 features (`rms_g, peak_g, crest, f_hz`), same numbers as `ia/data_preprocessing/features.py` (IT-8) |
-| `edge_logic.h` | Hardware-free logic: vibration injection, error flags, alarm rules, JSON builders, `cmd/model` parser. The host test runs this exact code |
+| `edge_logic.h` | Hardware-free logic: vibration injection, error flags, alarm rules and the option B decision (`shock_decision`: rule OR model), JSON builders, `cmd/model` parser. The host test runs this exact code |
 | `secrets.h.example` | Template for `MODE_LOCAL`; `secrets.h` is git-ignored |
 | `platformio.ini`, `wokwi.toml`, `diagram.json` | PlatformIO build + VS Code Wokwi |
 | `it8_vectors.h` | Generated (`scripts/make_it8_vectors_h.py`): on-device IT-8 |
 | `test_data.h` | Data-side test header (ALA-7) for the Edge model replay (Jalon 3) |
-| `model_edge.h` | Generated (`ia/quantization/export_edge_model.py`, task B2): shock classifier, compressed random forest (8 trees, depth 6). `int edge_model_predict(const float x[4])`, x = `{rms_g, peak_g, crest, f_hz}`, 0 normal / 1 shock; interface in `../contract/README.md`. Host test: `scripts/run_model_edge_host.sh`. Not yet called by `firmware.ino` (task D1); not yet in `sync_wokwi.sh` |
+| `model_edge.h` | Generated (`ia/quantization/export_edge_model.py`, task B2): shock classifier, compressed random forest (8 trees, depth 6). `int edge_model_predict(const float x[4])`, x = `{rms_g, peak_g, crest, f_hz}`, 0 normal / 1 shock; interface in `../contract/README.md`. Host test: `scripts/run_model_edge_host.sh`. Called by `firmware.ino` in the `proc` task after the features, on every window, and **part of the alarm decision** (option B, below) (D1: +4 404 B Flash, about 60 to 68 µs per call on Wokwi [I]); copied to `03_Simulation/` by `sync_wokwi.sh` |
 
 `03_Simulation/` holds a copy for wokwi.com (`sketch.ino` = `firmware.ino`). Run `bash 02_Code_Source/scripts/sync_wokwi.sh` after every change; `--check` verifies the copy.
 
@@ -35,8 +35,8 @@ Simulation only (Wokwi). Version `edge-0.1.0`, Jalon 2 prototype.
 |---|---|---|---|---|---|
 | timer ISR | 1 | — | hardware timer 100 Hz | `vTaskNotifyGiveFromISR(acq)` only | — |
 | `acq` | 1 | 4 | task notification | MPU6050 X + `s_sim(t)` → 256-sample window → `qWin`; full queue → drop oldest, `overflow++`, flag bit 3 | 4 KB |
-| `proc` | 1 | 3 | `qWin` | `compute_features()`; shock rule `peak_g ≥ 0.05 g` → buzzer/LED, then QoS 1 alert; flags; telemetry every 4 windows → `qMsg` | 6 KB |
-| `comm` | 0 | 2 | `qMsg` + MQTT loop | The **only** Wi-Fi/MQTT user: telemetry QoS 0, alerts QoS 1 (PUBACK), LWT, reconnect with exponential backoff (1→30 s), `cmd/model`, serial commands | 6 KB |
+| `proc` | 1 | 3 | `qWin` | `compute_features()`; forest `edge_model_predict()`; alarm = rule `peak_g ≥ shock_g` (0.05 g default) **OR** forest → buzzer/LED, then QoS 1 alert with `trigger`; flags; telemetry every 4 windows → `qMsg` | 6 KB |
+| `comm` | 0 | 2 | `qMsg` + MQTT loop | The **only** Wi-Fi/MQTT user: telemetry QoS 0, alerts QoS 1 (PUBACK), LWT, reconnect with exponential backoff (1→30 s), `cmd/model` (applied only if newer, then `status` re-published with the new `model`), serial commands | 6 KB |
 | `env` | 0 | 1 | `vTaskDelayUntil` 2 s | DHT22 + both pots → `gEnv` under `envMutex`; error flags; crack-jump rule | 3 KB |
 
 The buzzer is switched off by a FreeRTOS software timer (`alarmOffTimer`, 3 s).
@@ -44,6 +44,29 @@ The buzzer is switched off by a FreeRTOS software timer (`alarmOffTimer`, 3 s).
 Two placement choices:
 - **Real-time path on core 1, network on core 0.** The DHT22 read disables interrupts for about 5 ms. It runs on core 0, so it can't delay the 100 Hz timer ISR on core 1 (P15).
 - **Local alarm before network.** `proc` turns on the buzzer before it queues the alert. The alarm works with the broker down (IT-7).
+
+## Shock alarm: rule OR model (Jalon 3 option B)
+
+For each window, `proc` computes the rule (`shock_rule`, `peak_g ≥ shock_g`) and the forest (`edge_model_predict`).
+
+- **Decision.** `shock_decision` in `edge_logic.h` raises the alarm if either fires, on a valid window only: no MPU6050 I2C error and finite features.
+- **What follows an alarm.** The alarm sets flag bit 4, switches on the buzzer and the LED, and sends a QoS 1 `shock` alert. The alert has `"trigger"`: `rule`, `model` or `both` (contract `alert.schema.json`). The alert keeps the 5 s cool-down.
+
+**Why OR.** The choice was made on the validation split (`ia/training/results_edge_decision_v2.md`):
+
+| Validation | Recall | False alarms |
+|---|---|---|
+| Rule only (Jalon 2) | 0.734 | 19 |
+| Model only | 0.992 | 4 |
+| **Rule OR model** | **0.992** | 23 |
+| Rule AND model | 0.734 | 0 |
+
+- **AND is rejected.** It would miss every shock the rule misses.
+- **The rule stays,** for two reasons:
+  - `cmd/model` tunes it (`shock_g`), which is the remote Edge update (F.5).
+  - It catches shocks outside what the forest learned. On Wokwi, of 4 accelX slider steps (0.19 to 0.25 g peak), the forest flagged only 1 and the rule all 4 (`03_Simulation/mqtt_logs/j3_optionB_wokwi/`).
+
+**Cost.** OR keeps the rule's false alarms. On the synthetic data, all of them are sensor-fault windows (spike faults): 19 of 2496 validation windows.
 
 ## Message flags (`flags`, contract `common.schema.json`)
 
@@ -89,10 +112,12 @@ Without typing: at 65 s after boot the firmware prints `[STATS]` once and captur
 
 **Expected serial output:**
 ```
+[MODEL] edge-rf8d6-v2 inference: … us for 1000 calls, … us per call [I]      (boot, model alone: D1, about 68 us on Wokwi)
 WiFi OK ip=…
 MQTT connected host=broker.emqx.io id=equipe21-node1-XXXX status_ok=1 sub_ok=1
+[CMD] applied edge-0.2.1 …  /  [CMD] status re-published model=edge-0.2.1 ok=1   (D9, only if a Fog sends newer parameters)
 [TEL] seq=0 … f_hz=6.84… (f_sim=6.8400) T=20.0 …
-[SHOCK] win=… peak_g=… buzzer latency=… us [I]
+[SHOCK] win=… trigger=rule|model|both peak_g=… shock_g=… rule=0|1 model=0|1 buzzer latency=… us [I]
 [ALERT q1] seq=0 ok=1 rtt=… ms [I]
 ```
 

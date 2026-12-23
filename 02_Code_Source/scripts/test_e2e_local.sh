@@ -4,7 +4,7 @@
 # Usage: bash 02_Code_Source/scripts/test_e2e_local.sh [OUT_DIR]   Exit 0 = all PASS.
 set -uo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$(cd "$SRC/.." && pwd)"
-OUT="${1:-$ROOT/03_Simulation/mqtt_logs/$(date +%F)_e2e_local}"; mkdir -p "$OUT"
+OUT="${1:-$ROOT/03_Simulation/mqtt_logs/e2e_local_latest}"; mkdir -p "$OUT"
 PY="${PYTHON:-$ROOT/.venv/Scripts/python}"; [ -x "$PY" ] || PY="$ROOT/.venv/bin/python"
 set -a; . "$SRC/.env"; set +a
 C=infrasense21-mosquitto

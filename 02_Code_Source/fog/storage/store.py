@@ -95,6 +95,11 @@ class Store:
         self._write("UPDATE outbox SET sent = 1, sent_ms = ?, tries = tries + 1, last_try_ms = ?, last_error = NULL "
                     "WHERE id = ?", (self.now(), self.now(), row_id))
 
+    def outbox_mark_refused(self, row_id, error):
+        """The Cloud refused the content (4xx other than key/route): out of the queue, kept with its error (sent = 2)."""
+        self._write("UPDATE outbox SET sent = 2, tries = tries + 1, last_try_ms = ?, last_error = ? WHERE id = ?",
+                    (self.now(), str(error)[:500], row_id))
+
     def outbox_mark_failed(self, row_id, error):
         self._write("UPDATE outbox SET tries = tries + 1, last_try_ms = ?, last_error = ? WHERE id = ?",
                     (self.now(), str(error)[:500], row_id))

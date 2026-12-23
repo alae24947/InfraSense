@@ -1,6 +1,6 @@
 # Dataset v3: one row = one telemetry (Jalon 3, task B1)
 
-**Author:** Alae (data owner), 14 Dec 2026. **Generator:** `02_Code_Source/ia/dataset_generation/generate_v3.py` + `gen_config_v3.py`, seed 2027.
+**Author:** The data role (data owner), 14 Dec 2026. **Generator:** `02_Code_Source/ia/dataset_generation/generate_v3.py` + `gen_config_v3.py`, seed 2027.
 **Fixes README P12:** in v1/v2 one row is one 2.56 s window every **600 s**. The live Fog receives one telemetry every **10.24 s**. K = 12 therefore meant 2 h of data in training, and 2 min in the Fog. In v3, one row is one telemetry, so K, delays and history features mean the same thing in training and in the Fog.
 
 Tags: [A] assumption, [C] contract, [S] sourced, [M-syn] measured by a script on synthetic data.
@@ -73,8 +73,8 @@ In avg4, `rms_g`, `peak_g` and `crest` stay those of the last window. Averaging 
 | v3_avg4 | **ewma K = 12** (selected by the rule) | 0.939 | 0.4 % | 0 % | 0.5 min |
 
 **Reading.**
-- **K = 12 with single windows passes the row-level limit (H1 ≤ 5 %) but not the operator's view.** One healthy 31-min sequence in three raises at least one false alarm. v2 hid this: its 48-row sequences gave fewer chances to raise one. This input is for **D4** (Maroua + Kaouther, "recalibrer K").
-- **Averaging 4 spectra is the bigger gain.** It removes the sequence false alarms at K = 12 and keeps the delay under a minute. This input is for the **contract v3 decision** (Sabrina + Yasmine).
+- **K = 12 with single windows passes the row-level limit (H1 ≤ 5 %) but not the operator's view.** One healthy 31-min sequence in three raises at least one false alarm. v2 hid this: its 48-row sequences gave fewer chances to raise one. This input is for **D4** ("recalibrer K").
+- **Averaging 4 spectra is the bigger gain.** It removes the sequence false alarms at K = 12 and keeps the delay under a minute. This input is for the **contract v3 decision** .
 - The "sequences with a false alarm" rate depends on sequence length, so do not compare it between v2 and v3.
 
 ## 4. Sensitivity variant α > 0 (README P23)

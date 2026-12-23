@@ -9,7 +9,7 @@ Rules (decisions in 04_Donnees/dataset_documentation/decisions.md, DD-9):
     faults are spread over all 6 fault types, every class over both buildings; deterministic selection (seed);
   - the 4 features in contract order (rms_g, peak_g, crest, f_hz) + labels; no forbidden column is exported
     except as a LABEL (labels are what the device result is compared with, never an input);
-  - the run fails if the data part exceeds the flash budget. The budget is PROVISIONAL [A] until Yasmine gives
+  - the run fails if the data part exceeds the flash budget. The budget is PROVISIONAL [A] until the firmware role gives
     the real limit (Edge model < 100 KB Flash reported; this table must stay a small fraction of it).
 """
 import argparse
@@ -108,7 +108,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-class", type=int, default=20)
     ap.add_argument("--seed", type=int, default=2027)
-    ap.add_argument("--flash-budget-kb", type=float, default=8.0, help="PROVISIONAL [A] until Yasmine's limit")
+    ap.add_argument("--flash-budget-kb", type=float, default=8.0, help="PROVISIONAL [A] until limit")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args()
     df = dio.load("v2")

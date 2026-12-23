@@ -79,8 +79,14 @@ def semantic(kind, msg, bldg=None):
             err.append("t_c/rh null iff flag bit 1 (DHT22 error)")
         if msg["crack_mm"] is None and not fl & 4:
             err.append("crack_mm null requires flag bit 2")
-    if kind == "alert" and msg["type"] == "shock" and msg["value"] < msg["threshold"]:
-        err.append("shock alert below its threshold")
+    if kind == "alert":
+        trig = msg.get("trigger")
+        if trig is not None and msg["type"] != "shock":
+            err.append("trigger is only allowed on a shock alert")
+        # Option B: a model-only shock may be below the rule threshold; the rule (absent trigger = older firmware,
+        # where only the rule existed) must not fire below it.
+        if msg["type"] == "shock" and trig in (None, "rule", "both") and msg["value"] < msg["threshold"]:
+            err.append("shock alert below its threshold although the rule fired")
     return err
 
 
@@ -112,6 +118,9 @@ def _mutants():
         ("telemetry seq string", "telemetry", lambda d: d.__setitem__("seq", "42")),
         ("alert bad type", "alert", lambda d: d.__setitem__("type", "fire")),
         ("alert shock below threshold", "alert", lambda d: d.__setitem__("value", 0.01)),
+        ("alert rule trigger below threshold", "alert", lambda d: d.update(value=0.01, trigger="rule")),
+        ("alert bad trigger", "alert", lambda d: d.__setitem__("trigger", "fog")),
+        ("alert trigger on a test alert", "alert", lambda d: d.update(type="test", value=0, threshold=0)),
         ("alert missing seq", "alert", lambda d: d.pop("seq")),
         ("status bad state", "status", lambda d: d.__setitem__("state", "sleeping")),
         ("cmd_model bad version", "cmd_model", lambda d: d.__setitem__("version", "1.0")),
@@ -126,7 +135,7 @@ def self_test():
     n = 0
     examples = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(EXAMPLES.glob("*.json"))}
     for name, msg in examples.items():
-        kind = "status" if name.startswith("status") else name
+        kind = "status" if name.startswith("status") else "alert" if name.startswith("alert") else name
         e = validate(kind, msg)
         n += 1
         print(f"{'PASS' if not e else 'FAIL'} example {name} accepted" + (f": {e}" if e else ""))
@@ -139,6 +148,10 @@ def self_test():
     d = copy.deepcopy(examples["telemetry"]); d.update(f_hz=0.0, flags=d["flags"] | 128)
     e = validate("telemetry", d); n += 1
     print(f"{'PASS' if not e else 'FAIL'} out-of-band telemetry (f_hz 0, bit7) accepted" + (f": {e}" if e else "")); ok &= not e
+    # option B: an alert without "trigger" (firmware before Jalon 3 option B, saved evidence logs) stays valid
+    d = copy.deepcopy(examples["alert"]); d.pop("trigger")
+    e = validate("alert", d); n += 1
+    print(f"{'PASS' if not e else 'FAIL'} shock alert without trigger (older firmware) accepted" + (f": {e}" if e else "")); ok &= not e
     for name, kind, mut in _mutants():
         base = "status_online" if kind == "status" else kind
         d = copy.deepcopy(examples[base]); mut(d)

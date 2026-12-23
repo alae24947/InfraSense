@@ -1,4 +1,5 @@
 PASS example alert accepted
+PASS example alert_model accepted
 PASS example cmd_model accepted
 PASS example fog_state accepted
 PASS example status_offline accepted
@@ -6,6 +7,7 @@ PASS example status_online accepted
 PASS example telemetry accepted
 PASS degenerate telemetry accepted
 PASS out-of-band telemetry (f_hz 0, bit7) accepted
+PASS shock alert without trigger (older firmware) accepted
 PASS mutant 'telemetry missing f_hz' rejected (<root>: 'f_hz' is a required property)
 PASS mutant 'telemetry extra field' rejected (<root>: Additional properties are not allowed ('pwd' was unexpected))
 PASS mutant 'telemetry wrong schema' rejected (schema: 1 was expected)
@@ -20,7 +22,10 @@ PASS mutant 'telemetry null t_c without bit 1' rejected (t_c/rh null iff flag bi
 PASS mutant 'telemetry flags > 255' rejected (flags: 256 is greater than the maximum of 255)
 PASS mutant 'telemetry seq string' rejected (seq: '42' is not of type 'integer')
 PASS mutant 'alert bad type' rejected (type: 'fire' is not one of ['shock', 'crack_jump', 'test'])
-PASS mutant 'alert shock below threshold' rejected (shock alert below its threshold)
+PASS mutant 'alert shock below threshold' rejected (shock alert below its threshold although the rule fired)
+PASS mutant 'alert rule trigger below threshold' rejected (shock alert below its threshold although the rule fired)
+PASS mutant 'alert bad trigger' rejected (trigger: 'fog' is not one of ['rule', 'model', 'both'])
+PASS mutant 'alert trigger on a test alert' rejected (trigger is only allowed on a shock alert)
 PASS mutant 'alert missing seq' rejected (<root>: 'seq' is a required property)
 PASS mutant 'status bad state' rejected (state: 'sleeping' is not one of ['online', 'offline'])
 PASS mutant 'cmd_model bad version' rejected (version: '1.0' does not match '^edge-[0-9]+\\.[0-9]+\\.[0-9]+$')
@@ -29,4 +34,4 @@ PASS mutant 'cmd_model shock_g too low' rejected (params/shock_g: 0.0 is less th
 PASS mutant 'fog_state bad state' rejected (state: 3 is not one of [0, 1, 2])
 PASS topic parsing
 
-SELF-TEST: 30 checks, all PASS
+SELF-TEST: 35 checks, all PASS

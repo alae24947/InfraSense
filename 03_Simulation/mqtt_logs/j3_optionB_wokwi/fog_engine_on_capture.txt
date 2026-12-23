@@ -1,0 +1,5 @@
+Fog engine (02_Code_Source/fog/anomaly_detection/fog_engine.py) fed with 03_Simulation/mqtt_logs/2026-12-22_optionB_wokwi/broker_impulse_then_step.log
+stats: {'status': 4, 'alert': 2, 'telemetry': 2, 'flagged': 2, 'warming_up': 2}
+stored alert seq=0 trigger=model value=0.04126859 threshold=0.06
+stored alert seq=1 trigger=rule value=0.2504195 threshold=0.06
+PASS Fog accepts and stores the Wokwi option B alerts (model, rule), 0 rejected

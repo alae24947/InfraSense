@@ -67,6 +67,7 @@ static volatile uint32_t gJitN = 0, gJitMin = UINT32_MAX, gJitMax = 0;
 static volatile uint64_t gJitSum = 0;
 static volatile uint32_t gInferUs = 0, gInferMaxUs = 0, gLastAlarmLatencyUs = 0;
 static volatile bool gMqttUp = false;
+static volatile bool gStatusDirty = false;   // D9: re-publish status (new model version) from the comm loop
 
 // ---------------------------------------------------------------- logging + chronogram trace
 static void slog(const char* fmt, ...) {
@@ -114,10 +115,11 @@ static void queueMsg(MsgKind kind, uint32_t seq, const char* payload) {
 static uint32_t gAlertSeq = 0;           // used by proc and env: protected by paramsMux
 static uint32_t nextAlertSeq() { portENTER_CRITICAL(&paramsMux); uint32_t s = gAlertSeq++; portEXIT_CRITICAL(&paramsMux); return s; }
 
-static void raiseAlert(const char* type, float value, float threshold, uint32_t latency_us, uint8_t flags) {
+static void raiseAlert(const char* type, float value, float threshold, uint32_t latency_us, uint8_t flags,
+                       const char* trigger = nullptr) {
   char b[MQTT_BUF - 64];
   uint32_t seq = nextAlertSeq();
-  build_alert(b, sizeof b, NODE_ID, BLDG, seq, nowMs(), type, value, threshold, latency_us, flags);
+  build_alert(b, sizeof b, NODE_ID, BLDG, seq, nowMs(), type, value, threshold, latency_us, flags, trigger);
   queueMsg(MSG_ALERT, seq, b);
 }
 
@@ -191,23 +193,31 @@ static void taskAcq(void*) {
 // ---------------------------------------------------------------- proc task (prio 3, core 1)
 static void taskProc(void*) {
 #if REPLAY_MODE
-  // D2: replay labelled rows from test_data.h (no sensors). Compares edge model vs shock_label.
+  // D2: replay labelled rows from test_data.h (no sensors). Compares edge model vs shock_label, and shows the option B
+  // alarm (rule OR model). Same code and output format as scripts/replay_edge_host.cpp (PC), compared line by line by
+  // scripts/check_replay_parity.py. KNOWN-FP = a sensor-fault row predicted as a shock (row 18), a real mismatch.
   {
-    int pass = 0, fail = 0;
+    int match = 0, known_fp = 0, other = 0, a_tp = 0, a_fp = 0, a_fn = 0;
     slog("[REPLAY] begin n=%d model=%s", TEST_DATA_N, EDGE_MODEL_VERSION);
     for (int i = 0; i < TEST_DATA_N; i++) {
       const test_row_t& r = TEST_DATA[i];
       const float x[EDGE_MODEL_N_FEATURES] = {r.rms_g, r.peak_g, r.crest, r.f_hz};
       const int pred = edge_model_predict(x);
       const int expect = (r.shock_label != 0) ? EDGE_MODEL_SHOCK : EDGE_MODEL_NORMAL; // edge model: shock only
-      const bool ok = (pred == expect);
-      if (ok) pass++; else fail++;
-      slog("[REPLAY] i=%d seq=%u class=%u shock=%u fault=%u pred=%d expect=%d %s [M]",
-           i, (unsigned)r.seq_id, (unsigned)r.edge_class, (unsigned)r.shock_label,
-           (unsigned)r.fault_type, pred, expect, ok ? "PASS" : "FAIL");
+      const bool rule = shock_rule(r.peak_g, SHOCK_G_DEFAULT);
+      const uint8_t trig = shock_decision(features_finite(x), rule, pred);
+      const char* status = "MATCH";
+      if (pred == expect) match++;
+      else if (r.edge_class == 2 && expect == EDGE_MODEL_NORMAL) { known_fp++; status = "KNOWN-FP"; }
+      else { other++; status = "MISMATCH"; }
+      if (trig != SHOCK_TRIG_NONE) { if (r.shock_label) a_tp++; else a_fp++; } else if (r.shock_label) a_fn++;
+      slog("[REPLAY] i=%d seq=%u class=%u shock=%u fault=%u pred=%d expect=%d %s rule=%d alarm=%s [M]",
+           i, (unsigned)r.seq_id, (unsigned)r.edge_class, (unsigned)r.shock_label, (unsigned)r.fault_type, pred, expect,
+           status, (int)rule, trig ? shock_trigger_name(trig) : "none");
       vTaskDelay(pdMS_TO_TICKS(5));
     }
-    slog("[REPLAY] end pass=%d fail=%d n=%d [M]", pass, fail, TEST_DATA_N);
+    slog("[REPLAY] end model match=%d known_fp=%d mismatch=%d n=%d | alarm rule OR model tp=%d fp=%d fn=%d [M]",
+         match, known_fp, other, TEST_DATA_N, a_tp, a_fp, a_fn);
   }
   for (;;) vTaskDelay(pdMS_TO_TICKS(1000));
 #else
@@ -224,7 +234,7 @@ static void taskProc(void*) {
     EdgeFeatures f = compute_features(w.x, &acc);
     uint32_t dt = micros() - t0; gInferUs = dt; if (dt > gInferMaxUs) gInferMaxUs = dt;   // [I] simulator timing
 
-    // D1: Edge shock model inference (model_edge.h). Decision/alarm remains the peak_g rule (contract).
+    // D1: Edge shock model inference (model_edge.h). Jalon 3 option B: it takes part in the alarm (shock_decision below).
     const float feat4[EDGE_MODEL_N_FEATURES] = {f.rms_g, f.peak_g, f.crest, f.f_hz};
     const int modelPred = edge_model_predict(feat4);
 
@@ -241,14 +251,17 @@ static void taskProc(void*) {
         slog("[WARN] float compare disagrees with shock_rule: peak_g=%.5f shock_g=%.3f float=%d int=%d (n=%lu)",
              f.peak_g, p.shock_g, (int)(pk >= th), (int)shockInt, (unsigned long)++nMismatch);
       } }
-    if (!(w.flags & FLAG_MPU_ERR) && shockInt) {
+    // Alarm = rule OR model on a valid window (edge_logic.h shock_decision, results_edge_decision_v2.md).
+    const uint8_t trig = shock_decision(!(w.flags & FLAG_MPU_ERR) && features_finite(feat4), shockInt, modelPred);
+    if (trig != SHOCK_TRIG_NONE) {
       flags |= FLAG_SHOCK;
       alarmOn();                                          // local alarm first, network second (IT-7)
       uint32_t lat = micros() - w.t_ready_us; gLastAlarmLatencyUs = lat;
       if (millis() - lastShockMs > ALARM_COOLDOWN_MS || lastShockMs == 0) {
         lastShockMs = millis();
-        raiseAlert("shock", f.peak_g, p.shock_g, lat, flags);
-        slog("[SHOCK] win=%lu peak_g=%.4f >= %.3f model=%d buzzer latency=%lu us [I]", (unsigned long)w.index, f.peak_g, p.shock_g, modelPred, (unsigned long)lat);
+        raiseAlert("shock", f.peak_g, p.shock_g, lat, flags, shock_trigger_name(trig));
+        slog("[SHOCK] win=%lu trigger=%s peak_g=%.4f shock_g=%.3f rule=%d model=%d buzzer latency=%lu us [I]",
+             (unsigned long)w.index, shock_trigger_name(trig), f.peak_g, p.shock_g, (int)shockInt, modelPred, (unsigned long)lat);
       }
     }
     telFlags |= flags;
@@ -317,6 +330,7 @@ static void onMqttMessage(String& topic, String& payload) {
   if (parse_cmd_model(payload.c_str(), running, cur, &next, ver, sizeof ver, &why)) {
     portENTER_CRITICAL(&paramsMux); gParams = next; memcpy(gModelVersion, ver, sizeof gModelVersion); portEXIT_CRITICAL(&paramsMux);
     slog("[CMD] applied %s shock_g=%.3f crack_jump_mm=%.2f n_win=%d", ver, next.shock_g, next.crack_jump_mm, next.telemetry_every_n_windows);
+    gStatusDirty = true;                                  // status.model = ver, sent by the comm loop (not from this callback)
   } else {
     slog("[CMD] rejected: %s", why);
   }
@@ -404,6 +418,14 @@ static void taskComm(void*) {
       else { nextTry = millis() + backoff; backoff = backoff * 2 > 30000 ? 30000 : backoff * 2; }   // exponential backoff
     }
     mqtt.loop();
+    if (gStatusDirty && mqtt.connected()) {               // D9: status.model shows the applied version
+      gStatusDirty = false;
+      char sb[200], model[24];
+      portENTER_CRITICAL(&paramsMux); memcpy(model, gModelVersion, sizeof model); portEXIT_CRITICAL(&paramsMux);
+      build_status(sb, sizeof sb, NODE_ID, true, FW_VERSION, model, nowMs());
+      bool ok = mqtt.publish(TOPIC_PREFIX "status", sb, true, 1);
+      slog("[CMD] status re-published model=%s ok=%d", model, ok);
+    }
     OutMsg m;
     trace(TR_COMM, 0);
     if (xQueueReceive(qMsg, &m, pdMS_TO_TICKS(50)) == pdTRUE) {
@@ -450,6 +472,14 @@ void setup() {
 #endif
        SIM_ENABLED);
   slog("MPU6050 %s", mpuInit() ? "OK" : "NOT FOUND (flag bit 0 on every window)");
+  {                                                       // D1: Edge model inference time alone (the [TEL] infer= is the features)
+    const float x[EDGE_MODEL_N_FEATURES] = {0.005f, 0.012f, 2.4f, 6.84f};
+    volatile int sink = 0; const int N = 1000;
+    uint32_t t0 = micros();
+    for (int i = 0; i < N; i++) sink += edge_model_predict(x);
+    uint32_t us = micros() - t0;
+    slog("[MODEL] %s inference: %lu us for %d calls, %.2f us per call [I]", EDGE_MODEL_VERSION, (unsigned long)us, N, us / (float)N);
+  }
 
 #ifdef IT8_REPLAY
   slog("IT8 begin n=%d md5=%s", IT8_N, IT8_VECTORS_MD5);

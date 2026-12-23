@@ -44,7 +44,7 @@ FAULT_TYPES = {                   # type: (sensor, unused probability kept for i
 }
 
 # Crack gauge full scale [A, provisional]. The only device-side value known to the team is the firmware mapping
-# ADC 0..4095 -> 0.0..5.0 mm reported by Yasmine (config.h in the repo is still empty; Sabrina's contract has a
+# ADC 0..4095 -> 0.0..5.0 mm reported by the firmware role (config.h in the repo is still empty; the project lead's contract has a
 # TODO). 12 mm in v1 was v0 heritage with no source. Non-fault readings stay below ~1.8 mm, so this value only sets
 # the out-of-range rails of 'crack_oor' and the clipping of 'drift'. Change it here if the contract fixes another value.
 CRACK_RANGE_MM = (0.0, 5.0)

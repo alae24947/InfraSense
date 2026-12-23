@@ -1,4 +1,4 @@
-"""D9 demo (Sabrina, Fog side; Yasmine checks the Edge side in Wokwi): end-to-end model update.
+"""D9 demo (Fog side; checks the Edge side in Wokwi): end-to-end model update.
 Publishes a NEW Fog model (retrain.py -> cloud/models, served by the Cloud) and NEW Edge parameters (POST
 /api/modele/edge, version = current + 1 patch), then waits until the Fog runs the new model (GET /api/couches).
 The Fog (container, or the PC service) polls the Cloud every 60 s, hot-swaps the model and publishes cmd/model

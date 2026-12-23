@@ -1,5 +1,5 @@
 {
-  "status": "Selected by Maroua on validation (D3, results_fog_state_v3_val.md): gradient boosting, without crack_mm, K=12. retrain.py only reads this file.",
+  "status": "Selected on validation (D3, results_fog_state_v3_val.md): gradient boosting, without crack_mm, K=12. retrain.py only reads this file.",
   "estimator": {
     "class": "sklearn.ensemble.HistGradientBoostingClassifier",
     "params": {

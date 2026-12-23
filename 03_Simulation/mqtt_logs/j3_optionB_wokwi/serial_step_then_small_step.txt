@@ -1,0 +1,26 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+InfraSense edge-0.2.0 node=node1 bldg=building1 mode=PUBLIC sim=1
+MPU6050 OK
+[MODEL] edge-rf8d6-v2 inference: 67594 us for 1000 calls, 67.59 us per call [I]
+tasks started: acq(4,c1) proc(3,c1) comm(2,c0) env(1,c0), timer 100 Hz, window 256, telemetry every 4 windows
+WiFi OK ip=10.13.37.2
+MQTT connected host=broker.emqx.io id=equipe21-node1-1001-4FE4 status_ok=1 sub_ok=1
+[RX] m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+[CMD] applied edge-0.2.3 shock_g=0.060 crack_jump_mm=0.20 n_win=4
+[CMD] status re-published model=edge-0.2.3 ok=1
+E (8348) ledc: ledc_get_duty(745): LEDC is not initialized
+[ALERT q1] seq=0 first attempt [I]
+[SHOCK] win=2 trigger=rule peak_g=0.1931 shock_g=0.060 rule=1 model=0 buzzer latency=28634 us [I]
+[ALERT q1] seq=0 delivered after 1 attempt(s) rtt=42 ms [I]
+[TEL] seq=0 rms=0.00474 peak=0.0123 crest=2.590 f_hz=0.0000 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=244 infer=26518 us model=0 [M]
+[TEL] seq=1 rms=0.00501 peak=0.0148 crest=2.962 f_hz=0.0000 (f_sim=6.8400) T=20.0 crack=0.000 d=0.000 flags=164 infer=27508 us model=0 [M]

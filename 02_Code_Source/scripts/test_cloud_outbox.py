@@ -85,6 +85,16 @@ def main():
     c = fake.counts()
     check("5 same X-Message-Id sent again: accepted, stored once",
           e1 is None and c["unique"] == before and c["duplicates"] == 1, str(c))
+
+    # 5b: a message the Cloud refuses (422) must not block the ones behind it; it stays in the Fog SQLite
+    fake.refuse_ids.add("state:building1:bad")
+    st.outbox_add("state", "state:building1:bad", state_msg(3))
+    st.outbox_add("state", "state:building1:after", state_msg(4))
+    sent, err = good.run_once()
+    row = st.db.execute("SELECT sent, last_error FROM outbox WHERE msg_id = 'state:building1:bad'").fetchone()
+    check("5b refused message (422): set aside (sent=2, error kept), the next one is sent, nothing waits",
+          sent == 1 and err is None and row == (2, "HTTP 422") and st.count("outbox", "sent = 0") == 0
+          and good.stats["refused"] == 1, f"sent={sent} err={err} row={row}")
     fake.stop()
 
     # 6: Cloud outage with the real background thread

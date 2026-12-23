@@ -1,0 +1,11 @@
+BEFORE
+{"mesures":1620,"alertes":21,"etats":1573,"statuts":74,"last_received_ms":1797948175191}
+ Container infrasense21-cloud Stopping 
+ Container infrasense21-cloud Stopped 
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=-0.0019 f_med=6.8409 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] building1 state=0 (Normal) d_med=-0.0016 f_med=6.8403 n_valid=12 model=fog-v1
+infrasense21-fog  | [FOG] m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "offline"}
+ Container infrasense21-cloud Starting 
+ Container infrasense21-cloud Started 
+AFTER
+{"mesures":1640,"alertes":21,"etats":1593,"statuts":76,"last_received_ms":1797948312444}

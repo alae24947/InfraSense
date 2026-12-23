@@ -1,0 +1,25 @@
+D1 Edge model footprint, 21 Dec 2026 [M]. pio run -e public, board esp32dev, platform espressif32@6.9.0 (Arduino core 2.x),
+PlatformIO 6.1.18, same firmware.ino; only model_edge.h differs.
+before = stub model_edge.h (b2aa9d7, firmware rule, no trees)    after = edge-rf8d6-v2 (8 trees, depth 6, 276 nodes)
+
+           RAM (static)                 Flash
+before     62360 B / 327680 (19.0 %)    847597 B / 1310720 (64.7 %)
+after      62360 B / 327680 (19.0 %)    852001 B / 1310720 (65.0 %)
+model      +0 B (tables are const: in Flash)   +4404 B
+
+Inference time of the model alone, on Wokwi (boot line of firmware.ino, mean of 1000 calls) [I]:
+  [MODEL] edge-rf8d6-v2 inference: 67720 us for 1000 calls, 67.72 us per call   (21 Dec, 03_Simulation/serial/d9_wokwi_cmd_model.txt)
+  [MODEL] edge-rf8d6-v2 inference: 59628 us for 1000 calls, 59.63 us per call   (22 Dec, online project, 03_Simulation/manual_tests/W1_wokwi_boot.txt)
+  => about 60 to 68 us per call: a simulator varies from run to run, hence [I].
+For comparison, the feature extraction (FFT, [TEL] infer=) takes about 27 ms per window on Wokwi [I].
+Note: the latest espressif32 (9.x, Arduino 3.x) gives other absolute numbers; the difference before/after is what D1 asks.
+
+Jalon 3 option B, 22 Dec 2026 [M]: the alarm becomes rule OR model (edge_logic.h shock_decision, alert field "trigger").
+Same toolchain (pio run -e public, espressif32@6.9.0, PlatformIO 6.1.18).
+           RAM (static)                 Flash
+option B   62360 B / 327680 (19.0 %)    852285 B / 1310720 (65.0 %)
+vs after   +0 B                         +284 B   (decision + trigger field; the model itself is unchanged)
+Inference time of the model alone, on Wokwi, option B firmware [I]:
+  [MODEL] edge-rf8d6-v2 inference: 67591 us for 1000 calls, 67.59 us per call   (22 Dec, 03_Simulation/mqtt_logs/j3_optionB_wokwi/)
+Window ready -> buzzer on, with the model in the decision (Wokwi [I], [SHOCK] lines): 27.8 to 30.3 ms over 3 alarms,
+  mostly the feature extraction (FFT); the model adds about 0.07 ms.

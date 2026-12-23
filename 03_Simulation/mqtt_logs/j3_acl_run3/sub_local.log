@@ -1,0 +1,9 @@
+m2i2a/equipe21/building1/status {"schema": 1, "node": "node1", "state": "offline"}
+m2i2a/equipe21/building1/fog/state {"schema": 1, "bldg": "building1", "ts_ms": 1797977113107, "state": 2, "f_med_hz": 6.045, "f_comp_hz": 6.0454, "resid_rel": 0.11481, "n_valid": 12, "method": "model:fog-v1", "model_version": "fog-v1"}
+m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+m2i2a/equipe21/building2/cmd/model {"schema":1,"version":"edge-0.2.3","params":{"shock_g":0.06}}
+m2i2a/equipe21/building2/status {"schema": 1, "node": "node1", "state": "offline"}
+m2i2a/equipe21/building2/fog/state {"schema": 1, "bldg": "building2", "ts_ms": 1797948062862, "state": 0, "f_med_hz": 9.0982, "f_comp_hz": 9.0972, "resid_rel": -0.00088, "n_valid": 12, "method": "model:fog-v1", "model_version": "fog-v1"}
+m2i2a/equipe21/building1/alert {"schema":1,"node":"node1","bldg":"building1","seq":3,"ts_ms":1796457612340,"type":"shock","value":0.152,"threshold":0.05,"latency_us":850,"flags":48,"trigger":"both"}
+
+Timed out

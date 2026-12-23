@@ -1,4 +1,4 @@
-"""Test of the retraining criterion of the Fog model (Jalon 3 task D8, Maroua). No network. Exit 0 = all PASS.
+"""Test of the retraining criterion of the Fog model (Jalon 3 task D8). No network. Exit 0 = all PASS.
 Usage: python 02_Code_Source/scripts/test_retrain_criterion.py   (needs 04_Donnees/dataset_v3.csv: generate_v3.py)
 
 A small model of the selected kind is published with retrain.py in a temporary MODELS_DIR, then the criterion

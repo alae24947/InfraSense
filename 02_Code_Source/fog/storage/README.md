@@ -22,10 +22,12 @@ python 02_Code_Source/fog/service/fog_service.py --local --cloud-url http://loca
 What goes in the outbox (D6): every **accepted** telemetry, alert and status (validated, not a QoS 1 duplicate) and every Fog decision, sent to `POST /api/mesures`, `/api/alertes`, `/api/statuts`, `/api/etats` with `X-Message-Id`. Model update (D9): `../service/model_updater.py`.
 
 Tests:
-- `python 02_Code_Source/scripts/test_fog_cloud_chain.py`: the REAL Cloud API + the Fog code, Cloud stopped mid-stream, nothing lost or doubled, model update and tampered model (10 checks);
+- `python 02_Code_Source/scripts/test_fog_cloud_chain.py`: the REAL Cloud API + the Fog code, Cloud stopped mid-stream, nothing lost or doubled, model update and tampered model (11 checks);
 - `bash 02_Code_Source/scripts/test_cloud_restart.sh`: the Docker stack, Cloud container stopped 2 minutes (D6 "fini quand").
 
-Test of the Fog → Cloud link without the real Cloud (10 checks, including a Cloud outage):
+A message the Cloud refuses for its content (HTTP 400/413/422) is set aside (`sent = 2`, error kept in `last_error`) so it cannot block the queue; a wrong key (401) or route (404) keeps the messages waiting.
+
+Test of the Fog → Cloud link without the real Cloud (11 checks, including a Cloud outage and a refused message):
 ```bash
 python 02_Code_Source/scripts/test_cloud_outbox.py
 ```

@@ -9,7 +9,7 @@ Every row keeps the full JSON payload, the time the Cloud received it (received_
 
 Duplicates (D6): a resend must never create a second row. Two guards:
   - msg_id (header X-Message-Id) is unique in every table;
-  - mesures/alertes: (bldg, seq, ts_ms) is unique (Kaouther, B4); etats: (bldg, ts_ms) is unique.
+  - mesures/alertes: (bldg, seq, ts_ms) is unique (B4); etats: (bldg, ts_ms) is unique.
 INSERT OR IGNORE + unique indexes, so a retry after a lost answer is accepted and stored once.
 """
 import json
@@ -141,6 +141,14 @@ def latest_per_building(conn, bldg=None):
                     "etat": dict(json.loads(etat[0]), received_ms=etat[1]) if etat else None,
                     "statut": dict(json.loads(statut[0]), received_ms=statut[1]) if statut else None})
     return out
+
+
+def last_edge_versions(conn, bldg):
+    """fw and model of the latest status of bldg that names them: an 'offline' status (Last Will) carries neither."""
+    row = conn.execute("SELECT payload FROM statuts WHERE bldg = ? AND (payload LIKE '%\"fw\"%' OR payload LIKE '%\"model\"%') "
+                       "ORDER BY id DESC LIMIT 1", (bldg,)).fetchone()
+    p = json.loads(row[0]) if row else {}
+    return {"fw": p.get("fw"), "model": p.get("model")}
 
 
 def history(conn, table, bldg=None, limit=500, since_ms=None):

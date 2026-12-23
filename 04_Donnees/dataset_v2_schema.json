@@ -1,7 +1,7 @@
 {
   "dataset": "dataset_v2.csv",
   "generator": "02_Code_Source/ia/dataset_generation/generate_v2.py + gen_config_v2.py (seed 2027)",
-  "status": "column order = Sabrina's 17 contract columns + d_true (unchanged from v1). Value vocabularies kept from v0/v1 (decision Alae, data owner, 3 Dec 2026; not yet confirmed by Sabrina). Crack gauge range 0-5 mm is PROVISIONAL [A].",
+  "status": "column order = the project lead's 17 contract columns + d_true (unchanged from v1). Value vocabularies kept from v0/v1 (decision data owner, 3 Dec 2026; not yet confirmed by). Crack gauge range 0-5 mm is PROVISIONAL [A].",
   "row": "one raw 256-sample window (2.56 s at 100 Hz), features from the shared features.py; one row every 10 min inside a sequence",
   "observed_ranges": "measured on dataset_v2.csv seed 2027 (synthetic), not physical limits",
   "columns": [
@@ -65,7 +65,7 @@
         5.0
       ],
       "role": "model input",
-      "description": "crack gauge reading = base + 5*d + thermal + drift + noise [A], clipped to the gauge range; 0 and 5 mm (rails) only in crack_oor faults. Range 0-5 mm is PROVISIONAL [A]: firmware mapping reported by Yasmine, not yet in the contract",
+      "description": "crack gauge reading = base + 5*d + thermal + drift + noise [A], clipped to the gauge range; 0 and 5 mm (rails) only in crack_oor faults. Range 0-5 mm is PROVISIONAL [A]: firmware mapping reported by the firmware role, not yet in the contract",
       "valid_range": [
         0.0,
         5.0

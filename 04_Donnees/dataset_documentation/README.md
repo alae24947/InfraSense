@@ -3,7 +3,7 @@
 **Evaluation dataset:** `04_Donnees/dataset_v2.csv` (+ `dataset_v2_sequences.csv`), decision DD-7.
 **Jalon 3 (B1, 14 Dec 2026):** `dataset_v3.csv`: one row = one telemetry (10.24 s), for the Fog model (D3) and the live cadence (P12). See [dataset_v3.md](dataset_v3.md); variants `dataset_v3_avg4.csv` (4-spectra average) and `dataset_v3_alpha_pos.csv` (α > 0, P23). v2 stays the Edge evaluation dataset.
 **Frozen, kept for comparison:** `dataset_v1.csv` (byte-reproducible) and `dataset_v0.csv` (not for evaluation, see [dataset_v0_README.md](dataset_v0_README.md)).
-**Owner:** Alae (Data role), Team 21. **Version of this document:** 2.0, 4 December 2026.
+**Owner:** data role, Team 21. **Version of this document:** 2.0, 4 December 2026.
 **Companion files:**
 - [label_rule.md](label_rule.md): labels and evaluation protocol;
 - [decisions.md](decisions.md): decision record DD-1 to DD-9, options compared;
@@ -70,8 +70,8 @@ Ranges are observed on v2 [M], not physical limits. Roles: **input** = default m
 - `dmax`, `benign_mm`, `n_rows`, `ts_start_ms`, `ts_end_ms`;
 - `fault_episodes` (`type@first-last;…`, row indexes inside the sequence).
 
-**Column order:** Sabrina's 17 contract columns plus `d_true` last; the generators stop if it changes. **Feature order** `rms_g, peak_g, crest, f_hz` is fixed by the contract (D2).
-**Value names:** the v0/v1 vocabulary is kept (DD-2). The schema `values` lists are the single source of truth, and `dataset_io.load()` rejects any other value. Sabrina's confirmation is pending.
+**Column order:** The project lead's 17 contract columns plus `d_true` last; the generators stop if it changes. **Feature order** `rms_g, peak_g, crest, f_hz` is fixed by the contract (D2).
+**Value names:** the v0/v1 vocabulary is kept (DD-2). The schema `values` lists are the single source of truth, and `dataset_io.load()` rejects any other value. The project lead's confirmation is pending.
 
 ## 3. Generation method (in words)
 
@@ -227,14 +227,14 @@ python ../tests/run_data_tests.py                            # 13 tests: reprodu
 
 | Item | Who | Provisional state |
 |---|---|---|
-| Label rule v1.1 | Maroua | Pending written approval; implemented |
-| Switch evaluation to v2 via `dataset_io` | Maroua | Pending; v1 kept |
-| Value names, column order | Sabrina | v0/v1 names kept (DD-2) |
-| Crack gauge range | Sabrina, Yasmine | 5 mm provisional (DD-3) |
-| Fog aggregation: median K = 12 | Maroua, Kaouther | Selected by the study (DD-4); to adopt in the Fog step |
-| params v3 (4-spectra averaging) | Sabrina, Yasmine | Not recorded as decided; both v3 files exist; the average removes the Fog's sequence false alarms at K = 12 [M-syn] ([dataset_v3.md](dataset_v3.md) §3) |
-| Fog K at the live cadence (10.24 s) | Maroua, Kaouther (D4) | v3 study: median K = 12 → 34 % of healthy sequences with a false alarm; trimmed K = 24 selected (single-window `f_hz`) |
-| Models folder served by `GET /api/modele/latest` | Kaouther (B4) | `02_Code_Source/cloud/models/` provisional (`fog_model_io.MODELS_DIR`) |
-| Z24 note (ALA-2) | Alae | **Done** ([z24_note.md](z24_note.md)); a masonry-specific temperature source is still missing |
-| C++ feature parity on 45 vectors (IT-8) | Yasmine | Pending; Python side 45/45 |
-| Flash limit for `edge/test_data.h` (ALA-7) | Yasmine | 60 rows, ~1.3 KB under a provisional 8 KB budget (DD-9) |
+| Label rule v1.1 | The modelling role | Pending written approval; implemented |
+| Switch evaluation to v2 via `dataset_io` | The modelling role | Pending; v1 kept |
+| Value names, column order | The project lead | v0/v1 names kept (DD-2) |
+| Crack gauge range | The project lead, the firmware role | 5 mm provisional (DD-3) |
+| Fog aggregation: median K = 12 | The modelling role, the API role | Selected by the study (DD-4); to adopt in the Fog step |
+| params v3 (4-spectra averaging) | The project lead, the firmware role | Not recorded as decided; both v3 files exist; the average removes the Fog's sequence false alarms at K = 12 [M-syn] ([dataset_v3.md](dataset_v3.md) §3) |
+| Fog K at the live cadence (10.24 s) | The modelling role, the API role (D4) | v3 study: median K = 12 → 34 % of healthy sequences with a false alarm; trimmed K = 24 selected (single-window `f_hz`) |
+| Models folder served by `GET /api/modele/latest` | The API role (B4) | `02_Code_Source/cloud/models/` provisional (`fog_model_io.MODELS_DIR`) |
+| Z24 note (ALA-2) | The data role | **Done** ([z24_note.md](z24_note.md)); a masonry-specific temperature source is still missing |
+| C++ feature parity on 45 vectors (IT-8) | The firmware role | Pending; Python side 45/45 |
+| Flash limit for `edge/test_data.h` (ALA-7) | The firmware role | 60 rows, ~1.3 KB under a provisional 8 KB budget (DD-9) |

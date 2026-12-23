@@ -1,12 +1,15 @@
-PASS healthy at 10 degC stays Normal after warm-up (max d_med 0.0004)
+PASS healthy at 10 degC stays Normal after warm-up (max d_med 0.0003)
 PASS healthy at 20 degC stays Normal after warm-up (max d_med -0.0013)
 PASS healthy at 30 degC stays Normal after warm-up (max d_med -0.0032)
-PASS damage ramp: 0 -> 1 at msg 27 -> 2 at msg 68
+PASS damage ramp: 0 -> 1 at msg 16 -> 2 at msg 57
 PASS no state flapping back on a monotone ramp (median K=12)
 PASS 13 flagged windows ignored, state stays Normal
 PASS flagged windows stored with valid=0
 PASS QoS duplicate (same seq) stored once
 PASS 3 invalid messages rejected and logged (crest, not JSON, bldg/topic mismatch)
-PASS 30 fog/state messages valid against the contract
+PASS 19 fog/state messages valid against the contract (30 telemetries, first decision at the 12th)
+PASS warm-up: no decision before 12 valid windows (first at msg 11); one bad start-up window raises no Danger
+PASS option B alerts accepted and stored with their trigger: ['model', 'rule', 'both', None]
+PASS trigger on a test alert and rule trigger below the threshold rejected
 
-FOG ENGINE: 10/10 PASS
+FOG ENGINE: 13/13 PASS

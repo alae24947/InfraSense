@@ -11,7 +11,8 @@ from pathlib import Path
 import paho.mqtt.client as mqtt
 
 SRC = Path(__file__).resolve().parents[1]
-HOST, PORT = os.environ.get("MQTT_HOST", "localhost"), int(os.environ.get("MQTT_TLS_PORT", "8883"))
+# Runs on the host: not MQTT_HOST, whose .env value "mosquitto" only resolves inside Docker (see fog_service.py)
+HOST, PORT = os.environ.get("MQTT_TLS_HOST", "localhost"), int(os.environ.get("MQTT_TLS_PORT", "8883"))
 
 
 def load_env():

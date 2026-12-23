@@ -4,7 +4,7 @@ Usage (from this folder):
   python check_vectors.py                          # test_vectors.json, _extra.json, _telemetry.json vs features.py
   (a file with "kind": "telemetry" holds n_win concatenated windows per vector: features.telemetry_features, contract v3)
   python check_vectors.py test_vectors.json        # one file
-  python check_vectors.py --results cpp_out.json   # compare Yasmine's numbers: {"vector_name": {"rms_g":..,"peak_g":..,"crest":..,"f_hz":..}}
+  python check_vectors.py --results cpp_out.json   # compare the firmware role's numbers: {"vector_name": {"rms_g":..,"peak_g":..,"crest":..,"f_hz":..}}
 """
 import argparse
 import json

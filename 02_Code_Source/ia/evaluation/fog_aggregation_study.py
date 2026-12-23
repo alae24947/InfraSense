@@ -1,5 +1,5 @@
 """Fog aggregation study (decision D4): which aggregation of single-window f_hz should the Fog use?
-Data-side study by Alae (not Maroua's model). Frequency path only (no crack_mm), protocol (a) of label_rule.md.
+Data-side study by the data role (not the modelling role's model). Frequency path only (no crack_mm), protocol (a) of label_rule.md.
 
 Method (fixed BEFORE looking at results):
   1. Temperature compensation per building: f_exp(T) = a + b*T fitted on TRAIN rows only

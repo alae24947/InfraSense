@@ -9,6 +9,7 @@ PASS Fog engine with model (D4)
 PASS Retraining criterion (D8)
 PASS Edge model header (B2)
 PASS Edge replay model vs test_data (D2)
+PASS Edge replay PC = Wokwi capture (D2, F.6)
 PASS 03_Simulation in sync with edge
 PASS Cloud API pytest (B4, D6, D7, D9)
 PASS API key refusal (D10)
@@ -21,4 +22,4 @@ PASS D10 API key refusal on the container
 PASS D10 E2E emulator->Fog->Cloud (Docker)
 PASS D6 Cloud container holds the Fog data
 PASS D6 Cloud stopped 2 min, nothing lost
-ALL CHECKS: 23 PASS, 0 FAIL (2026-12-21T06:59:51Z)
+ALL CHECKS: 24 PASS, 0 FAIL (2026-12-22T22:30:36Z)

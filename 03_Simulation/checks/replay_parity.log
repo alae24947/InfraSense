@@ -1,0 +1,8 @@
+PC    C:\Users\I-TECH GLOBAL\Documents\InfraSense\03_Simulation\checks\replay_edge.log: 60 rows
+Wokwi C:\Users\I-TECH GLOBAL\Documents\InfraSense\03_Simulation\serial\2026-12-22_d2_replay_wokwi_optionB.txt: 60 rows
+PASS same rows in both logs
+PASS identical seq, class, shock, fault, expect, pred, rule, alarm on 60 rows
+INFO model vs shock_label: 59/60 match; mismatches on rows [18] (KNOWN-FP), the same on the PC and on Wokwi
+INFO alarm rule OR model on these rows: tp=20 fp=4 fn=0
+
+REPLAY PARITY: PASS

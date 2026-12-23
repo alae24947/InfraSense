@@ -7,7 +7,8 @@ contract telemetry built from a dataset v3 sequence (exactly what the service do
 
  1  D9  nothing published on the Cloud: the Fog decides with the rule; fog-v1 published -> the Fog downloads it,
         checks it and switches to it without restart
- 2  D9  Edge parameters posted to the Cloud -> published once on every <bldg>/cmd/model, valid cmd_model messages
+ 2  D9  Edge parameters posted to the Cloud -> published once on every <bldg>/cmd/model, valid cmd_model messages;
+        re-sent when an Edge comes online (brokers without retain), a failed publish is retried at the next poll
  3  D6  Cloud stopped in the middle of the stream, restarted: every telemetry, alert, status and Fog decision arrives,
         once each (Cloud row counts = Fog outbox counts, 0 duplicates), and the outbox is empty
  4  D6  the Fog decisions stored in the Cloud carry model_version (B6 / D4)
@@ -147,6 +148,24 @@ try:
     check(topics == [f"m2i2a/equipe21/{b}/cmd/model" for b in sorted(eng.comp)]
           and all(not vc.validate("cmd_model", json.loads(p)) for _, p in published),
           f"D9 Edge parameters edge-0.2.1 published once on {len(topics)} cmd/model topics, valid contract messages")
+
+    # 2b. D9: broker without retained messages (broker.emqx.io): an Edge that comes online gets the parameters again;
+    #     a publish that fails (MQTT not connected) is not counted as done and is retried at the next poll
+    n = len(published)
+    upd.on_edge_online("building1", "edge-0.2.0")
+    upd.on_edge_online("building1", "edge-0.2.1")                       # already up to date: not re-sent
+    tries = []
+
+    def flaky(t, p):
+        tries.append(t)
+        if len(tries) == 1:
+            raise OSError("MQTT not connected")
+    upd2 = ModelUpdater(eng, publish=flaky, base_url=URL, api_key=KEY, cache_dir=TMP / "fog_cache",
+                        buildings=sorted(eng.comp), log=lg)
+    upd2.poll(); first = upd2.edge_published; upd2.poll()
+    check(published[n:] == [("m2i2a/equipe21/building1/cmd/model", published[0][1])] and first is None
+          and upd2.edge_published == "edge-0.2.1",
+          "D9 Edge online -> parameters re-sent to that building; a failed publish is retried at the next poll")
 
     # 3. D6: stream with a Cloud outage in the middle
     df = dio.load("v3")

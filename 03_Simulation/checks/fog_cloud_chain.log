@@ -1,33 +1,38 @@
-    [CLOUD] sender started -> http://127.0.0.1:62452 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
+    [CLOUD] sender started -> http://127.0.0.1:49634 routes={'telemetry': '/api/mesures', 'alert': '/api/alertes', 'state': '/api/etats', 'status': '/api/statuts'}
 PASS D9 nothing on the Cloud: the Fog keeps the median rule
 features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
 validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
 validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
-written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_chain_e3ij0t8l\cloud_models\fog_v1.joblib (82 KB) + fog_v1.json + metadata.json [fog-v1, previous None]
+written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_chain_2h8tyjzo\cloud_models\fog_v1.joblib (82 KB) + fog_v1.json + metadata.json [fog-v1, previous None]
     [MODEL] Fog model updated from the Cloud: median rule -> fog-v1 (sha256 ok, 84176 bytes, no restart)
 PASS D9 fog-v1 published on the Cloud -> downloaded, sha256 checked, loaded without restart (fog-v1)
     [MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06,"telemetry_every_n_windows":4}}
     [MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06,"telemetry_every_n_windows":4}}
 PASS D9 Edge parameters edge-0.2.1 published once on 2 cmd/model topics, valid contract messages
-    [CLOUD] unreachable (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), 109 waiting, retry in 1 s
+    [MODEL] building1 Edge online: re-sent m2i2a/equipe21/building1/cmd/model {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06,"telemetry_every_n_windows":4}}
+    [MODEL] update check failed (OSError: MQTT not connected), keeping fog-v1
+    [MODEL] published m2i2a/equipe21/building1/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06,"telemetry_every_n_windows":4}}
+    [MODEL] published m2i2a/equipe21/building2/cmd/model (QoS 1, retained) {"schema":1,"version":"edge-0.2.1","params":{"shock_g":0.06,"telemetry_every_n_windows":4}}
+PASS D9 Edge online -> parameters re-sent to that building; a failed publish is retried at the next poll
+    [CLOUD] unreachable (URLError: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée), 119 waiting, retry in 1 s
 PASS D6 Cloud down: 120 messages wait in the Fog outbox
     [CLOUD] back online, 50 message(s) sent
-PASS D6 Cloud back: nothing lost, nothing doubled (Cloud 90 telemetry, 1 alert, 90 states, 1 status = Fog outbox {'telemetry': 90, 'alert': 1, 'state': 90, 'status': 1})
+PASS D6 Cloud back: nothing lost, nothing doubled (Cloud 90 telemetry, 1 alert, 71 states, 1 status = Fog outbox {'telemetry': 90, 'alert': 1, 'state': 71, 'status': 1})
 PASS D6 the sender logged the outage and the return
-PASS D6/B6 the 90 Fog decisions in the Cloud are valid fog_state messages with model_version fog-v1
+PASS D6/B6 the 71 Fog decisions in the Cloud are valid fog_state messages with model_version fog-v1
 features ['d_med', 'd_mad', 'd_slope_ph', 't_c', 'valid_frac'] (fogfeat-1, K=12, L=36, gate device); fit rows 31998
 validation  model: macro-F1 0.9532  F1 {'normal': 0.9902, 'surveillance': 0.9187, 'danger': 0.9506}  H1 0.017
 validation  rule : macro-F1 0.932  F1 {'normal': 0.9895, 'surveillance': 0.8916, 'danger': 0.9148}  H1 0.0054
 validation  benign_crack: H1 0.0  recall of damaged rows None  (n 676)
 validation  no_crack_gauge: H1 0.1605  recall of damaged rows 0.9978  (n 698)
 current model fog-v1: validation macro-F1 0.9532 (change -0.0000)
-written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_chain_e3ij0t8l\cloud_models\fog_v2.joblib (82 KB) + fog_v2.json + metadata.json [fog-v2, previous fog-v1]
+written C:\Users\I-TECH~1\AppData\Local\Temp\infrasense_chain_2h8tyjzo\cloud_models\fog_v2.joblib (82 KB) + fog_v2.json + metadata.json [fog-v2, previous fog-v1]
     [MODEL] Fog model updated from the Cloud: fog-v1 -> fog-v2 (sha256 ok, 84176 bytes, no restart)
 PASS D9 fog-v2 published -> picked up at the next poll; the Cloud now receives decisions of fog-v2
 PASS D7 /api/couches and /api/modele/versions show the published versions
     [MODEL] update check failed (ValueError: fog_v3.joblib: sha256 differs from the metadata, refused), keeping fog-v2
 PASS D9 a model whose sha256 differs from its metadata is refused; the Fog keeps fog-v2
 
-FOG -> CLOUD CHAIN (D6, D9): 10/10 PASS
+FOG -> CLOUD CHAIN (D6, D9): 11/11 PASS
