@@ -1,30 +1,46 @@
 flowchart LR
-  subgraph EDGE[Edge - ESP32 Wokwi/firmware.ino]
-    MPU[MPU6050 100Hz] --> ACQ[acq task core1\nwindow 256]
-    DHT[DHT22 + crack/damage pots] --> ENV[env task core0]
+  subgraph EDGE["Edge - ESP32 (Wokwi, firmware.ino edge-0.2.0)"]
+    MPU[MPU6050 100 Hz] --> ACQ[acq task core1<br/>window 256]
+    DHT[DHT22 + crack gauge] --> ENV[env task core0]
     ACQ --> QW[qWin]
-    QW --> PROC[proc task core1\nfeatures_edge.h + model_edge.h\nP6 bit7 f_hz=0]
+    QW --> PROC[proc task core1<br/>features_edge.h + model_edge.h<br/>RF 8 trees depth 6]
     ENV --> PROC
-    PROC --> ALARM[Buzzer/LED local alarm]
+    PROC -->|"alarm = rule OR model"| ALARM[Buzzer / LED<br/>local alarm]
     PROC --> QM[qMsg]
-    QM --> COMM[comm task core0\nWi-Fi/MQTT only]
+    QM --> COMM[comm task core0<br/>Wi-Fi / MQTT only]
   end
 
-  COMM -->|telemetry QoS0 retained no| MQTT[(MQTT broker\nbroker.emqx.io)]
-  COMM -->|alert QoS1 retained no| MQTT
-  COMM -->|status QoS1 retained yes + LWT| MQTT
-  MQTT -->|cmd/model QoS1 retained yes| COMM
-
-  subgraph FOG[Fog]
-    VAL[validate_contract.py] --> ENG[fog_engine.py\naggregation + state]
-    ENG -->|fog/state QoS1 retained yes| MQTT
-    MODEL[fog_model_io / fog_vN.joblib\nmetadata.json] --> ENG
+  subgraph DOCKER["Docker Compose (docker-compose.yml)"]
+    subgraph FOGL["Fog"]
+      BRK[("Mosquitto 2<br/>1883 + TLS 8883<br/>passwords + ACL")]
+      FS["Fog service<br/>validate_contract + fog_engine<br/>model fog-vN (rule = warm-up)"]
+      DB[("fog.sqlite<br/>+ outbox (D6)")]
+      UPD["model_updater (D9)<br/>poll every 60 s"]
+      BRK --> FS --> DB
+      UPD --> FS
+    end
+    subgraph CLOUDL["Cloud"]
+      API["Cloud API FastAPI :8000<br/>X-API-Key, contract checks"]
+      CDB[("cloud.db<br/>mesures, alertes, etats, statuts")]
+      MOD[("models/<br/>fog_vN.joblib + metadata.json<br/>edge_cmd.json")]
+      DASH["Dashboard Streamlit :8501 (D7)"]
+      API --> CDB
+      API --> MOD
+      DASH -->|"GET /health, /api/etat, /api/historique,<br/>/api/alertes, /api/couches, /api/modele/latest"| API
+    end
   end
 
-  subgraph CLOUD[Cloud / REST B6]
-    API[API /api/modele/latest] --> MODEL
-    STORE[(DB/storage)] 
-  end
+  TR["ia/training/retrain.py (D8)<br/>+ retraining criterion"] -->|fog_vN| MOD
 
-  MQTT --> DASH[Dashboard / subscribers]
-  MQTT --> API
+  PUB[("Public broker broker.emqx.io<br/>(MODE_PUBLIC, wokwi.com)")]
+  EMU["edge_emulator.py<br/>(Docker tests, D10)"]
+  COMM -->|"telemetry QoS 0, alert QoS 1,<br/>status QoS 1 retained + LWT"| PUB
+  PUB -->|cmd/model| COMM
+  PUB -.->|"Fog service run on the public broker (W4)"| FS
+  COMM -.->|"MODE_LOCAL: code ready, not run"| BRK
+  EMU -->|"same topics, edge21 account"| BRK
+  FS -->|fog/state QoS 1 retained| BRK
+  FS -->|"cmd/model QoS 1 retained (D9)"| BRK
+  DB -->|"POST /api/mesures, alertes, etats, statuts<br/>X-Message-Id, retry 1-30 s (D6)"| API
+  BRK -->|"fog/state, status, alert<br/>(viewer21, read-only ACL)"| DASH
+  UPD -->|"GET /api/modele/latest(+metadata), /api/modele/edge"| API

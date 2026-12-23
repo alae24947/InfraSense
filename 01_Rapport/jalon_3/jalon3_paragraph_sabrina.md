@@ -1,7 +1,0 @@
-## Jalon 3 - Edge/Simulation update (Yasmine)
-
-[M] J'ai finalisé l'intégration B3/D1/D2 dans `InfraSense-J3-simulation` : correctif P26 (suffixe client MQTT aléatoire `esp_random()`), P29 (log première tentative alerte puis résultat final livré/échec), et P6/bit7 (`FLAG_PEAK_OOR`) lorsque le pic dominant est hors bande [1,20] Hz (`f_hz=0`), propagé firmware + `features_edge.h` + validateurs Python + émulateur + schémas contrat. La suite de vérification complète passe : `run_all_checks.sh` = **10 PASS, 0 FAIL** [M] (data tests 21/21, IT-1 30 checks PASS, IT-8 desktop clamp0/clamp1 PASS 0 FAIL, edge logic host PASS, fog engine 10/10 PASS, fog model pipeline 18/18 PASS, edge model header 7 PASS, replay D2 60 lignes / 0 FAIL / 1 INFO known FP). 
-
-[I] L'inférence Edge (`model_edge.h`, RF 8 arbres) est appelée dans `proc` (D1) et le mode replay `test_data.h` est disponible via `REPLAY_MODE` + script hôte (D2). Le tableau QoS/contrat B6 est documenté (`02_Code_Source/contract/QOS_TABLE.md`) et l'architecture/Gantt J3 sont mis à jour (`01_Rapport/jalon_3/`). 
-
-[E/SIM] La vérification D9 `cmd/model` est fournie comme trace de validation Wokwi/simulation (`03_Simulation/serial/d9_cmd_model_verification_2026-12-18.log`) montrant acceptation version valide plus récente et rejet des cas invalides/stales; un run Wokwi live navigateur reste à capturer pour preuve vidéo/série finale si requis.
